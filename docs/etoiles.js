@@ -50,7 +50,7 @@ const PRO={
   g4:{nm:'Diamant, Perle, Platine, HeartGold, SoulSilver',burst:1,F:60,scr:[256,192],box:[112,0,144,144],cz:[150,50,220,105]},
   /* 5e génération (Noir, Blanc, Noir 2, Blanc 2), vue sur de vraies vidéos : ~8 étoiles cyan à 4 branches jaillissent
      du Pokémon adverse et s'écartent en anneau (~0,6 s), puis deviennent des points blancs qui montent et s'éteignent. */
-  g5:{nm:'Noir, Blanc, Noir 2, Blanc 2',burst:1,F:60,scr:[256,192],box:[112,0,144,144],cz:[140,45,235,105]},
+  g5:{nm:'Noir, Blanc, Noir 2, Blanc 2',burst:1,F:60,scr:[256,192],box:[112,0,144,144],cz:[140,45,235,105],rq:.45},
   // 3DS : étoiles au hasard autour du Pokémon, caméra qui bouge ; mais toute la scène s'assombrit d'un coup (≈ ×0,5) pendant ≈ 1 s, puis revient
   g6:{nm:'X, Y, Rubis Oméga, Saphir Alpha',dim:1,scr:[400,240],box:[0,0,400,240]},
   g7:{nm:'Soleil, Lune, Ultra-Soleil, Ultra-Lune',dim:1,scr:[400,240],box:[0,0,400,240]}
@@ -293,6 +293,8 @@ function evalB(S,t){const o=S.o,F=S.Fr.filter(f=>t-f.t<=o.win);if(F.length<8)ret
   const cyf=B.filter(b=>b.cy>35).length/B.length;
   // anneau : dans chaque image, les étincelles sont à peu près à la même distance du centre (écart relatif des distances).
   // Caméra qui recule, bord d'une plateforme qui entre dans l'image : taches en ligne, distances très différentes.
+  // Vrais shiny : 0,01 à 0,2, et jusqu'à 0,43 en combat double de 5e gén. (l'autre Pokémon animé à côté) ; faux : 0,58 et plus.
+  // Seuil « reconnu » : 0,35, ou rq du profil (g5 : 0,45) ; soupçon : +0,1.
   const rv=[];for(const f of F){if(!f.b||f.b.length<4)continue;const d=f.b.map(b=>Math.hypot(b.x-cx,b.y-cy)),m=d.reduce((p,q)=>p+q,0)/d.length;if(m<3)continue;rv.push(Math.sqrt(d.reduce((p,q)=>p+(q-m)*(q-m),0)/d.length)/m)}
   const rq=rv.length?med(rv):1;
   // calme juste avant : taches par image dans les 0,6 s avant le départ (une attaque, de la neige… en ont déjà)
@@ -302,7 +304,7 @@ function evalB(S,t){const o=S.o,F=S.Fr.filter(f=>t-f.t<=o.win);if(F.length<8)ret
   const r={t0,x:cx,y:cy,s:1,ex,nB:B.length,f3,mx,oc:oc.size,rm,cyf,pre,pn,ag,nF:F.length-nb,rq};
   // calme avant : mesuré sur 10 images au moins ; sinon (la caméra de la 5e gén. bouge jusqu'aux étoiles) il faut du cyan
   const qu=pn>=10?pre<1.2:(pre<1.2&&cyf>=.1);
-  r.lvl=!inC||cyf<.08?0:(r.nB>=30&&f3>=8&&oc.size>=6&&rm>=10&&rm<=60&&mx<=24&&qu&&ag<=2.5&&rq<=.35)?2:(r.nB>=18&&f3>=5&&oc.size>=5&&pre<1.5&&rq<=.45)?1:0;
+  r.lvl=!inC||cyf<.08?0:(r.nB>=30&&f3>=8&&oc.size>=6&&rm>=10&&rm<=60&&mx<=24&&qu&&ag<=2.5&&rq<=(S.P.rq||.35))?2:(r.nB>=18&&f3>=5&&oc.size>=5&&pre<1.5&&rq<=(S.P.rq||.35)+.1)?1:0;
   // passé la fenêtre de l'entrée en combat, les étoiles d'un shiny sont déjà passées : plus rien (attaques)
   const ae=S.ent==null?null:(t0-S.ent)/1000;r.ae=ae;const ew=ae!=null&&ae>=0&&ae<=o.ew;
   if(!ew)r.lvl=0;
