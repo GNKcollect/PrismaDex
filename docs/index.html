@@ -3087,7 +3087,7 @@ async function dtTick(){const t0=Date.now();if(DET.busy&&t0-DET.busy<2000||t0<(D
 async function dtTick1(){
   [...new Set(DS.filter(d=>d.on&&!HU.some(x=>x.id===d.h)).map(d=>d.h))].forEach(hid=>dtStop(hid,'Shasse terminée : détection arrêtée.'));
   const L=DS.slice(),Z=L.map(d=>d.z+'|'+d.z2+'|'+d.s),[G,G2]=await Promise.all([Promise.all(L.map(d=>dtGrab(d).catch(()=>null))),Promise.all(L.map(d=>d.ref2&&d.z2?dtGrab(d,d.z2).catch(()=>null):null))]);
-  const TR=[],TR2=[];for(let i=0;i<L.length;i++){const d=L[i];if(!d.k||!d.ref||!G[i]||DET.drag||!DS.includes(d)||Z[i]!==d.z+'|'+d.z2+'|'+d.s)continue;
+  const TR=[],TR2=[];for(let i=0;i<L.length;i++){const d=L[i];if(!d.k||d.src!=='cam'||!d.ref||!G[i]||DET.drag||!DS.includes(d)||Z[i]!==d.z+'|'+d.z2+'|'+d.s)continue;
     try{if(dtNcc(G[i],d.ref)*100<d.t&&(d.tc=(d.tc||0)+1)%3===0){TR[i]=await dtTrack(d,1);if(d.ref2&&!(TR[i]&&TR[i].v*100>=d.t)){const g2=d.z2?G2[i]:G[i];if(g2&&dtNcc(g2,d.ref2)*100<d.t)TR2[i]=await dtTrack(d,2)}}}catch(e){}}
   const now=Date.now();
   L.forEach((d,i)=>{if(!DS.includes(d)||Z[i]!==d.z+'|'+d.z2+'|'+d.s)return;// zone ou source changée pendant l'analyse : image ignorée
@@ -3098,7 +3098,8 @@ async function dtTick1(){
     // on ne déplace le cadre que si l'élément est retrouvé 2 fois de suite au même endroit, avec un contraste proche de la référence
     const ok=r=>r&&r.v*100>=t&&r.q>.6&&r.q<1.7,near=(a,b)=>Math.abs(a[0]-b[0])<a[2]*.15&&Math.abs(a[1]-b[1])<a[3]*.3&&Math.abs(a[2]/b[2]-1)<.12;
     let tr=i in TR?TR[i]:undefined,tr2=i in TR2?TR2[i]:undefined;
-    if(tr!==undefined){const w=ok(tr)?1:tr2!==undefined&&ok(tr2)?2:0,r=w===1?tr:w===2?tr2:null;if(!r)d.pc=null;else if(d.pc&&d.pc.w===w&&near(d.pc.z,r.z)){d.pc=null;
+    if(tr!==undefined){const w=ok(tr)?1:tr2!==undefined&&ok(tr2)?2:0;let r=w===1?tr:w===2?tr2:null;const ov=(a,b)=>a&&b&&a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];if(r&&L.some(o=>o!==d&&o.s===d.s&&[o.z,o.z2].some(q=>ov(q,r.z))))r=null;
+    if(!r)d.pc=null;else if(d.pc&&d.pc.w===w&&near(d.pc.z,r.z)){d.pc=null;
       if(w===1){dtMove(d,d.z,r.z);sc=Math.round(r.v*100)}else{dtMove(d,d.z2||d.z,r.z);s2x=Math.round(r.v*100)}if(d.on&&h)dtSaveP(h)}else d.pc={w,z:r.z}}
     d.sc=sc;
     if(sc>=t){d.hit++;d.low=0;if(d.arm&&d.hit>=3&&now-d.last>(d.ref2?900:1500)){d.arm=0;d.m2=0;d.last=now;if(DET.ui===d.h)d.test++;else if(d.on&&h&&h.run){huAdd(h,1);dtFlash(h.id)}}}
@@ -3226,7 +3227,7 @@ function dtDlg(){if(!DET.ui)return;const dl=$('#dlg2'),h=HU.find(x=>x.id===DET.u
   <div class="dtr dtme"><span>Référence</span><div class="dtm" data-dtm><i></i><em></em></div><b data-dtp>–</b></div>
   ${d.ref2?'<div class="dtr dtme dtsub"><span>Fin</span><div class="dtm" data-dtm2><i></i><em></em></div><b data-dtp2>–</b></div>':''}
   <label class="dtr dtl">Seuil : <b id="dttv">${d.t} %</b><input type="range" id="dtt" min="60" max="97" value="${d.t}"><span class="hint">plus haut = plus strict</span></label>
-  <label class="dtr dtl dtk"><input type="checkbox" id="dtk"${d.k?' checked':''}> <span>Suivre l’élément s’il bouge <span class="hint">(console ou caméra déplacée : PrismaDex le cherche dans l’image et le cadre le suit)</span></span></label>
+  ${d.src==='cam'?`<label class="dtr dtl dtk"><input type="checkbox" id="dtk"${d.k?' checked':''}> <span>Suivre l’élément s’il bouge <span class="hint">(console ou caméra déplacée : PrismaDex le cherche dans l’image et le cadre le suit)</span></span></label>`:''}
   <p class="hint dtst"><span data-dts></span> · Détections de test : <b data-dtx>${d.test}</b></p></div>
   <h3 class="dtn">3. Lance la détection</h3>
   <div class="dts"><button class="btn pri" data-act="dtgo"${ready?'':' disabled'}>${on?'Reprendre':'Lancer'} la détection${L.length>1?` (${ready} console${ready>1?'s':''} prête${ready>1?'s':''})`:''}</button>${on?'<button class="btn del" data-act="dtoff2">Arrêter la détection</button>':''}</div>
@@ -3240,7 +3241,7 @@ function dtDlg(){if(!DET.ui)return;const dl=$('#dlg2'),h=HU.find(x=>x.id===DET.u
   const nmI=dl.querySelector('#dtnm');nmI.oninput=()=>{d.nm=clStr(nmI.value.trim()).slice(0,24);const t=dl.querySelector(`[data-dtnm="${d.id}"]`);if(t)t.textContent=dtName(d);};nmI.onchange=()=>{if(dtOn(h.id)){dtSaveP(h);if(view==='hu')render();dtPipBuild()}};
   const gm=dl.querySelector('#dtgm');if(gm)gm.onchange=()=>{d.g=gm.value;if(dtOn(h.id)){dtSaveP(h);if(view==='hu')render();dtPipBuild()}};
   const ss=dl.querySelector('#dtss');ss.onchange=()=>{dtBind(d,dtS(ss.value));dtDlg()};
-  const kk=dl.querySelector('#dtk');kk.onchange=()=>{d.k=kk.checked?1:0;if(dtOn(h.id))dtSaveP(h)};
+  const kk=dl.querySelector('#dtk');if(kk)kk.onchange=()=>{d.k=kk.checked?1:0;if(dtOn(h.id))dtSaveP(h)};
   const r=dl.querySelector('#dtt');r.oninput=()=>{d.t=+r.value;dl.querySelector('#dttv').textContent=d.t+' %';dtShow()};
   dtRef(d);dtCanvas(d);dtShow()}
 function dtRef(d){dtRef1('#dtrc',d.ref);dtRef1('#dtrc2',d.ref2)}
