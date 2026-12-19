@@ -52,7 +52,7 @@ const PRO={
      du Pokémon adverse et s'écartent en anneau (~0,6 s), puis deviennent des points blancs qui montent et s'éteignent. */
   g5:{nm:'Noir, Blanc, Noir 2, Blanc 2',burst:1,F:60,scr:[256,192],box:[112,0,144,144],cz:[150,50,220,105]}
 };
-const DEF3={win:600,pw:700,vT:22,nT:26,dr:2};
+const DEF3={win:600,pw:700,vT:22,nT:26,dr:2,ew:7};
 const DEF2={off:3,th:12,kn:4,gap:300};
 const DEF={T0:26,kS:5,tol:5,ev:66,sc:[.92,1,1.08],cr:12,win:1700,vw:950,mb:14,stp:2.5,stt:100};
 const SB=new Float64Array(80);
@@ -216,6 +216,8 @@ function feedBurst(S,px,w,h,t){const T0=nowMs(),P=S.P,o=S.o,n=w*h,kx=P.box[2]/w,
   if(pv){for(let i=0;i<n;i+=2)if(Math.abs(L[i]-pv.L[i])>60)ch++;ch/=n/2}
   // écran qui change en entier ou qui s'éclaire / s'assombrit peu à peu (fondu au noir) : on attend qu'il soit calme
   if(ch>.2||(p3&&Math.abs(mL-p3.mL)>10))S.ub=t;
+  // entrée en combat = presque toute la zone change d'un coup (flash, écran noir) : les étoiles viennent dans les secondes qui suivent
+  if(ch>.85)S.ent=t;
   let busy=t-(S.ub??-1e9)<o.pw,blobs=[];
   const vd=dil(v,w,h,Math.max(1,Math.round(o.dr/kx)),S);
   const old=S.H.filter(f=>t-f.t>=120&&t-f.t<=500);
@@ -261,7 +263,10 @@ function evalB(S,t){const o=S.o,F=S.Fr.filter(f=>t-f.t<=o.win);if(F.length<8)ret
   // calme avant : mesuré sur 10 images au moins ; sinon (la caméra de la 5e gén. bouge jusqu'aux étoiles) il faut du cyan
   const qu=pn>=10?pre<1.2:(pre<1.2&&cyf>=.1);
   r.lvl=!inC||cyf<.08?0:(r.nB>=30&&f3>=8&&oc.size>=6&&rm>=10&&rm<=60&&mx<=24&&qu&&ag<=2.5)?2:(r.nB>=18&&f3>=5&&oc.size>=5&&pre<1.5)?1:0;
-  r.cand=r.nB>=18&&inC;r.sc=r.nB/10+f3/4+oc.size;return r}
+  // passé la fenêtre de l'entrée en combat, les étoiles d'un shiny sont déjà passées : plus rien (attaques)
+  const ae=S.ent==null?null:(t0-S.ent)/1000;r.ae=ae;const ew=ae!=null&&ae>=0&&ae<=o.ew;
+  if(!ew)r.lvl=0;
+  r.cand=ew&&r.nB>=18&&inC;r.sc=r.nB/10+f3/4+oc.size;return r}
 
 const nowMs=()=>typeof performance!=='undefined'?performance.now():Date.now();
 
