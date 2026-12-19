@@ -93,6 +93,15 @@
  "Repérage du shiny lancé (sans compteur : ajoute tes rencontres toi-même).": "Shiny spotting started (no counter: add your encounters yourself).",
  "Compteur pas réglé : seulement le repérage du shiny.": "Counter not set up: shiny spotting only.",
  "Compteur pas réglé : tu peux lancer le repérage du shiny seul.": "Counter not set up: you can start shiny spotting on its own.",
- "une alerte quand les étoiles du shiny apparaissent (Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, avec une carte d’acquisition ou un émulateur), même sans régler le compteur.": "an alert when the shiny stars appear (Ruby, Sapphire, Emerald, FireRed, LeafGreen, with a capture card or an emulator), even without setting up the counter.",
- "une alerte quand les étoiles du shiny apparaissent (Or, Argent, Cristal, Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, avec une carte d’acquisition ou un émulateur), même sans régler le compteur.": "an alert when the shiny stars appear (Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, with a capture card or an emulator), even without setting up the counter."
+ "une alerte quand les étoiles du shiny apparaissent (Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, avec une carte d’acquisition ou un émulateur), même sans régler le compteur.": "an alert when the shiny stars appear (Game Boy Color, Game Boy Advance and DS games, from Crystal to Black 2 / White 2, with a capture card or an emulator), even without setting up the counter.",
+ "une alerte quand les étoiles du shiny apparaissent (Or, Argent, Cristal, Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, avec une carte d’acquisition ou un émulateur), même sans régler le compteur.": "an alert when the shiny stars appear (Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, with a capture card or an emulator), even without setting up the counter.",
+ "Pas encore pour {}. Pour l’instant : jeux Game Boy Color, Game Boy Advance et DS (de Cristal à Noir 2 / Blanc 2).": "Not available for {} yet. For now: Game Boy Color, Game Boy Advance and DS games (from Crystal to Black 2 / White 2).",
+ "✦ Repérage du shiny : le cadre vert n’a pas la forme d’un écran de DS (4:3). Entoure exactement l’écran du haut.": "✦ Shiny spotting: the green frame isn't shaped like a DS screen (4:3). Outline the top screen exactly.",
+ "{} étincelles": "{} sparkles",
+ ", au-dessus de l’image. Une alerte sonne quand les étoiles apparaissent. Sur DS : seulement l’écran du": ", above the picture. An alert rings when the stars appear. On DS: only the",
+ "haut": "top",
+ ". Rien n’est ajouté tout seul. Le compteur est facultatif : sans référence, tu peux lancer le repérage seul.": " screen. Nothing is added automatically. The counter is optional: without a reference, you can run shiny spotting on its own.",
+ "une alerte quand les étoiles du shiny apparaissent (jeux Game Boy Color, Game Boy Advance et DS, de Cristal à Noir 2 / Blanc 2, avec une carte d’acquisition ou un émulateur), même sans régler le compteur.": "an alert when the shiny stars appear (Game Boy Color, Game Boy Advance and DS games, from Crystal to Black 2 / White 2, with a capture card or an emulator), even without setting up the counter.",
+ "Une alerte sonne quand les étoiles apparaissent.": "An alert rings when the stars appear.",
+ "Sur DS : seulement l’écran du": "On DS: only the"
 }

@@ -41,14 +41,25 @@ const PRO={
     box:[84,0,76,64],cen:[[124,24]],pl:[[40,80]],R:16,n:8,dt:4,life:20,big:4,
     F:48,ra:[50,58],                    // durée ; images de référence (après les étincelles, Pokémon encore immobile)
     st(f,o){let k=0;for(let j=0;j<8;j++){const a=f-4*j;if(a>=0&&a<20){const p=j*Math.PI/4;o[k++]=16*Math.cos(p);o[k++]=16*Math.sin(p);o[k++]=a<4?2:0;o[k++]=j}}return k}}
+  ,
+  /* 4e génération (Diamant, Perle, Platine, HeartGold, SoulSilver) : même animation dans les 5 jeux, vue sur de vraies
+     vidéos (pas de code décompilé lisible : c'est un émetteur de particules). Une gerbe de ~20 étincelles en losange,
+     blanches puis cyan, qui jaillit autour du Pokémon adverse et s'écarte pendant ~0,7 s, puis quelques petites
+     étincelles qui restent. Les positions changent d'une fois à l'autre : on ne suit pas des trajets, on reconnaît
+     une « gerbe » (beaucoup d'étincelles claires, nouvelles, tout autour d'un même point, après un moment calme). */
+  g4:{nm:'Diamant, Perle, Platine, HeartGold, SoulSilver',burst:1,F:60,scr:[256,192],box:[112,0,144,144],cz:[150,50,220,105]},
+  /* 5e génération (Noir, Blanc, Noir 2, Blanc 2), vue sur de vraies vidéos : ~8 étoiles cyan à 4 branches jaillissent
+     du Pokémon adverse et s'écartent en anneau (~0,6 s), puis deviennent des points blancs qui montent et s'éteignent. */
+  g5:{nm:'Noir, Blanc, Noir 2, Blanc 2',burst:1,F:60,scr:[256,192],box:[112,0,144,144],cz:[150,50,220,105]}
 };
+const DEF3={win:600,pw:700,vT:22,nT:26,dr:2};
 const DEF2={off:3,th:12,kn:4,gap:300};
 const DEF={T0:26,kS:5,tol:5,ev:66,sc:[.92,1,1.08],cr:12,win:1700,vw:950,mb:14,stp:2.5,stt:100};
 const SB=new Float64Array(80);
 // poids d'une tache de surface a (px du jeu) pour une étoile de classe cl (2 grande, 1 moyenne, 0 petite)
 const wt=(cl,a)=>cl===2?(a>=28?1:a>=10?.5:.15):cl===1?(a>=3&&a<=45?1:a<3?.5:.25):(a<=25?.6:.15);
 
-function make(k,o){const P=PRO[k];if(!P)return null;return{P,o:Object.assign({},DEF,P.fix?DEF2:{},o||{}),H:[],B:[],Fr:[],le:-1e9,ev:[],dbg:null,w:0,h:0,tm:[]}}
+function make(k,o){const P=PRO[k];if(!P)return null;return{P,o:Object.assign({},DEF,P.fix?DEF2:{},P.burst?DEF3:{},o||{}),H:[],B:[],Fr:[],le:-1e9,ev:[],dbg:null,w:0,h:0,tm:[]}}
 function reset(S){S.lt=null;S.ub=-1e9;S.H=[];S.B=[];S.Fr=[];S.ev=[];S.dbg=null;S.le=-1e9}
 
 // maximum sur un carré de côté 2r+1 (deux passes)
@@ -63,7 +74,7 @@ function boxm(a,w,h,r,o,I){const W1=w+1;for(let x=0;x<=w;x++)I[x]=0;
 
 /* Une image : px = pixels RGBA de la zone (w×h), t = heure de l'image en ms (heure de la vidéo de préférence).
    Rend {n : taches vues, busy : image ignorée (flash, changement d'écran), ev : événement ou null, ms : temps de calcul}. */
-function feed(S,px,w,h,t){if(S.P.fix)return feedFix(S,px,w,h,t);const T0=nowMs(),P=S.P,o=S.o,n=w*h;
+function feed(S,px,w,h,t){if(S.P.fix)return feedFix(S,px,w,h,t);if(S.P.burst)return feedBurst(S,px,w,h,t);const T0=nowMs(),P=S.P,o=S.o,n=w*h;
   if(S.w!==w||S.h!==h){reset(S);S.w=w;S.h=h;S.W={c:new Float32Array(n),l:new Float32Array(n),mc:new Float32Array(n),ml:new Float32Array(n),I:new Float64Array((w+1)*(h+1)),m:new Int32Array(n),q:new Int32Array(n)}}
   const W=S.W,kx=P.box[2]/w,ky=P.box[3]/h,ka=kx*ky;
   if(S.Fr.length&&t<=S.Fr[S.Fr.length-1].t){reset(S)}// heure qui recule (vidéo relue, source changée) : on repart à zéro
@@ -190,6 +201,67 @@ function hypFix(S,t0){const P=S.P,o=S.o,K=S.K,df=1000/RATE,N=P.n,PL=N*27,NO=K.NO
   for(let oi=0;oi<NO;oi++){if(oi===c0)continue;const r=one(oi);if(r&&r.sc>best.sc)best=r}
   const b=best;// seuils choisis sur 100 combats fabriqués (tools/etoiles/synth2.py), vérifiés sur 300 autres
   b.lvl=b.nS>=7&&b.cov>=.8&&b.pr>=.95&&b.ord>=2&&b.big>=3?2:(b.nS>=6&&b.cov>=.7&&b.pr>=.92&&b.ord>=2&&b.big>=2?1:0);b.cand=b.nS>=4;return b}
+
+/* ---- Gerbe d'étincelles (4e et 5e générations) ----
+   Chaque image : « clarté froide » v = min(vert, bleu) (une étincelle blanche ou cyan est claire en vert ET en bleu ;
+   le décor orange, vert, bleu foncé, un Pokémon jaune ne le sont pas). Une tache = v plus fort que son voisinage
+   ET que la même place 0,12 à 0,5 s avant (maximum à 2 px près). Puis, sur les 0,6 dernières secondes : nombre de
+   taches, images qui en ont plusieurs, répartition tout autour de leur centre, part de cyan, calme juste avant. */
+function feedBurst(S,px,w,h,t){const T0=nowMs(),P=S.P,o=S.o,n=w*h,kx=P.box[2]/w,ky=P.box[3]/h,ka=kx*ky;
+  if(S.w!==w||S.h!==h){reset(S);S.w=w;S.h=h;S.W={v:new Int16Array(n),mv:new Float32Array(n),I:new Float64Array((w+1)*(h+1)),m:new Uint8Array(n),q:new Int32Array(n),f:new Float32Array(n)}}
+  if(S.Fr.length&&t<=S.Fr[S.Fr.length-1].t){reset(S);S.W=null;return feedBurst(S,px,w,h,t)}
+  const W=S.W,v=W.v,L=new Uint16Array(n);
+  for(let i=0,j=0;i<n;i++,j+=4){const g=px[j+1],b=px[j+2];v[i]=g<b?g:b;L[i]=px[j]+g+b}
+  let ch=0,sl=0;for(let i=0;i<n;i++)sl+=L[i];const mL=sl/n/3,pv=S.H.filter(f=>t-f.t>=50).pop(),p3=S.H.find(f=>t-f.t<=300);
+  if(pv){for(let i=0;i<n;i+=2)if(Math.abs(L[i]-pv.L[i])>60)ch++;ch/=n/2}
+  // écran qui change en entier ou qui s'éclaire / s'assombrit peu à peu (fondu au noir) : on attend qu'il soit calme
+  if(ch>.2||(p3&&Math.abs(mL-p3.mL)>10))S.ub=t;
+  let busy=t-(S.ub??-1e9)<o.pw,blobs=[];
+  const vd=dil(v,w,h,Math.max(1,Math.round(o.dr/kx)),S);
+  const old=S.H.filter(f=>t-f.t>=120&&t-f.t<=500);
+  S.H.push({t,v:vd,L,mL});while(S.H.length&&t-S.H[0].t>600)S.H.shift();
+  if(!busy&&old.length>=2){
+    const R=[old[0],old[old.length>>1],old[old.length-1]].filter((f,i,a)=>a.indexOf(f)===i).map(f=>f.v);
+    for(let i=0;i<n;i++)W.f[i]=v[i];boxm(W.f,w,h,Math.max(2,Math.round(4/kx)),W.mv,W.I);
+    const m=W.m;let cnt=0;
+    for(let i=0;i<n;i++){m[i]=0;const x=v[i];if(x<90||x-W.mv[i]<o.vT)continue;let r=R[0][i];for(let k=1;k<R.length;k++)if(R[k][i]>r)r=R[k][i];
+      if(x-r>o.nT){m[i]=1;cnt++}}
+    if(cnt>n*.12)busy=true;
+    else if(cnt){const q=W.q;
+      for(let i=0;i<n;i++){if(m[i]!==1)continue;let top=0,a=0,sx=0,sy=0,sr=0,sb=0,sv=0;q[top++]=i;m[i]=2;
+        while(top){const j=q[--top],x=j%w,y=(j-x)/w;a++;sx+=x;sy+=y;sr+=px[j*4];sb+=px[j*4+2];sv+=v[j]-W.mv[j];
+          if(x>0&&m[j-1]===1){m[j-1]=2;q[top++]=j-1}if(x<w-1&&m[j+1]===1){m[j+1]=2;q[top++]=j+1}
+          if(y>0&&m[j-w]===1){m[j-w]=2;q[top++]=j-w}if(y<h-1&&m[j+w]===1){m[j+w]=2;q[top++]=j+w}}
+        const A=a*ka;if(A<.8||A>90)continue;
+        blobs.push({t,x:P.box[0]+(sx/a+.5)*kx,y:P.box[1]+(sy/a+.5)*ky,a:A,s:sv/a,cy:(sb-sr)/a})}}}
+  S.Fr.push({t,busy,b:busy?null:blobs});while(S.Fr.length&&t-S.Fr[0].t>o.win+o.pw+200)S.Fr.shift();
+  blobs.forEach(b=>S.B.push(b));while(S.B.length&&t-S.B[0].t>1500)S.B.shift();
+  let ev=null;const r=evalB(S,t);if(r){S.dbg=S.dbg||{};S.dbg.T=r;
+    if(r.lvl&&(!S.pe||t-S.pe.t>2500||r.lvl>S.pe.lvl)){S.pe={t,lvl:r.lvl};ev=Object.assign({},r);S.ev.push(ev);if(S.ev.length>20)S.ev.shift()}}
+  const ms=nowMs()-T0;S.tm.push(ms);if(S.tm.length>300)S.tm.shift();
+  S.dbg=Object.assign(S.dbg||{},{t,blobs,busy});
+  return{n:blobs.length,busy,ev,ms}}
+
+function evalB(S,t){const o=S.o,F=S.Fr.filter(f=>t-f.t<=o.win);if(F.length<8)return null;
+  const B=[];let f3=0,mx=0,nb=0;for(const f of F){if(!f.b){nb++;continue}if(f.b.length>=3)f3++;if(f.b.length>mx)mx=f.b.length;f.b.forEach(b=>B.push(b))}
+  if(B.length<6)return null;
+  const t0=(F.find(f=>f.b&&f.b.length>=2)||F[0]).t;
+  let sx=0,sy=0;B.forEach(b=>{sx+=b.x;sy+=b.y});const cx=sx/B.length,cy=sy/B.length;
+  const oc=new Set();let rd=[];B.forEach(b=>{const d=Math.hypot(b.x-cx,b.y-cy);rd.push(d);if(d>=6)oc.add(Math.floor((Math.atan2(b.y-cy,b.x-cx)+Math.PI)/(Math.PI/4))&7)});
+  rd.sort((p,q)=>p-q);const rm=rd[rd.length>>1];
+  // la gerbe s'écarte : taches du début plus près du centre que celles de la fin (pluie, neige, grêle : non)
+  const med=a=>{a.sort((p,q)=>p-q);return a.length?a[a.length>>1]:0},tm=t0+(t-t0)/2;
+  const ex=med(B.filter(b=>b.t>tm).map(b=>Math.hypot(b.x-cx,b.y-cy)))-med(B.filter(b=>b.t<=tm).map(b=>Math.hypot(b.x-cx,b.y-cy)));
+  const cyf=B.filter(b=>b.cy>35).length/B.length;
+  // calme juste avant : taches par image dans les 0,6 s avant le départ (une attaque, de la neige… en ont déjà)
+  const Pr=S.Fr.filter(f=>f.t<t0-40&&t0-f.t<=o.pw);let pb=0,pn=0,pbz=0;Pr.forEach(f=>{if(f.b){pb+=f.b.length;pn++}else pbz++});
+  const pre=pn?pb/pn:0;
+  const ag=(t0-(S.ub??-1e9))/1000,C=S.P.cz,inC=cx>=C[0]&&cx<=C[2]&&cy>=C[1]&&cy<=C[3];
+  const r={t0,x:cx,y:cy,s:1,ex,nB:B.length,f3,mx,oc:oc.size,rm,cyf,pre,pn,ag,nF:F.length-nb};
+  // calme avant : mesuré sur 10 images au moins ; sinon (la caméra de la 5e gén. bouge jusqu'aux étoiles) il faut du cyan
+  const qu=pn>=10?pre<1.2:(pre<1.2&&cyf>=.1);
+  r.lvl=!inC||cyf<.08?0:(r.nB>=30&&f3>=8&&oc.size>=6&&rm>=10&&rm<=60&&qu&&ag<=4)?2:(r.nB>=18&&f3>=5&&oc.size>=5&&pre<1.5)?1:0;
+  r.cand=r.nB>=18&&inC;r.sc=r.nB/10+f3/4+oc.size;return r}
 
 const nowMs=()=>typeof performance!=='undefined'?performance.now():Date.now();
 

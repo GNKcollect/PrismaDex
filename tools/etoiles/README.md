@@ -90,3 +90,11 @@ Le moteur ne suit donc pas des taches : pour chaque départ possible, il vérifi
 - `node tools/etoiles/run.js 300 2000 tout --pro=g2` → `resultats-g2.json` : **123 / 123 shiny reconnus, 0 fausse alerte, 1 soupçon**, 0,36 ms par image (médiane).
 - Webcam (pour info) : 50 % seulement → pas proposé avec une webcam, comme pour la 3e gén.
 - **Pas encore vérifié sur une vraie vidéo** de Cristal : le modèle vient du code du jeu, mais seule une vraie vidéo dira si les détails (couleurs, durées) sont justes.
+
+## 4e et 5e générations (profils `g4`, `g5`, moteur « gerbe », 19/12/2026)
+Pas de code décompilé utilisable (4e gén. : émetteur de particules dans un fichier binaire ; 5e gén. : pas de décompilation) : réglé sur 5 vraies vidéos de l'utilisatrice (émulateur, écran du haut de la DS à `160,0,960,720` dans la vidéo 1280 × 720).
+```bash
+node tools/etoiles/video.js <vidéo> 160,0,960,720 --pro=g4   # Diamant, Perle, Platine, HeartGold, SoulSilver
+node tools/etoiles/video.js <vidéo> 160,0,960,720 --pro=g5   # Noir, Blanc, Noir 2, Blanc 2
+```
+Résultats : 5 / 5 reconnus ~0,5 s après la 1re étincelle (aussi 1 image sur 2, et vidéos 640 × 360 très compressées : 19 / 20), 0 fausse alerte sur le reste des vidéos ni sur les vidéos Saphir, Cristal, webcam Émeraude. Pas de combats fabriqués (positions aléatoires). Pas testé : dresseurs, météo, attaques.
