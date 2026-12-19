@@ -60,6 +60,7 @@ Planche PNG d'un combat.
 node tools/etoiles/video.js <vidéo> <x,y,largeur,hauteur de l'écran GBA dans la vidéo | auto> [--dbg=sortie.json]
 ```
 `auto` = la vidéo entière est l'écran du jeu. Les vidéos ne vont **jamais** dans le dépôt.
+`--pro=g2` = Or / Argent / Cristal (écran 160 × 144 ; défaut `g3`). Vraie vidéo Cristal (Roucool shiny, écran à 240,0,800,720) : reconnu, 8 étincelles sur 8, centre (124, 24).
 
 19/12/2026, 2 vidéos de l'utilisatrice (Saphir, carte d'acquisition, ~6 min 45, une quinzaine de rencontres) :
 - les 2 shiny adverses (Nirondelle, Séviper) **reconnus**, 0,16 s après la 1re étoile ;

@@ -10,9 +10,9 @@ const V=A[0],CR=A[1]||'auto',DBG=(FL.find(a=>a.startsWith('--dbg='))||'').slice(
 const info=JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate','-of','json',V]).toString()).streams[0];
 const [fn,fd]=info.r_frame_rate.split('/').map(Number),FPS=fn/fd;
 const c=CR==='auto'?[0,0,info.width,info.height]:CR.split(',').map(Number);
-const W=240,H=160,FS=W*H*4,bx=ET.PRO.g3.box,OW=bx[2],OH=bx[3];
+const PRK=(FL.find(a=>a.startsWith('--pro='))||'--pro=g3').slice(6),PR=ET.PRO[PRK],W=(PR.scr||[240,160])[0],H=(PR.scr||[240,160])[1],FS=W*H*4,bx=PR.box,OW=bx[2],OH=bx[3];
 const p=spawn('ffmpeg',['-v','error','-i',V,'-vf',(PV?`perspective=${PV.split(',').map((v,i)=>(i%2?'y':'x')+(i>>1)+'='+v).join(':')},`:'')+`crop=${c[2]}:${c[3]}:${c[0]}:${c[1]},scale=${W}:${H}:flags=area`,'-f','rawvideo','-pix_fmt','rgba','-']);
-const st=ET.make('g3'),z=new Uint8ClampedArray(OW*OH*4),E=[],TM=[],D=[];let buf=Buffer.alloc(0),k=0;
+const st=ET.make(PRK),z=new Uint8ClampedArray(OW*OH*4),E=[],TM=[],D=[];let buf=Buffer.alloc(0),k=0;
 p.stdout.on('data',d=>{buf=Buffer.concat([buf,d]);while(buf.length>=FS){const f=buf.subarray(0,FS);
   for(let y=0;y<OH;y++)f.copy(Buffer.from(z.buffer),y*OW*4,((y+bx[1])*W+bx[0])*4,((y+bx[1])*W+bx[0]+OW)*4);
   const t=k*1000/FPS;if(DBG)st.dbg={};const r=ET.feed(st,z,OW,OH,t);TM.push(r.ms);
