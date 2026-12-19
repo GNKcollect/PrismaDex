@@ -54,3 +54,15 @@ Planche PNG d'un combat.
 - Les étoiles sont redessinées (formes approchées) et leur trajet suit le même modèle que le moteur.
 - Le vrai jeu peut différer sur des détails que ces tests ne voient pas : animations des Pokémon d'Émeraude, vraies attaques, vraie webcam.
 - Seules de **vraies vidéos** diront si c'est fiable : mode diagnostic de l'étape 2.
+
+## Vraies vidéos (`video.js`)
+```bash
+node tools/etoiles/video.js <vidéo> <x,y,largeur,hauteur de l'écran GBA dans la vidéo | auto> [--dbg=sortie.json]
+```
+`auto` = la vidéo entière est l'écran du jeu. Les vidéos ne vont **jamais** dans le dépôt.
+
+19/12/2026, 2 vidéos de l'utilisatrice (Saphir, carte d'acquisition, ~6 min 45, une quinzaine de rencontres) :
+- les 2 shiny adverses (Nirondelle, Séviper) **reconnus**, 0,16 s après la 1re étoile ;
+- 3 shiny du joueur envoyés au combat : ignorés ;
+- 0 soupçon, 0 fausse alerte ;
+- pareil avec les vidéos abîmées exprès (30 images/s, 480 px, forte compression, zone décalée de quelques pixels).
