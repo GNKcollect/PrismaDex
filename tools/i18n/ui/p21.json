@@ -149,5 +149,9 @@
 "{} en {} rencontre": "{} in {} encounter",
 "plus de 99,9 %": "over 99.9%",
 "Chances cumulées": "Cumulative chances",
-"Son de capture": "Catch sound"
+"Son de capture": "Catch sound",
+"Outils": "Tools",
+"Son du +1": "+1 sound",
+"Son du +1 coupé": "+1 sound off",
+"🔊 Un petit « tic » à chaque rencontre. Pour le couper : bouton « Son du +1 », dans le cadre « Outils » à gauche de la page « En cours ».": "🔊 A small “tick” for each encounter. To turn it off: “+1 sound” button, in the “Tools” box on the left of the “In progress” page."
 }
