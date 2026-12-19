@@ -1,7 +1,7 @@
 /* Service worker de PrismaDex : fonctionnement hors ligne.
    Réseau : toujours « no-cache » (le navigateur revérifie auprès du serveur) pour ne jamais figer une ancienne version dans le cache.
    Pour forcer une mise à jour chez tout le monde, change VERSION à CHAQUE publication : APPV d'index.html + « -n » (compteur caché, ex. 1.1.0-2). APPV (numéro visible) ne change que pour une vraie nouveauté (voir NEWS). */
-const VERSION = '1.10.0-4'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
+const VERSION = '1.10.0-5'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
 const CACHE = 'shinydex-' + VERSION;
 // Sprites, sons, polices, cartouches : presque jamais modifiés, gardés d'une version à l'autre (sinon tout était retéléchargé à chaque publication).
 // Si on change un fichier de ces dossiers SANS changer son nom, monter ce numéro.

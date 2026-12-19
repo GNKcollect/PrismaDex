@@ -2899,7 +2899,7 @@ function entry(e){
 }
 
 /* ===== Shasses en cours ===== */
-const HUK='shinydex-hunts-v1';let HU=[],HUS='',HUF=null,HUPH=0; /* HUPH = espèce du shiny d’une phase en cours d’enregistrement */
+const HUK='shinydex-hunts-v1';let HU=[],HUS='',HUF=null,HUPH=0,HURS=''; /* HURS = shasse dont « Je l’ai trouvé ! » a arrêté le chrono : relancé à la fermeture de la fiche si la shasse continue (phase, ou fiche annulée) */ /* HUPH = espèce du shiny d’une phase en cours d’enregistrement */
 try{HU=clHU(JSON.parse(localStorage.getItem(HUK)||'[]'))}catch(e){HU=[]}
 if(RO){S={};SV=[];HU=[];svf=''} /* page publique : on n’affiche jamais ses propres données */
 /* Chrono resté en marche depuis plus d'une heure sans rencontre (page fermée sans pause) : on l'arrête à la dernière rencontre. */
@@ -3455,7 +3455,7 @@ const hfFields=(h)=>{const sp=h.sp,G=sp?spGames(sp):GAMES.filter(g=>g!=='Autre')
   <label class="w"${sel.includes('Légendes Arceus')?'':' hidden'}>Recherche de cette espèce (Pokédex de Hisui)<select name="rl">${['Niveau inférieur à 10','Niveau 10','Recherche parfaite'].map((t,i)=>`<option value="${i}"${(+h.rl||0)===i?' selected':''}>${t}</option>`).join('')}</select></label>
   <label class="w"${sel.includes('Légendes Z-A')?'':' hidden'}>Pouvoir Étincelle (beignet de Légendes Z-A)<select name="dn">${['Aucun','Niveau 1','Niveau 2','Niveau 3'].map((t,i)=>`<option value="${i}"${(+h.dn||0)===i?' selected':''}>${t}</option>`).join('')}</select></label>
   <label class="w hxw"${sel.some(EVG)?'':' hidden'}><span><input type="checkbox" name="sw"${h.sw?' checked':''}> Sandwich « Rencontre brillante » niv. 3 (Écarlate / Violet)</span></label>`};
-function hFound(h){const G=hG(h);if(G.length>1){const L=dtOf(h.id).filter(d=>dtGL(d,h)&&d.last).sort((a,b)=>b.last-a.last);return openFoundPick(h,L[0])}if(h.run){h.ms=hTime(h);h.run=0;saveHU()}HUF=h.id;cur=h.sp;openDex(h.sp);return openForm({game:G[0],enc:h.n>0?String(h.n):'',hm:h.hm||'',dt:nowLocal(),fm:h.fm||'',sc:h.sc&&CHARM.includes(G[0])?'1':''},h.sp)}
+function hFound(h){const G=hG(h);if(G.length>1){const L=dtOf(h.id).filter(d=>dtGL(d,h)&&d.last).sort((a,b)=>b.last-a.last);return openFoundPick(h,L[0])}if(h.run){h.ms=hTime(h);h.run=0;saveHU();HURS=h.id}HUF=h.id;cur=h.sp;openDex(h.sp);return openForm({game:G[0],enc:h.n>0?String(h.n):'',hm:h.hm||'',dt:nowLocal(),fm:h.fm||'',sc:h.sc&&CHARM.includes(G[0])?'1':''},h.sp)}
 /* « Je l'ai trouvé ! » : ta cible, ou un autre shiny = une phase (le compteur repart à 0, la shasse continue) */
 const hPhT=h=>(h.n||0)+(h.ph||[]).reduce((a,x)=>a+(+x.n||0),0);
 function hPhHTML(h){const L=h.ph||[];if(!L.length)return '';const x=L[L.length-1];
@@ -3482,7 +3482,7 @@ function openFound(h){const d=$('#dlg2'),nm=esc(P[h.sp-1][1]),k=(h.ph||[]).lengt
 /* jeu de la dernière rencontre détectée, sinon 1er jeu de la shasse */
 function hLastG(h){const L=dtOf(h.id).filter(d=>dtGL(d,h)&&d.last).sort((a,b)=>b.last-a.last);return (L[0]&&dtGL(L[0],h))||hG(h)[0]}
 function hPhase(h,t){const sp=spFind(t&&t.sp?t.sp:'');if(!sp)return openFound(h);const G=hG(h),g=hLastG(h);
-  if(h.run){h.ms=hTime(h);h.run=0;saveHU()}HUF=h.id;HUPH=sp;cur=sp;openDex(sp);openForm({game:g,enc:h.n>0?String(h.n):'',hm:h.hm||'',dt:nowLocal(),sc:h.sc&&CHARM.includes(g)?'1':''},sp)}
+  if(h.run){h.ms=hTime(h);h.run=0;saveHU();HURS=h.id}HUF=h.id;HUPH=sp;cur=sp;openDex(sp);openForm({game:g,enc:h.n>0?String(h.n):'',hm:h.hm||'',dt:nowLocal(),sc:h.sc&&CHARM.includes(g)?'1':''},sp)}
 function openFoundPick(h,rc){const d=$('#dlg2'),rg=rc?dtGL(rc,h):'';
   d.innerHTML=`<div class="dh"><h2>✨ Bravo ! Sur quel jeu ?</h2><button class="btn" style="margin-left:auto" data-act="closef">Annuler</button></div><div class="db"><p class="hint" style="margin:0 0 var(--s5)">Choisis le jeu où ${esc(P[h.sp-1][1])} shiny est apparu : la fiche de capture s’ouvrira avec ce jeu.${rg?` La dernière rencontre a été détectée sur <b>${esc(dtName(rc))}</b> (${esc(rg)}).`:''}</p><div class="hfp">${hG(h).map(g=>`<button class="btn${g===rg?' pri':''}" data-act="hfg" data-hid="${h.id}" data-hg="${esc(g)}">${CART[g]?`<img src="c/${CART[g]}.webp" alt="">`:''}<span>${esc(g)}</span>${g===rg?'<small style="font-weight:600">Dernière rencontre détectée</small>':''}</button>`).join('')}</div></div>`;
   if(!d.open)d.showModal()}
@@ -3768,7 +3768,7 @@ let JLAST=null;const jaVit=j=>{const b=document.querySelector('[data-v="vit"]');
 $('#dlg').addEventListener('close',()=>{if(!JADD||$('#dlg').open)return;const j=JADD;JADD=null;
   if(view==='hu'){let t=$('#tst');if(t)document.body.appendChild(t);/* le message (« Bravo ! »… + Annuler) était dans la fiche fermée */if(!HU.length)return setTimeout(()=>jaVit(j),80);JLAST=j;if(!t){toast(P[j.sp-1][1]+' est rangé dans ta Vitrine.');t=$('#tst')}const x=t&&t.querySelector('.tx');if(x)x.insertAdjacentHTML('beforebegin','<button type="button" class="ua" data-act="javit">Voir dans la Vitrine</button>');return}
   setTimeout(()=>jaGo(j),80)});
-$('#dlg2').addEventListener('close',()=>{if($('#dlg2').open)return; /* rouverte aussitôt (ex. « Sur quel jeu ? » → fiche) : l’événement arrive après, ne rien effacer */editing=null;HUF=null;HUPH=0;$('#dlg').classList.remove('under')});
+$('#dlg2').addEventListener('close',()=>{if($('#dlg2').open)return; /* rouverte aussitôt (ex. « Sur quel jeu ? » → fiche) : l’événement arrive après, ne rien effacer */editing=null;HUF=null;HUPH=0;$('#dlg').classList.remove('under');if(HURS){const h=HU.find(x=>x.id===HURS);HURS='';if(h&&!h.run){huToggle(h);if(view==='hu')render()}}});
 document.addEventListener('change',ev=>{
   {const hf=ev.target.closest&&ev.target.closest('#hf');if(hf){if(ev.target.name==='sp')ev.target.setCustomValidity('');return hfSync(hf,ev.target.name)}}
   if(ev.target.id==='gens'){gen=+ev.target.value;return render()}
