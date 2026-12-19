@@ -144,5 +144,10 @@
 "Tes données sont enregistrées dans ce navigateur{}. Télécharge de temps en temps un fichier .json et range-le ailleurs (ordinateur, clé USB…) : c’est ta copie de secours.": "Your data is saved in this browser{}. Download a .json file from time to time and keep it elsewhere (computer, USB stick…): it’s your backup copy.",
 "Tes données sont enregistrées dans ce navigateur et dans ton Google Drive. Télécharge de temps en temps un fichier .json et range-le ailleurs (ordinateur, clé USB…) : c’est ta copie de secours.": "Your data is saved in this browser and in your Google Drive. Download a .json file from time to time and keep it elsewhere (computer, USB stick…): it’s your backup copy.",
 ": tout est enregistré tout seul, à chaque changement. Rien à faire avant de quitter.": ": everything is saved automatically, on every change. Nothing to do before leaving.",
-": une copie de tes données est prise avant chaque action risquée (import, suppression, remise à 0…), à retrouver dans l’onglet « Points de restauration ».": ": a copy of your data is taken before each risky action (import, deletion, reset…), to be found in the “Restore points” tab."
+": une copie de tes données est prise avant chaque action risquée (import, suppression, remise à 0…), à retrouver dans l’onglet « Points de restauration ».": ": a copy of your data is taken before each risky action (import, deletion, reset…), to be found in the “Restore points” tab.",
+"{} en {} rencontres": "{} in {} encounters",
+"{} en {} rencontre": "{} in {} encounter",
+"plus de 99,9 %": "over 99.9%",
+"Chances cumulées": "Cumulative chances",
+"Son de capture": "Catch sound"
 }
