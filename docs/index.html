@@ -100,7 +100,7 @@ input[type=search]{flex:1;min-width:150px}
 input,select{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;width:100%}select{background-color:var(--gbtn);border-color:var(--gbb);box-shadow:var(--gbsh)}select option,select optgroup{background:var(--panel);color:var(--ink)}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 main{max-width:1100px;margin:0 auto;padding:16px 20px 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px}
 .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 6px 10px;text-align:center;cursor:pointer;overflow:hidden}
 img{image-rendering:pixelated}.hsp{position:relative;outline:0}.hsp img{image-rendering:pixelated}.hsp .st{display:block}.hsp .an{position:absolute;left:50%;bottom:50%;transform:translate(-50%,50%);max-width:150px;max-height:150px;width:auto;height:auto}
 .hsp.z4 .an{max-width:280px;max-height:280px}
@@ -474,7 +474,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .grid .card,.vit .card{background-color:var(--gcard);background-image:var(--gtint),var(--gpatb);background-size:100% 100%,var(--gts,320px) var(--gts,320px);background-position:0 0,var(--gx,0) var(--gy,0);border:1px solid var(--gbd);border-radius:14px;padding-bottom:13px;box-shadow:var(--gsh)}
 .grid .card.on,.vit .card.on{background-image:radial-gradient(circle closest-side at 50% 40%,rgba(255,138,31,.24),transparent 90%),var(--gtinton),var(--gpatb);background-size:100% 100%,100% 100%,var(--gts,320px) var(--gts,320px);background-position:0 0,0 0,var(--gx,0) var(--gy,0);border-color:rgba(255,154,61,.6)}
 .grid .card:hover,.vit .card:hover{border-color:rgba(255,154,61,.85)}
-.vit{background:none;border:0;padding:0;gap:12px}
+.vit{background:none;border:0;padding:0;gap:14px}
 </style>
 <style>/* ===== Reflet de lumière au survol des cartes (Pokédex, À shasser, Vitrine) : bande claire qui traverse la carte une fois,
    en arrière-plan (sous le sprite et le texte, grâce à isolation + z-index:-1), seulement à la souris. Animation de transform uniquement (fluide). ===== */
