@@ -260,7 +260,7 @@ function evalB(S,t){const o=S.o,F=S.Fr.filter(f=>t-f.t<=o.win);if(F.length<8)ret
   const r={t0,x:cx,y:cy,s:1,ex,nB:B.length,f3,mx,oc:oc.size,rm,cyf,pre,pn,ag,nF:F.length-nb};
   // calme avant : mesuré sur 10 images au moins ; sinon (la caméra de la 5e gén. bouge jusqu'aux étoiles) il faut du cyan
   const qu=pn>=10?pre<1.2:(pre<1.2&&cyf>=.1);
-  r.lvl=!inC||cyf<.08?0:(r.nB>=30&&f3>=8&&oc.size>=6&&rm>=10&&rm<=60&&qu&&ag<=4)?2:(r.nB>=18&&f3>=5&&oc.size>=5&&pre<1.5)?1:0;
+  r.lvl=!inC||cyf<.08?0:(r.nB>=30&&f3>=8&&oc.size>=6&&rm>=10&&rm<=60&&mx<=24&&qu&&ag<=2.5)?2:(r.nB>=18&&f3>=5&&oc.size>=5&&pre<1.5)?1:0;
   r.cand=r.nB>=18&&inC;r.sc=r.nB/10+f3/4+oc.size;return r}
 
 const nowMs=()=>typeof performance!=='undefined'?performance.now():Date.now();
