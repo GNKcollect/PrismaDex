@@ -74,3 +74,10 @@ Puis 1 vidéo webcam sur DS (Émeraude, Mew, 8 min 40) : Mew shiny **reconnu** (
 - Le moteur retire les **taches immobiles** (même endroit pendant 100 ms : ce n'est pas une étoile).
 - 600 nouveaux combats (graine 11000) : 91,8 % reconnus, 0 fausse alerte, 34 soupçons (5,7 %).
 - `ETJS=<fichier> node run.js …` : essayer une autre version du moteur (comparaison avant / après).
+
+## Mode diagnostic dans le navigateur (`docs/etoiles-diag.html`)
+Page d’essai (branche `test`), même moteur que l’appli : ouvrir une vidéo (elle reste sur l’appareil) ou une source en direct,
+entourer l’écran du jeu (4 coins déplaçables si l’écran est filmé de biais), lancer la lecture.
+Montre les taches, les étoiles prévues, les critères de « reconnu », les mesures (images perdues, temps de calcul), la chronologie et les événements.
+« Télécharger le diagnostic (.json) » : fichier local, jamais envoyé. En local : `cd docs && python3 -m http.server 8000` puis `http://localhost:8000/etoiles-diag.html`.
+Vérifié sur des extraits des vraies vidéos (réencodés en WebM pour le Chromium de Playwright, qui ne lit pas le H.264) : mêmes événements que `video.js`.

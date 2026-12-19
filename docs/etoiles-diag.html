@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PrismaDex – Diagnostic des étoiles du shiny</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<!-- Mode diagnostic de la détection des étoiles du shiny (branche test, en essai).
+     Même moteur que l'appli (etoiles.js). La vidéo reste dans le navigateur : rien n'est envoyé ni enregistré
+     (seulement le cadre de l'écran du jeu, dans localStorage, et le .json si on clique sur « Télécharger »). -->
+<style>
+:root{--bg:#1b1b1b;--panel:#282828;--ink:#f2f2f2;--mut:#a8a8a8;--line:#3a3a3a;--glow:#ff8a1f;--acc:#ff9a3d;--ok:#4fd27a;--sus:#ffb02e;--bad:#ff6b5b;--zone:#3fd27a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font,system-ui),system-ui,sans-serif;font-size:15px}
+a{color:var(--acc)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:18px 24px;border-bottom:1px solid var(--line)}
+h1{font-family:var(--font-titre,inherit);font-size:40px;font-weight:400;margin:0;line-height:1}
+h1 b{color:var(--glow);font-weight:400}
+h2{font-size:16px;margin:0 0 10px;color:var(--acc)}
+.tag{border:1px solid var(--glow);color:var(--acc);border-radius:99px;padding:3px 10px;font-size:13px}
+.priv{color:var(--mut);font-size:13px;margin-left:auto}
+main{padding:20px 24px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 380px;max-width:1700px;margin:0 auto}
+@media (max-width:1100px){main{grid-template-columns:minmax(0,1fr)}}
+.pn{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn,select{font:inherit;color:var(--ink);background:#333;border:1px solid #4a4a4a;border-radius:10px;padding:8px 12px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--glow);color:#1b1b1b;border-color:var(--glow);font-weight:600}
+.btn.on{background:#4a3a28;border-color:var(--glow)}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=file]{display:none}
+.steps{margin:0;padding-left:20px;color:var(--mut);line-height:1.6}
+.steps b{color:var(--ink)}
+.stg{position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden;margin-top:12px;touch-action:none;user-select:none}
+.stg video{display:block;width:100%;height:100%}
+.stg canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.stg .ph[hidden]{display:none}
+.stg .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);padding:20px;text-align:center}
+.ctl{margin-top:10px}
+.ctl label{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:14px}
+.ctl .tm{font-variant-numeric:tabular-nums;color:var(--mut);min-width:120px}
+#zc{width:100%;image-rendering:pixelated;background:#000;border-radius:8px;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td{padding:4px 6px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right}
+td.ok{color:var(--ok)}td.no{color:var(--bad)}
+.lv{font-weight:700;padding:6px 10px;border-radius:8px;text-align:center;margin-bottom:8px;background:#333}
+.lv.l2{background:var(--ok);color:#102}.lv.l1{background:var(--sus);color:#210}
+.mut{color:var(--mut);font-size:13px}
+#tl{width:100%;height:110px;display:block;background:#202020;border-radius:8px;cursor:pointer}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;color:var(--mut);font-size:13px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.evs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));margin-top:12px}
+.ev{border:1px solid var(--line);border-radius:10px;padding:10px;background:#222;cursor:pointer}
+.ev:hover{border-color:var(--ink)}
+.ev.l2{border-color:var(--ok)}.ev.l1{border-color:var(--sus)}
+.ev canvas{width:100%;image-rendering:pixelated;border-radius:6px;display:block;margin-bottom:6px;background:#000}
+.ev b{display:block}
+.full{grid-column:1/-1}
+.kbd{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1><b>Prisma</b>Dex</h1>
+  <div><div style="font-weight:600">Diagnostic des étoiles du shiny</div><div class="mut">Même moteur que la Détection auto</div></div>
+  <span class="tag" id="pro">3e génération · expérimental</span>
+  <span class="priv">🔒 La vidéo reste sur ton appareil : rien n’est envoyé.</span>
+</header>
+<main>
+<section class="pn">
+  <div class="row">
+    <label class="btn pri" for="fi">Ouvrir une vidéo</label><input type="file" id="fi" accept="video/*">
+    <select id="cams" aria-label="Caméra"><option value="">Webcam / carte d’acquisition…</option></select>
+    <button class="btn" id="scr">Fenêtre ou écran</button>
+    <button class="btn" id="stop" disabled>Arrêter la source</button>
+  </div>
+  <ol class="steps" style="margin-top:12px">
+    <li><b>Ouvre</b> une vidéo de combat ou une source en direct.</li>
+    <li><b>Entoure l’écran du jeu</b> (sans le bord de la console) : glisse sur l’image, puis tire les 4 coins si l’écran est filmé de biais.</li>
+    <li><b>Lance la lecture</b>. La zone verte est celle que lit le moteur (l’adversaire).</li>
+  </ol>
+  <div class="stg" id="stg" style="aspect-ratio:3/2"><video id="vd" playsinline muted></video><canvas id="ov"></canvas><div class="ph" id="ph">Aucune source pour l’instant.</div></div>
+  <div class="row ctl">
+    <button class="btn" id="pp" disabled>▶ Lecture</button>
+    <button class="btn" id="sb" disabled title="Image d’avant (←)">◀ 1 image</button>
+    <button class="btn" id="sf" disabled title="Image suivante (→)">1 image ▶</button>
+    <select id="spd" aria-label="Vitesse"><option value="1">Vitesse ×1</option><option value="0.5">×0,5</option><option value="0.25">×0,25</option></select>
+    <span class="tm" id="tm">0:00.00</span>
+    <button class="btn" id="draw" title="Glisser sur l’image pour entourer l’écran">Entourer l’écran</button>
+    <button class="btn" id="whole">Image entière</button>
+    <label><input type="checkbox" id="oB" checked> Taches</label>
+    <label><input type="checkbox" id="oM" checked> Modèle</label>
+    <label><input type="checkbox" id="oP" checked> Pause sur un shiny</label>
+  </div>
+  <div class="kbd" style="margin-top:6px">Espace = lecture / pause · ← → = image par image (en pause)</div>
+</section>
+<aside style="display:grid;gap:18px;align-content:start">
+  <section class="pn">
+    <h2>Ce que voit le moteur</h2>
+    <canvas id="zc" width="512" height="352"></canvas>
+    <div class="mut" style="margin-top:6px">Zone de l’adversaire ramenée à 128 × 88 pixels du jeu. <span style="color:var(--acc)">●</span> tache de l’image, <span style="color:#b07a3a">●</span> taches d’avant, <span style="color:var(--ok)">○</span> étoiles prévues par le modèle.</div>
+  </section>
+  <section class="pn">
+    <h2>Meilleure hypothèse</h2>
+    <div class="lv" id="lv">Rien pour l’instant</div>
+    <table id="crit"></table>
+    <div class="mut" style="margin-top:6px">Le score n’est pas une probabilité. « Reconnu » demande que tout soit vert.</div>
+  </section>
+  <section class="pn">
+    <h2>Mesures</h2>
+    <table id="ms"></table>
+  </section>
+</aside>
+<section class="pn full">
+  <h2>Chronologie</h2>
+  <canvas id="tl"></canvas>
+  <div class="leg"><span><i style="background:#8a6a3a"></i>taches par image</span><span><i style="background:#555"></i>image ignorée (écran qui bouge)</span><span><i style="background:var(--sus)"></i>soupçon</span><span><i style="background:var(--ok)"></i>shiny reconnu</span><span><i style="background:#e33"></i>temps de calcul &gt; 16 ms</span><span>Clic = aller à ce moment</span></div>
+</section>
+<section class="pn full">
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Événements <span class="mut" id="evn"></span></h2><button class="btn" id="dl" disabled>Télécharger le diagnostic (.json)</button></div>
+  <div class="evs" id="evs"></div>
+  <div class="mut" id="evh" style="margin-top:8px">Aucun événement. Un soupçon n’est jamais une alerte : seul « Shiny reconnu » en donnera une dans l’appli.</div>
+</section>
+</main>
+<script src="etoiles.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),vd=$('vd'),ov=$('ov'),stg=$('stg'),zc=$('zc'),zx=zc.getContext('2d'),tl=$('tl'),tx=tl.getContext('2d');
+const PK='g3',P=ET.PRO[PK],GW=240,GH=160,BX=P.box,OW=BX[2],OH=BX[3];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mm=ms=>{const s=Math.max(0,ms)/1000;return Math.floor(s/60)+':'+(s%60).toFixed(2).padStart(5,'0')};
+// ---- état
+let ST=ET.make(PK),SRC=null,LIVE=0,Q=null,H=null,TAB=null,CROP=null,FPS=0,LT=null,LPF=null,TL=[],EV=[],LOST=0,NF=0,NB=0,REC=[],DRAG=null,DRAW=0,DUR=0,T0L=0;
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+const zs=document.createElement('canvas');zs.width=OW;zs.height=OH;const zsx=zs.getContext('2d');let ZID=zsx.createImageData(OW,OH);
+const px=new Uint8ClampedArray(OW*OH*4);
+// ---- écran du jeu : 4 coins (haut gauche, haut droit, bas droit, bas gauche), en pixels de la vidéo
+const VW=()=>vd.videoWidth||1,VH=()=>vd.videoHeight||1;
+function qDef(){return[[0,0],[VW(),0],[VW(),VH()],[0,VH()]]}
+function qKey(){return 'shinydex-etdiag-'+(LIVE?'live':'file')+'-'+VW()+'x'+VH()}
+function qSave(){try{localStorage.setItem(qKey(),JSON.stringify(Q))}catch(e){}}
+function qLoad(){try{const q=JSON.parse(localStorage.getItem(qKey())||'null');if(Array.isArray(q)&&q.length===4&&q.every(p=>p.length===2&&p.every(Number.isFinite)))return q}catch(e){}return qDef()}
+// carré unité → quadrilatère (projection)
+function homo(q){const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;
+  let a,b,c,d,e,f,g=0,h=0;
+  if(Math.abs(dx3)<1e-9&&Math.abs(dy3)<1e-9){a=x1-x0;b=x2-x1;c=x0;d=y1-y0;e=y2-y1;f=y0}
+  else{const det=dx1*dy2-dx2*dy1;g=(dx3*dy2-dx2*dy3)/det;h=(dx1*dy3-dx3*dy1)/det;a=x1-x0+g*x1;b=x3-x0+h*x3;c=x0;d=y1-y0+g*y1;e=y3-y0+h*y3;f=y0}
+  return(u,v)=>{const w=g*u+h*v+1;return[(a*u+b*v+c)/w,(d*u+e*v+f)/w]}}
+const g2v=(x,y)=>H(x/GW,y/GH);// pixel du jeu → pixel de la vidéo
+// table d'échantillonnage : pour chaque pixel du jeu de la zone, n×n points de l'image découpée
+function build(){H=homo(Q);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const[u,v]of[[BX[0],BX[1]],[BX[0]+OW,BX[1]],[BX[0]+OW,BX[1]+OH],[BX[0],BX[1]+OH]]){const[x,y]=g2v(u,v);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
+  x0=Math.max(0,Math.floor(x0)-2);y0=Math.max(0,Math.floor(y0)-2);x1=Math.min(VW(),Math.ceil(x1)+2);y1=Math.min(VH(),Math.ceil(y1)+2);
+  const bw=Math.max(1,x1-x0),bh=Math.max(1,y1-y0),sc=Math.min(1,512/bw,352/bh),cw=Math.max(1,Math.round(bw*sc)),ch=Math.max(1,Math.round(bh*sc));
+  cv.width=cw;cv.height=ch;const n=Math.max(1,Math.min(4,Math.round(Math.min(cw/OW,ch/OH))));
+  const T=new Int32Array(OW*OH*n*n);let k=0;
+  for(let gy=0;gy<OH;gy++)for(let gx=0;gx<OW;gx++)for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const[x,y]=g2v(BX[0]+gx+(i+.5)/n,BX[1]+gy+(j+.5)/n);
+    const X=Math.min(cw-1,Math.max(0,Math.floor((x-x0)*sc))),Y=Math.min(ch-1,Math.max(0,Math.floor((y-y0)*sc)));T[k++]=(Y*cw+X)*4}
+  TAB=T;CROP={x0,y0,bw,bh,cw,ch,n};ET.reset(ST)}
+// ---- une image de la vidéo
+function grab(){const C=CROP;cx.drawImage(vd,C.x0,C.y0,C.bw,C.bh,0,0,C.cw,C.ch);const d=cx.getImageData(0,0,C.cw,C.ch).data,n2=C.n*C.n,T=TAB;
+  for(let p=0,k=0;p<OW*OH*4;p+=4){let r=0,g=0,b=0;for(let s=0;s<n2;s++){const q=T[k++];r+=d[q];g+=d[q+1];b+=d[q+2]}px[p]=r/n2;px[p+1]=g/n2;px[p+2]=b/n2;px[p+3]=255}}
+function onFrame(now,md){if(!SRC)return;reqF();
+  const t=LIVE?performance.now()-T0L:md.mediaTime*1000;
+  if(LPF!=null&&md.presentedFrames-LPF>1&&!vd.seeking)LOST+=md.presentedFrames-LPF-1;LPF=md.presentedFrames;
+  if(!LIVE&&LT!=null&&t>LT){const d=t-LT;if(d<60)REC.push(d)}
+  if(!LIVE&&LT!=null&&(t<LT||t-LT>500))ET.reset(ST);
+  if(LT!=null&&t===LT){draw();return}LT=t;
+  if(!LIVE&&REC.length>=8){const s=REC.slice(-40).sort((a,b)=>a-b);FPS=1000/s[s.length>>1]}
+  const a0=performance.now();grab();const r=ET.feed(ST,px,OW,OH,t),a1=performance.now();
+  NF++;if(r.busy)NB++;const ms=a1-a0;
+  TL.push({t,n:r.n,b:r.busy?1:0,ms,me:r.ms,lv:r.ev?r.ev.lvl:0});if(LIVE)while(TL.length&&t-TL[0].t>60000)TL.shift();
+  ZID.data.set(px);
+  if(r.ev)addEv(r.ev,t);
+  STAT.push({w:performance.now(),ms});while(STAT.length&&STAT[0].w<performance.now()-2000)STAT.shift();
+  draw()}
+const STAT=[];
+function reqF(){if(vd.requestVideoFrameCallback)vd.requestVideoFrameCallback(onFrame);else requestAnimationFrame(n=>onFrame(n,{mediaTime:vd.currentTime,presentedFrames:NF+1}))}
+// ---- événements
+function addEv(e,t){const c=document.createElement('canvas');c.width=OW*3;c.height=OH*3;const k=c.getContext('2d');k.imageSmoothingEnabled=false;
+  zsx.putImageData(ZID,0,0);k.drawImage(zs,0,0,OW*3,OH*3);
+  const old=EV.find(x=>Math.abs(x.t0-e.t0)<300&&Math.hypot(x.x-e.x,x.y-e.y)<20);
+  const E={t0:e.t0,t,lvl:e.lvl,x:e.x,y:e.y,s:e.s,sc:e.sc,nS:e.nS,nF:e.nF,cov:e.cov,pr:e.pr,gr:e.gr,big:e.big,pre:e.pre,m:(e.m||[]).map(b=>({t:b.t,x:b.x,y:b.y,a:b.a})),img:c};
+  marks(k,3,E,null);
+  if(old)Object.assign(old,E);else EV.push(E);EV.sort((a,b)=>a.t0-b.t0);evUI();
+  if(e.lvl===2&&$('oP').checked&&!LIVE)vd.pause()}
+function evUI(){$('evn').textContent=EV.length?`(${EV.filter(e=>e.lvl===2).length} reconnu, ${EV.filter(e=>e.lvl===1).length} soupçon)`:'';$('evh').hidden=EV.length>0;$('dl').disabled=!TL.length;
+  const box=$('evs');box.textContent='';
+  EV.forEach((e,i)=>{const d=document.createElement('div');d.className='ev l'+e.lvl;d.dataset.i=i;d.appendChild(e.img);
+    const p=document.createElement('div');p.innerHTML=`<b style="color:${e.lvl===2?'var(--ok)':'var(--sus)'}">${e.lvl===2?'✦ Shiny reconnu':'Soupçon'}</b>`+
+      `<span class="mut">1re étoile ${LIVE?'à '+mm(e.t0)+' du début':mm(e.t0)} · vu ${Math.round(e.t-e.t0)} ms après</span><br>`+
+      `<span class="mut">${e.nS} étoiles · ${e.nF} images · vues ${Math.round(e.cov*100)} % · sur le trajet ${Math.round(e.pr*100)} % · score ${e.sc.toFixed(1)}</span>`;
+    d.appendChild(p);box.appendChild(d)})}
+$('evs').addEventListener('click',ev=>{const d=ev.target.closest('.ev');if(!d||LIVE)return;const e=EV[+d.dataset.i];seek(Math.max(0,e.t0-2000))});
+// ---- dessins
+function marks(k,z,T,t){// k : contexte en pixels de la zone × z
+  const X=x=>(x-BX[0])*z,Y=y=>(y-BX[1])*z;
+  if(t!=null&&$('oB').checked){for(const b of ST.B){if(t-b.t>700||b.t>t)continue;const r=Math.max(2,Math.sqrt(b.a)/1.6)*z/2+1.5;k.globalAlpha=b.t===t?1:.25+.5*(1-(t-b.t)/700);
+    k.strokeStyle=b.t===t?'#ff9a3d':'#b07a3a';k.lineWidth=b.t===t?2:1.2;k.beginPath();k.arc(X(b.x),Y(b.y),r,0,7);k.stroke()}k.globalAlpha=1}
+  if(!T||!$('oM').checked)return;
+  const col=T.lvl===2?'#4fd27a':T.lvl===1?'#ffb02e':'#8a8a8a';k.strokeStyle=col;k.lineWidth=1;k.setLineDash([3,3]);
+  k.beginPath();k.arc(X(T.x),Y(T.y),24*T.s*z,0,7);k.stroke();k.beginPath();k.moveTo(X(T.x-32*T.s),Y(T.y+32*T.s));k.lineTo(X(T.x+32*T.s),Y(T.y-32*T.s));k.stroke();k.setLineDash([]);
+  k.beginPath();k.moveTo(X(T.x)-6,Y(T.y));k.lineTo(X(T.x)+6,Y(T.y));k.moveTo(X(T.x),Y(T.y)-6);k.lineTo(X(T.x),Y(T.y)+6);k.stroke();
+  if(t==null){(T.m||[]).forEach(b=>{k.strokeStyle='#4fd27a';k.lineWidth=2;k.beginPath();k.arc(X(b.x),Y(b.y),Math.max(3,Math.sqrt(b.a)*z/3),0,7);k.stroke()});return}
+  const f=(t-T.t0)*ET.RATE/1000;if(f<1||f>=P.F)return;const o=new Float64Array(80),n=P.st(f,o);
+  for(let j=0;j<n;j+=4){const r=(o[j+2]===2?5:o[j+2]===1?3:2)*z/1.5;k.strokeStyle='#4fd27a';k.lineWidth=1.5;k.beginPath();k.arc(X(T.x+T.s*o[j]),Y(T.y+T.s*o[j+1]),r,0,7);k.stroke()}}
+function curT(){const T=ST.dbg&&ST.dbg.T;return T&&(T.cand||T.lvl)&&LT-T.t0<P.F*1000/ET.RATE+700?T:null}
+function draw(){// vue agrandie de la zone
+  zx.imageSmoothingEnabled=false;zsx.putImageData(ZID,0,0);zx.drawImage(zs,0,0,zc.width,zc.height);if(ST.dbg&&ST.dbg.busy){zx.fillStyle='rgba(0,0,0,.45)';zx.fillRect(0,0,zc.width,zc.height);zx.fillStyle='#ddd';zx.font='15px system-ui';zx.fillText('Image ignorée : l’écran bouge',10,22)}
+  const T=curT();marks(zx,4,T,LT);
+  // calque de la vidéo
+  const W=ov.clientWidth,Hh=ov.clientHeight,dp=devicePixelRatio||1;if(ov.width!==Math.round(W*dp)){ov.width=Math.round(W*dp);ov.height=Math.round(Hh*dp)}
+  const k=ov.getContext('2d');k.setTransform(dp,0,0,dp,0,0);k.clearRect(0,0,W,Hh);if(!SRC||!H)return;
+  const s=W/VW(),V=(x,y)=>{const[a,b]=g2v(x,y);return[a*s,b*s]};
+  const poly=(pts,st,dash,lw)=>{k.strokeStyle=st;k.lineWidth=lw||1.5;k.setLineDash(dash||[]);k.beginPath();pts.forEach((p,i)=>i?k.lineTo(p[0],p[1]):k.moveTo(p[0],p[1]));k.closePath();k.stroke();k.setLineDash([])};
+  poly(Q.map(p=>[p[0]*s,p[1]*s]),'rgba(255,255,255,.8)',[6,4]);
+  const zq=[V(BX[0],BX[1]),V(BX[0]+OW,BX[1]),V(BX[0]+OW,BX[1]+OH),V(BX[0],BX[1]+OH)];
+  k.fillStyle='rgba(63,210,122,.07)';k.beginPath();zq.forEach((p,i)=>i?k.lineTo(...p):k.moveTo(...p));k.closePath();k.fill();poly(zq,'rgba(63,210,122,.7)');
+  k.fillStyle='#fff';Q.forEach(p=>{k.beginPath();k.arc(p[0]*s,p[1]*s,6,0,7);k.fill()});
+  if($('oB').checked)for(const b of ST.B){if(LT-b.t>700||b.t>LT)continue;const[x,y]=V(b.x,b.y);k.globalAlpha=b.t===LT?1:.4;k.strokeStyle='#ff9a3d';k.lineWidth=2;k.beginPath();k.arc(x,y,Math.max(4,Math.sqrt(b.a)*s*Q2S()/2+2),0,7);k.stroke()}k.globalAlpha=1;
+  if(T&&$('oM').checked){const f=(LT-T.t0)*ET.RATE/1000;if(f>=1&&f<P.F){const o=new Float64Array(80),n=P.st(f,o);k.strokeStyle=T.lvl===2?'#4fd27a':T.lvl===1?'#ffb02e':'#aaa';
+    for(let j=0;j<n;j+=4){const[x,y]=V(T.x+T.s*o[j],T.y+T.s*o[j+1]);k.lineWidth=1.5;k.beginPath();k.arc(x,y,(o[j+2]===2?5:o[j+2]===1?3:2)*s*Q2S()+2,0,7);k.stroke()}}}
+  const R=DRAW&&DRAG&&DRAG.r;if(R)poly([[R[0],R[1]],[R[2],R[1]],[R[2],R[3]],[R[0],R[3]]],'#ff8a1f',[4,3],2);
+  $('tm').textContent=LIVE?'En direct':mm(vd.currentTime*1000)+(DUR?' / '+mm(DUR*1000):'');
+  if(++DC%4===0){critUI(T);msUI();tlDraw()}}
+let DC=0;
+const Q2S=()=>Math.hypot(Q[1][0]-Q[0][0],Q[1][1]-Q[0][1])/GW;// pixels de la vidéo par pixel du jeu
+function critUI(T){const lv=$('lv');if(!T){lv.className='lv';lv.textContent='Rien pour l’instant';$('crit').innerHTML='';return}
+  lv.className='lv l'+T.lvl;lv.textContent=T.lvl===2?'✦ Shiny reconnu':T.lvl===1?'Soupçon':'Candidat écarté';
+  const C=[['Étoiles différentes',T.nS,T.nS>=5,'≥ 5'],['Les 2 groupes',T.gr,T.gr>1,'2'],['Images avec étoiles',T.nF,T.nF>=3,'≥ 3'],['Étoiles attendues vues',Math.round(T.cov*100)+' %',T.cov>=.45,'≥ 45 %'],
+    ['Taches sur le trajet',Math.round(T.pr*100)+' %',T.pr>=.8,'≥ 80 %'],['Grande étoile vue',T.big?'oui':'non',!!T.big,'oui'],['Taches juste avant',T.pre,T.pre<6,'< 6'],['Taille',Math.round(T.s*100)+' %',1,''],['Score',T.sc.toFixed(1),1,'']];
+  $('crit').innerHTML=C.map(c=>`<tr><td>${esc(c[0])}</td><td class="mut">${esc(c[3])}</td><td class="${c[3]?(c[2]?'ok':'no'):''}">${esc(c[1])}</td></tr>`).join('')}
+function msUI(){const L=TL.slice(-600),s=L.map(x=>x.ms).sort((a,b)=>a-b),e=L.map(x=>x.me).sort((a,b)=>a-b),Q=(s,p)=>s.length?s[Math.min(s.length-1,Math.floor(s.length*p))].toFixed(2)+' ms':'–',q=p=>Q(s,p);
+  const ips=STAT.length>1?((STAT.length-1)/((STAT[STAT.length-1].w-STAT[0].w)/1000)).toFixed(1):'–';
+  const R=[['Images analysées',NF],['Images par seconde (réelles)',ips],['Images de la vidéo',FPS?FPS.toFixed(1)+' i/s':(LIVE?'–':'…')],['Images perdues',LOST+(NF?' ('+(LOST/(NF+LOST)*100).toFixed(1)+' %)':'')],
+    ['Images ignorées (écran qui bouge)',NB],['Moteur seul : médian',Q(e,.5)],['Moteur seul : 95 %',Q(e,.95)],['Lecture de l’image + moteur : médian',q(.5)],['Lecture de l’image + moteur : 95 %',q(.95)],['Lecture de l’image + moteur : max',s.length?s[s.length-1].toFixed(1)+' ms':'–'],
+    ['Taches dans la mémoire',ST.B.length],['Lecture de la zone',CROP?`${CROP.cw}×${CROP.ch}, ${CROP.n*CROP.n} points par pixel`:'–'],['Pixels de la vidéo par pixel du jeu',Q?Q2S().toFixed(2):'–']];
+  $('ms').innerHTML=R.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}
+function tlRange(){if(LIVE){const e=TL.length?TL[TL.length-1].t:0;return[e-60000,e]}return[0,Math.max(1,(DUR||1)*1000)]}
+function tlDraw(){const W=tl.clientWidth,Hh=tl.clientHeight,dp=devicePixelRatio||1;if(tl.width!==Math.round(W*dp)){tl.width=Math.round(W*dp);tl.height=Math.round(Hh*dp)}
+  tx.setTransform(dp,0,0,dp,0,0);tx.clearRect(0,0,W,Hh);const[a,b]=tlRange(),X=t=>(t-a)/(b-a)*W,base=Hh-22;
+  for(const f of TL){const x=X(f.t);if(x<0||x>W)continue;if(f.b){tx.fillStyle='#4a4a4a';tx.fillRect(x,8,Math.max(1,W/(b-a)*20),base-8)}
+    if(f.n){tx.fillStyle='#8a6a3a';const h=Math.min(base-8,f.n*6);tx.fillRect(x,base-h,1.2,h)}if(f.ms>16){tx.fillStyle='#e33';tx.fillRect(x,base+2,1.5,5)}}
+  for(const e of EV){const x=X(e.t0);tx.fillStyle=e.lvl===2?'#4fd27a':'#ffb02e';tx.fillRect(x-1.5,0,3,base);tx.beginPath();tx.moveTo(x-6,0);tx.lineTo(x+6,0);tx.lineTo(x,9);tx.fill()}
+  const ct=LIVE?b:vd.currentTime*1000;tx.fillStyle='#fff';tx.fillRect(X(ct)-1,0,2,base);
+  tx.fillStyle='#a8a8a8';tx.font='12px system-ui';tx.textBaseline='bottom';
+  const st=(b-a)>300000?60000:(b-a)>60000?10000:5000;for(let t=Math.ceil(a/st)*st;t<=b;t+=st){const x=X(t);tx.fillRect(x,base,1,4);tx.fillText(LIVE?'−'+Math.round((b-t)/1000)+' s':mm(t).replace(/\.\d\d$/,''),x+3,Hh-2)}}
+tl.addEventListener('click',e=>{if(LIVE||!SRC)return;const r=tl.getBoundingClientRect(),[a,b]=tlRange();seek(a+(e.clientX-r.left)/r.width*(b-a))});
+// ---- lecture
+function seek(ms){vd.currentTime=Math.max(0,ms/1000);if(!vd.paused)return;LT=null}
+function playUI(){$('pp').textContent=vd.paused?'▶ Lecture':'❚❚ Pause'}
+$('pp').onclick=()=>{if(LIVE)return;vd.paused?vd.play():vd.pause()};vd.onplay=vd.onpause=playUI;
+const step=d=>{if(LIVE||!vd.paused)return;const f=FPS||60;vd.currentTime=Math.max(0,vd.currentTime+d/f+(d>0?.1/f:0))};
+$('sb').onclick=()=>step(-1);$('sf').onclick=()=>step(1);
+$('spd').onchange=()=>{vd.playbackRate=+$('spd').value};
+document.addEventListener('keydown',e=>{if(e.target.closest('select,input'))return;if(e.key===' '){e.preventDefault();$('pp').click()}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+vd.addEventListener('timeupdate',()=>{if(vd.paused)draw()});
+// ---- sources
+function clearAll(){ST=ET.make(PK);TL=[];EV=[];LOST=0;NF=0;NB=0;REC=[];FPS=0;LT=null;LPF=null;STAT.length=0;evUI()}
+function stopSrc(){if(vd.srcObject){vd.srcObject.getTracks().forEach(t=>t.stop());vd.srcObject=null}if(vd.src&&vd.src.startsWith('blob:')){URL.revokeObjectURL(vd.src);vd.removeAttribute('src');vd.load()}SRC=null;$('ph').hidden=false;['pp','sb','sf','stop'].forEach(i=>$(i).disabled=true);draw()}
+function ready(live){LIVE=live;$('ph').hidden=true;stg.style.aspectRatio=VW()+'/'+VH();Q=qLoad();build();clearAll();T0L=performance.now();
+  ['pp','sb','sf'].forEach(i=>$(i).disabled=!!live);$('stop').disabled=false;$('spd').disabled=!!live;DUR=live?0:vd.duration;SRC=1;reqF();playUI();requestAnimationFrame(draw)}
+$('fi').onchange=()=>{const f=$('fi').files[0];if(!f)return;stopSrc();vd.srcObject=null;vd.src=URL.createObjectURL(f);vd.playbackRate=+$('spd').value;
+  vd.onloadedmetadata=()=>{vd.onloadedmetadata=null;ready(0);vd.currentTime=0};$('fi').value=''};
+async function camList(){try{const L=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput'),s=$('cams');
+  s.innerHTML='<option value="">Webcam / carte d’acquisition…</option>'+L.map((d,i)=>`<option value="${esc(d.deviceId||'x'+i)}">${esc(d.label||'Caméra '+(i+1))}</option>`).join('')}catch(e){}}
+$('cams').onfocus=camList;
+$('cams').onchange=async()=>{const id=$('cams').value;if(!id)return;stopSrc();
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{deviceId:id.startsWith('x')?undefined:{exact:id},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60}},audio:false});
+    vd.srcObject=st;vd.onloadedmetadata=()=>{vd.onloadedmetadata=null;vd.play();ready(1)};camList()}catch(e){alert('Impossible d’ouvrir la caméra : '+e.message)}
+  $('cams').value=''};
+$('scr').onclick=async()=>{if(!navigator.mediaDevices.getDisplayMedia){alert('Ton navigateur ne permet pas de partager une fenêtre.');return}stopSrc();
+  try{const st=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60}},audio:false});vd.srcObject=st;vd.onloadedmetadata=()=>{vd.onloadedmetadata=null;vd.play();ready(1)};
+    st.getVideoTracks()[0].onended=stopSrc}catch(e){}};
+$('stop').onclick=stopSrc;
+// ---- entourer l'écran du jeu, tirer les coins
+const evP=e=>{const r=ov.getBoundingClientRect(),s=VW()/r.width;return[(e.clientX-r.left)*s,(e.clientY-r.top)*s,(e.clientX-r.left),(e.clientY-r.top)]};
+ov.addEventListener('pointerdown',e=>{if(!SRC)return;const[x,y,dx,dy]=evP(e),s=ov.clientWidth/VW();
+  const c=Q.findIndex(p=>Math.hypot(p[0]*s-dx,p[1]*s-dy)<14);ov.setPointerCapture(e.pointerId);
+  if(c>=0&&!DRAW){DRAG={c};return}DRAG={x,y,dx,dy,r:null}});
+ov.addEventListener('pointermove',e=>{if(!DRAG)return;const[x,y,dx,dy]=evP(e);
+  if(DRAG.c!=null){Q[DRAG.c]=[Math.max(0,Math.min(VW(),x)),Math.max(0,Math.min(VH(),y))];H=homo(Q);draw();return}
+  if(Math.hypot(dx-DRAG.dx,dy-DRAG.dy)>6){DRAW=1;DRAG.r=[Math.min(DRAG.dx,dx),Math.min(DRAG.dy,dy),Math.max(DRAG.dx,dx),Math.max(DRAG.dy,dy)];DRAG.q=[Math.min(DRAG.x,x),Math.min(DRAG.y,y),Math.max(DRAG.x,x),Math.max(DRAG.y,y)];draw()}});
+ov.addEventListener('pointerup',()=>{if(!DRAG)return;if(DRAG.q&&DRAG.q[2]-DRAG.q[0]>20&&DRAG.q[3]-DRAG.q[1]>14){const[a,b,c,d]=DRAG.q;Q=[[a,b],[c,b],[c,d],[a,d]]}
+  const ch=DRAG.c!=null||DRAG.q;DRAG=null;DRAW=0;$('draw').classList.remove('on');if(ch){qSave();build();LT=null}draw()});
+$('draw').onclick=()=>{$('draw').classList.toggle('on')};// le glisser marche de toute façon ; le bouton sert d'aide visuelle
+$('whole').onclick=()=>{if(!SRC)return;Q=qDef();qSave();build();LT=null;draw()};
+['oB','oM'].forEach(i=>$(i).onchange=draw);
+addEventListener('resize',()=>draw());
+// ---- diagnostic à télécharger (jamais envoyé)
+$('dl').onclick=()=>{const o={_app:'prismadex-diag',_v:1,_t:new Date().toISOString(),profil:PK,moteur:ET.v,source:LIVE?'direct':'fichier',ecran:Q,video:[VW(),VH()],fps:FPS,
+    mesures:{images:NF,perdues:LOST,ignorees:NB},evenements:EV.map(e=>{const c=Object.assign({},e);delete c.img;return c}),images:TL.map(f=>[Math.round(f.t),f.n,f.b,+f.ms.toFixed(2),+f.me.toFixed(2)])};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='prismadex-diagnostic-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+msUI();tlDraw();
+</script>
+</body>
+</html>
