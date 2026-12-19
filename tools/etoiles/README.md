@@ -66,3 +66,5 @@ node tools/etoiles/video.js <vidéo> <x,y,largeur,hauteur de l'écran GBA dans l
 - 3 shiny du joueur envoyés au combat : ignorés ;
 - 0 soupçon, 0 fausse alerte ;
 - pareil avec les vidéos abîmées exprès (30 images/s, 480 px, forte compression, zone décalée de quelques pixels).
+
+Puis 1 vidéo webcam sur DS (Émeraude, Mew, 8 min 40) : Mew shiny **reconnu** (0,17 s), 0 fausse alerte, 3 à 5 soupçons quand un Mew normal prend ses couleurs en début de combat. Écran filmé de biais : `--persp=x0,y0,x1,y1,x2,y2,x3,y3` (4 coins) puis `auto`.
