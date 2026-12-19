@@ -243,7 +243,7 @@ Noms, données et sprites de Pokémon appartiennent à Nintendo / Game Freak / T
     - combats fabriqués plus réalistes : l’adversaire arrive **sombre puis prend ses couleurs** (70 % des combats). Avec ce piège, l’ancien moteur donnait 3 fausses alertes et 107 soupçons sur 600 combats ;
     - résultats sur **600 nouveaux combats** (graine 11000, `resultats.json`) : 91,8 % reconnus, **0 fausse alerte**, 34 soupçons (5,7 %, surtout pendant les attaques), délai médian 0,17 s, calcul 0,5 ms (95 % sous 2,1 ms) ;
     - vraies vidéos : mêmes résultats, la vidéo webcam n’a plus de soupçon (1 seul si l’image est redressée).
-  - **Mode diagnostic (étape 2, fait le 19/12/2026)** : page à part `docs/etoiles-diag.html` (pas de lien dans l’appli, `noindex`, pas dans le service worker ; adresse d’essai de la branche `test` + `/etoiles-diag.html`). Même moteur `etoiles.js`.
+  - **Mode diagnostic (étape 2, fait le 19/12/2026)** : page à part `docs/etoiles-diag.html` (pas de lien dans l’appli, `noindex`, pas dans le service worker ; adresse d’essai `https://test-prismadex.gnkcollect.workers.dev/etoiles-diag`). Même moteur `etoiles.js`.
     - Sources : vidéo de l’appareil (jamais envoyée), webcam / carte d’acquisition, fenêtre ou écran.
     - L’utilisateur entoure l’écran du jeu (glisser), puis tire les 4 coins si l’écran est filmé de biais (projection `homo()`), cadre gardé par taille de vidéo (`shinydex-etdiag-<file|live>-<l>x<h>`). Zone de l’adversaire en vert.
     - Lecture : chaque image par `requestVideoFrameCallback` (heure = `mediaTime`), table d’échantillonnage `build()` (4 × 4 points par pixel du jeu), `grab()` → `ET.feed`.
