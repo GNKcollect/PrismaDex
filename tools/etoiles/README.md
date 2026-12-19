@@ -1,0 +1,56 @@
+# Étoiles du shiny : tests sans vraie console
+
+Moteur : `docs/etoiles.js` (aucune page, aucun réseau). Ces outils le testent sur des **combats fabriqués**.
+
+## Fichiers
+- `sprites.py` : lit les sprites de la 3e génération dans `docs/p/u.png` (rien n'est écrit).
+- `synth.py` : fabrique des combats GBA image par image. Il les fait passer par une « caméra » :
+  - émulateur (net) ;
+  - carte d'acquisition (mise à l'échelle, compression, pose de 1/30 s) ;
+  - webcam (perspective, flou, moiré, reflet, balance des blancs, couleurs ternes, bruit, JPEG, tremblement, images perdues, zone entourée un peu à côté).
+
+  Puis il écrit la zone de l'adversaire en 128 × 88, comme la page la donnera au moteur.
+- `run.js` : passe les combats dans le moteur et compte les shiny trouvés, ratés, fausses alertes, délai et temps de calcul.
+- `voir.js` + `voir.py` : planche d'images d'un combat avec ce que le moteur voit :
+  - taches = cercles blancs ;
+  - étoiles du modèle = croix orange.
+- `resultats.json` : derniers chiffres enregistrés (`--save`).
+
+## Cas fabriqués (`synth.py … cas`)
+- `shiny` : rencontre sauvage avec un shiny adverse.
+- `normal` : rencontre sauvage sans shiny (30 % avec un shiny du joueur envoyé au combat).
+- `joueur` : shiny du joueur seulement.
+- `combat` : attaques et pièges :
+  - Météores (étoiles jaunes du joueur vers l'adversaire) ;
+  - étincelles électriques, gerbe d'étoiles ;
+  - **anneau d'étoiles qui tourne** autour de l'adversaire ;
+  - flash, Pokémon qui clignote, tempête de sable, pluie, Pokémon qui scintille en jaune.
+- `double` : combat double, un des deux adversaires shiny.
+- `trans` : entrée en combat (flash, décor qui glisse), shiny ou non.
+- `dresseur` : Pokémon adverse qui sort de sa Poké Ball (particules autour de lui), shiny ou non.
+
+## Commandes
+```bash
+node tools/etoiles/run.js 400 1 tout --detail
+```
+400 combats à partir de la graine 1. `--detail` liste les ratés et les fausses alertes.
+
+```bash
+node tools/etoiles/run.js 4 0 tout --seeds=12,57,301
+```
+Seulement ces combats.
+
+```bash
+node tools/etoiles/run.js 400 2000 tout --cal --dump=cal.json
+```
+Mode étalonnage : toutes les hypothèses sont gardées, pour choisir les seuils. On rejoue ensuite avec d'autres graines pour vérifier.
+
+```bash
+cd tools/etoiles && node voir.js 175 tout /dossier [heure]
+```
+Planche PNG d'un combat.
+
+## Limites
+- Les étoiles sont redessinées (formes approchées) et leur trajet suit le même modèle que le moteur.
+- Le vrai jeu peut différer sur des détails que ces tests ne voient pas : animations des Pokémon d'Émeraude, vraies attaques, vraie webcam.
+- Seules de **vraies vidéos** diront si c'est fiable : mode diagnostic de l'étape 2.

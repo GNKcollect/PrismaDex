@@ -205,6 +205,39 @@ Noms, données et sprites de Pokémon appartiennent à Nintendo / Game Freak / T
 - **Récap annuel** (demandé le 14/12/2026, rien de fait ; **décision du 16/12/2026 : pas pour 2026**, à mettre en place pour **décembre 2027** : seulement les captures dont la date `dt` est dans l’année, sinon tous les anciens shiny des joueurs apparaîtraient dans le récap 2026) : image « Mon année shiny » chaque année (captures de l’année, rencontres, espèces, plus longue shasse, plus rapide, jeu / méthode / balle favoris, photo + pseudo), dans le style de PrismaDex (ne pas copier le visuel d’un autre site).
 - **Plus tard** (choix de l’utilisateur) : Discord, profils, cartouches HD, détection du shiny lui-même (essayée et abandonnée, voir ci-dessous).
 - Détection auto : profils partagés entre appareils (Drive). Ne jamais copier le code d'Encounty (licence AGPL-3.0).
+- **Étoiles du shiny, nouvelle méthode (en cours, branche `test` seulement, repris le 19/12/2026)**
+
+  Demande de l’utilisatrice : nouveau moteur, avec l’interface de l’ancien essai (fenêtre d’essai avec image, alerte). Plan validé, par étapes :
+  1. moteur 3e gén. + tests fabriqués : **fait** ;
+  2. mode diagnostic sur vidéo ;
+  3. interface dans la fenêtre Détection auto ;
+  4. plusieurs consoles ;
+  5. Cristal, 4e et 5e gén. ;
+  6. jeux 3D ;
+  7. optimisation.
+
+  **Moteur** `docs/etoiles.js` : `ET.make('g3')`, `ET.feed(état, pixels RGBA, w, h, heure ms)`. Pas encore chargé par index.html, pas dans le service worker.
+  - **Entrée** : la **zone de l’adversaire** réduite à la taille du jeu. En 3e gén., c’est la boîte `box` = x 112-240, y 0-88 de l’écran GBA, soit 128 × 88 cases.
+  - **Sortie** : un événement `{lvl: 1 soupçon | 2 reconnu, t0, x, y…}`. Il ne touche jamais au compteur.
+  - **Modèle exact de l’animation**, lu dans le code décompilé pret/pokeemerald et pokefirered (`TryShinyAnimation`, rien recopié). Valable pour les 5 jeux GBA :
+    - 2 groupes de 5 étoiles (1 grande, 3 moyennes, 1 petite), une toutes les 4 images ;
+    - un cercle de rayon 24 (12/256 de tour par image) ;
+    - une diagonale de (−32, +32) à (+32, −32), 5 px par image ;
+    - autour du point **fixe** (176, 40) pour l’adversaire ; combat double : (200, 40) et (152, 32) ;
+    - joueur : (72, 80), donc hors de la zone ;
+    - environ 38 images, soit 0,64 s.
+  - **Étape 1, taches** : rouge − bleu plus fort que le voisinage, et absent 0,15 à 0,65 s avant. La comparaison se fait avec une copie « élargie » de 2 px, sinon un Pokémon qui rebondit donnait des taches. Morceaux d’étoile réunis à moins de 5 px. Image ignorée pendant 0,65 s si plus de 20 % de l’écran change (décor qui glisse, flash).
+  - **Étape 2, vote** toutes les 66 ms : chaque tache vote pour le centre, la taille et l’instant de départ. Puis vérification : départ décalé de ±4 / ±8 images, car les étoiles se suivent sur le même chemin.
+  - **Seuils « reconnu »**, choisis sur 400 combats (`--cal` + analyse) : ≥ 5 étoiles différentes, les 2 groupes, une grande, ≥ 3 images, ≥ 40 % des étoiles attendues vues, ≥ 80 % des taches proches sur le trajet, et moins de 6 images avec des taches juste avant.
+  - **Tests** `tools/etoiles/` (README) : combats fabriqués avec les vrais sprites, pièges (Météores, anneau d’étoiles, sable, Poké Ball…), émulateur / carte / webcam simulés.
+  - **Résultats sur 600 combats jamais vus** (`resultats.json`) :
+    - 95,5 % des shiny adverses reconnus (émulateur 99 %, carte 98 %, webcam 93 %, combats doubles 88 %) ;
+    - **0 fausse alerte**, y compris dans les 123 combats avec un shiny du joueur ;
+    - délai médian 0,17 s après la 1re étoile ;
+    - calcul 0,5 ms par image (médiane), pointes vers 20 ms dans Chromium. À mettre dans un Worker à l’étape 3 ou 7 si besoin ;
+    - 10 % de « soupçons » à tort : ne pas en faire une alerte sonore.
+  - **Pas encore testé sur de vraies vidéos** : demander à l’utilisatrice des enregistrements Rubis / Saphir / Émeraude (rencontres normales, son propre shiny envoyé au combat, vrai shiny adverse). Ces vidéos restent hors du dépôt.
+  - Idée à garder : le son « shiny » du jeu (SE_SHINY) serait un 2e indice, si la vidéo a le son.
 - **Repérer le shiny tout seul : essayé puis abandonné** (branche `test`, 16/12/2026 ; décision de l’utilisateur le 17/12/2026 : « tout enlever », pas assez fiable avec une vraie console filmée) : 1) **couleurs** du shiny dans l’image (empreintes par espèce et par jeu tirées des sprites normal / shiny) : se déclenchait souvent sans shiny (le décor a les mêmes couleurs) ; 2) **étoiles** de l’animation shiny (petits points qui apparaissent puis disparaissent, réglés sur 14 vidéos des jeux, fenêtre d’essai Oui / Non, entrées en combat devinées sans image de référence) : très bien sur les vidéos, fausses alertes et shiny ratés en vrai. Tout est retiré ; le code reste dans l’historique de `test` (commits `ff98146` à `f513b96`, outil `tools/couleurs/build.py`) si on veut un jour le reprendre. **À retravailler plus tard** (l’utilisateur, 17/12/2026 : « il faut creuser la chose ») : chercher une méthode vraiment fiable avant de recoder (ne pas refaire la même chose). Les réglages restés dans les navigateurs (`shinydex-cspark`, `shinydex-cshiny`) sont effacés au démarrage (ligne juste avant le message « Stop ! » de la console).
 - Version anglaise : relue le 14/12/2026 (parcours auto de toutes les pages en anglais + relecture du dictionnaire : terme « catch » pour une capture, « Found it! » pour « Je l’ai trouvé ! »).
 - Tester l'import Diamant/Perle avec une vraie sauvegarde. Or/Argent : **pas prévu** (choix de l’utilisateur : on garde les sprites animés de Cristal ; dépôt de sprites DewiLet/Sprites regardé le 14/12/2026 : rien de mieux pour les gens 2 à 5, dos seulement fixes, pas de licence). Aucun vrai shiny de 5e gén. testé (sauvegardes sans shiny : test fait avec une copie modifiée).
