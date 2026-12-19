@@ -175,8 +175,8 @@ body.onam #hus,body.onam #hut{display:none!important}
 .ama{display:flex;flex-direction:column;gap:6px;flex:none}.ama .btn{padding:6px 12px;font-size:13px;text-align:center}
 .amlh{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}.amlh .btn{padding:6px 14px;font-size:13px}
 .amb>.hint{margin:0}
-.grid.amg{grid-template-columns:repeat(auto-fill,minmax(162px,1fr))}.grid.amg .card{text-decoration:none;color:inherit}.grid.amg .card .n{white-space:nowrap}
-@media (max-width:520px){.grid.amg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vit.amg .card{text-decoration:none;color:inherit}.vit.amg .card .n{white-space:nowrap}
+.amfx{display:flex;flex-wrap:wrap;gap:6px}.amfx .chip{padding:6px 14px;font-size:13.5px}
 .amby{font-size:12px;color:var(--mut);text-align:center;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
 .amnw{position:absolute;top:6px;left:6px;z-index:2;background:var(--glow);color:#1b1b1b;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px}
 @media (max-width:520px){.amp{flex-wrap:wrap}.ama{flex-direction:row;width:100%}.ama .btn{flex:1}}
@@ -1995,10 +1995,11 @@ function amView(el){el.className='';const ld=AMI.some(s=>!AMD[s])&&!AMK;
     if(f.ko)return`<div class="amp ko"><span class="amav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg></span><div class="ami"><b>${esc(s)}</b><span class="mut">Profil introuvable ou plus public.</span></div><div class="ama"><button class="btn" data-act="amdel" data-s="${esc(s)}">Retirer</button></div></div>`;
     const[n,ns]=amNb(f),ti=trI(f.av);
     return`<div class="amp"><span class="amav">${ti>=0?`<i class="trs" style="${trPos(ti)}"></i>`:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg>'}</span><div class="ami"><b>${esc(f.n)}</b><span>${fnum(n)} shiny · ${fnum(ns)} espèce${ns>1?'s':''}</span>${f.u?`<span class="mut">Mis à jour le ${esc(new Date(f.u).toLocaleDateString(LGL,{dateStyle:'medium'}))}</span>`:''}</div><div class="ama"><a class="btn" href="/u/${esc(s)}" target="_blank" rel="noopener noreferrer">Voir son Pokédex</a><button class="btn" data-act="amdel" data-s="${esc(s)}">Retirer</button></div></div>`}).join('')}</div></div>`;
-  const I=amItems().slice(0,60);
+  const ok=AMI.filter(x=>AMD[x]&&!AMD[x].ko);if(!ok.includes(amView.f))amView.f='';const I=amItems().filter(x=>!amView.f||x.s===amView.f).slice(0,60);
   h+=`<div class="amlh"><h3>Leurs derniers shiny</h3><button class="btn" data-act="amref" title="Relire les profils de tes amis">↻ Actualiser</button></div>`;
+  if(ok.length>1)h+=`<div class="amfx" role="group" aria-label="Afficher les shiny de">${['',...ok].map(x=>`<button type="button" class="chip" data-act="amfil" data-s="${esc(x)}" aria-pressed="${amView.f===x}">${x?esc(AMD[x].n):'Tous'}</button>`).join('')}</div>`;
   if(ld)h+=`<p class="hint">Chargement des profils…</p>`;else if(AMK)h+=`<p class="hint">Impossible de charger les profils pour le moment. Réessaie dans un moment.</p>`;else if(!I.length)h+=`<p class="hint">Tes amis n’ont pas encore publié de shiny.</p>`;
-  else h+=`<div class="grid amg">${I.map(x=>{const e=x.e,p=P[x.sp-1],g=sgame(e,x.sp),nw=x.t&&AMS&&x.t>AMS;
+  else h+=`<div class="vit amg">${I.map(x=>{const e=x.e,p=P[x.sp-1],g=sgame(e,x.sp),nw=x.t&&AMS&&x.t>AMS;
     return`<a class="card on${nsp(x.sp,g)}" href="/u/${esc(x.s)}" target="_blank" rel="noopener noreferrer" data-amc title="${esc(e.nick?p[1]+' · ':'')}Voir le Pokédex de ${esc(x.f.n)}">${nw?'<span class="amnw">Nouveau</span>':''}${bimg(e.ball).replace('class="bi"','class="bb"')}${spr(x.sp,g,96,fmOf(e,x.sp),e.sex)}<div class="n">#${String(x.sp).padStart(3,'0')} · <span style="white-space:nowrap">${esc(e.game)}</span></div><div class="nm">${esc(e.nick||p[1])}</div><div class="amby">${esc(x.f.n)}${e.dt?' · '+esc(fmtD(e.dt)):''}</div></a>`}).join('')}</div>`;
   el.innerHTML=h+'</div>';
   if(!ld&&AMT){const t=Date.now();clearTimeout(amView.t);amView.t=setTimeout(()=>lss('shinydex-amseen',String(t)),4000)}}
@@ -2020,6 +2021,7 @@ document.addEventListener('click',async ev=>{const t=ev.target.closest&&ev.targe
   if(a==='amro')return amAdd(RO,1);
   if(a==='amadd')return amAddDlg();
   if(a==='amprof')return openProfile();
+  if(a==='amfil'){amView.f=t.dataset.s||'';return render()}
   if(a==='amref'){AMT=0;AMK=0;t.disabled=true;return render()}
   if(a==='amcopy'){try{await navigator.clipboard.writeText(sbUrl());toast('Lien copié !')}catch(e){toast(sbUrl())}return}
   if(a==='amdel'){const s=t.dataset.s;if(t.dataset.ok!=='1'){t.dataset.ok='1';t.textContent='Confirmer ?';return}AMI=AMI.filter(x=>x!==s);delete AMD[s];amSave();return render()}});
@@ -3865,7 +3867,7 @@ document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG')ret
    Fondu des cartes : un IntersectionObserver regarde quelle part de chaque carte entre dans la zone du haut (jusqu’à 40 px sous la barre) et baisse son opacité d’autant (21 paliers) : rien n’est recalculé à chaque image du défilement, seule la carte qui change de palier est repeinte. */
 (()=>{const qw=$('.qw');if(!qw)return;const ph=document.createElement('div');ph.className='qw qwph';ph.setAttribute('aria-hidden','true');qw.before(ph);let on=0,raf=0,fs='',io=null,ik='',IOK=.85;const FD=new Set(),TH=[...Array(41)].map((_,i)=>i/40);
  const ioOff=()=>{if(io){io.disconnect();io=null}ik='';for(const c of FD)c.style.opacity='';FD.clear()};
- const ioObs=()=>{if(!io)return;io.disconnect();for(const c of FD)if(!c.isConnected)FD.delete(c);document.querySelectorAll('#g .card').forEach(c=>io.observe(c))};/* on ne remet pas l’opacité à 1 : le nouvel observateur redonne la bonne valeur à chaque carte (sinon les cartes au-dessus du trait clignotaient en remontant) */
+ const ioObs=()=>{if(!io)return;io.disconnect();for(const c of FD)if(!c.isConnected)FD.delete(c);document.querySelectorAll('#g .card:not([data-amc])').forEach(c=>io.observe(c))};/* on ne remet pas l’opacité à 1 : le nouvel observateur redonne la bonne valeur à chaque carte (sinon les cartes au-dessus du trait clignotaient en remontant) */
  const ioOn=Y=>{const k=Y+'/'+innerHeight;if(io&&k===ik)return;ik=k;if(io)io.disconnect();
   io=new IntersectionObserver(es=>{for(const e of es){const c=e.target,r=e.isIntersecting?e.intersectionRatio:0;
    if(r<=.001){if(FD.has(c)){c.style.opacity='';FD.delete(c)}}else{c.style.opacity=Math.max(0,1-r/IOK).toFixed(3);FD.add(c)}}},{rootMargin:'0px 0px '+(Y-innerHeight)+'px 0px',threshold:TH});ioObs()};
