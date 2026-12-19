@@ -70,5 +70,18 @@
 "✨ Shiny ?!": "✨ Shiny?!",
 "En essai :": "Trial:",
 "une alerte quand les étoiles du shiny apparaissent (Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, avec une carte d’acquisition ou un émulateur).": "an alert when the shiny stars appear (Ruby, Sapphire, Emerald, FireRed, LeafGreen, with a capture card or an emulator).",
-"au-dessus de l’image :": "above the picture:"
+"au-dessus de l’image :": "above the picture:",
+"Plusieurs consoles sur la même image : entoure l’écran de <b>cette</b> console seulement.": "Several consoles in the same picture: circle <b>this</b> console’s screen only.",
+"Plusieurs consoles sur la même image : entoure l’écran de": "Several consoles in the same picture: circle",
+"console seulement.": "console’s screen only.",
+"cette": "this",
+"Écran du jeu · {}": "Game screen · {}",
+"autre shasse": "other hunt",
+"✨ Shiny repéré ?! Réponds dans PrismaDex.": "✨ Shiny spotted?! Answer in PrismaDex.",
+"Fenêtre / écran {}": "Window / screen {}",
+"écran {}": "screen {}",
+"Lancer la détection ({} console prête)": "Start detection ({} console ready)",
+"Lancer la détection ({} consoles prêtes)": "Start detection ({} consoles ready)",
+"Détection lancée sur {} consoles : chaque rencontre ajoutera +1.": "Detection started on {} consoles: each encounter will add +1.",
+"Choisis la source de cette console ci-dessus.": "Choose this console’s source above."
 }
