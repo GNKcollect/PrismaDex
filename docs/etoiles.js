@@ -50,8 +50,12 @@ const PRO={
   g4:{nm:'Diamant, Perle, Platine, HeartGold, SoulSilver',burst:1,F:60,scr:[256,192],box:[112,0,144,144],cz:[150,50,220,105]},
   /* 5e génération (Noir, Blanc, Noir 2, Blanc 2), vue sur de vraies vidéos : ~8 étoiles cyan à 4 branches jaillissent
      du Pokémon adverse et s'écartent en anneau (~0,6 s), puis deviennent des points blancs qui montent et s'éteignent. */
-  g5:{nm:'Noir, Blanc, Noir 2, Blanc 2',burst:1,F:60,scr:[256,192],box:[112,0,144,144],cz:[150,50,220,105]}
+  g5:{nm:'Noir, Blanc, Noir 2, Blanc 2',burst:1,F:60,scr:[256,192],box:[112,0,144,144],cz:[150,50,220,105]},
+  // 3DS : étoiles au hasard autour du Pokémon, caméra qui bouge ; mais toute la scène s'assombrit d'un coup (≈ ×0,5) pendant ≈ 1 s, puis revient
+  g6:{nm:'X, Y, Rubis Oméga, Saphir Alpha',dim:1,scr:[400,240],box:[0,0,400,240]},
+  g7:{nm:'Soleil, Lune, Ultra-Soleil, Ultra-Lune',dim:1,scr:[400,240],box:[0,0,400,240]}
 };
+const DEF4={b0:400,bs:600,st:.9,lo:.3,l2:.62,l1:.75,u2:.5,u1:.4,c2:.45,dmin:300,dmax:1800,rec:.88};
 const DEF3={win:600,pw:700,vT:22,nT:26,dr:2,ew:7};
 const DEF2={off:3,th:12,kn:4,gap:300};
 const DEF={T0:26,kS:5,tol:5,ev:66,sc:[.92,1,1.08],cr:12,win:1700,vw:950,mb:14,stp:2.5,stt:100};
@@ -59,7 +63,7 @@ const SB=new Float64Array(80);
 // poids d'une tache de surface a (px du jeu) pour une étoile de classe cl (2 grande, 1 moyenne, 0 petite)
 const wt=(cl,a)=>cl===2?(a>=28?1:a>=10?.5:.15):cl===1?(a>=3&&a<=45?1:a<3?.5:.25):(a<=25?.6:.15);
 
-function make(k,o){const P=PRO[k];if(!P)return null;return{P,o:Object.assign({},DEF,P.fix?DEF2:{},P.burst?DEF3:{},o||{}),H:[],B:[],Fr:[],le:-1e9,ev:[],dbg:null,w:0,h:0,tm:[]}}
+function make(k,o){const P=PRO[k];if(!P)return null;return{P,o:Object.assign({},DEF,P.fix?DEF2:{},P.burst?DEF3:{},P.dim?DEF4:{},o||{}),H:[],B:[],Fr:[],le:-1e9,ev:[],dbg:null,w:0,h:0,tm:[]}}
 function reset(S){S.lt=null;S.ub=-1e9;S.H=[];S.B=[];S.Fr=[];S.ev=[];S.dbg=null;S.le=-1e9}
 
 // maximum sur un carré de côté 2r+1 (deux passes)
@@ -74,7 +78,7 @@ function boxm(a,w,h,r,o,I){const W1=w+1;for(let x=0;x<=w;x++)I[x]=0;
 
 /* Une image : px = pixels RGBA de la zone (w×h), t = heure de l'image en ms (heure de la vidéo de préférence).
    Rend {n : taches vues, busy : image ignorée (flash, changement d'écran), ev : événement ou null, ms : temps de calcul}. */
-function feed(S,px,w,h,t){if(S.P.fix)return feedFix(S,px,w,h,t);if(S.P.burst)return feedBurst(S,px,w,h,t);const T0=nowMs(),P=S.P,o=S.o,n=w*h;
+function feed(S,px,w,h,t){if(S.P.dim)return feedDim(S,px,w,h,t);if(S.P.fix)return feedFix(S,px,w,h,t);if(S.P.burst)return feedBurst(S,px,w,h,t);const T0=nowMs(),P=S.P,o=S.o,n=w*h;
   if(S.w!==w||S.h!==h){reset(S);S.w=w;S.h=h;S.W={c:new Float32Array(n),l:new Float32Array(n),mc:new Float32Array(n),ml:new Float32Array(n),I:new Float64Array((w+1)*(h+1)),m:new Int32Array(n),q:new Int32Array(n)}}
   const W=S.W,kx=P.box[2]/w,ky=P.box[3]/h,ka=kx*ky;
   if(S.Fr.length&&t<=S.Fr[S.Fr.length-1].t){reset(S)}// heure qui recule (vidéo relue, source changée) : on repart à zéro
@@ -243,6 +247,38 @@ function feedBurst(S,px,w,h,t){const T0=nowMs(),P=S.P,o=S.o,n=w*h,kx=P.box[2]/w,
   const ms=nowMs()-T0;S.tm.push(ms);if(S.tm.length>300)S.tm.shift();
   S.dbg=Object.assign(S.dbg||{},{t,blobs,busy});
   return{n:blobs.length,busy,ev,ms}}
+
+/* 3DS (profils g6, g7) : « ombre » = la scène devient environ deux fois plus sombre partout à la fois (même image, même rapport
+   pour presque tous les pixels), reste sombre 0,3 à 1,8 s, puis revient comme avant. Fondu au noir, changement de plan,
+   attaque avec de gros effets : refusés (rapport trop bas, image qui ne ressemble plus, rapport pas uniforme). */
+function dRc(a,b){let n=0,sa=0,sb=0,saa=0,sbb=0,sab=0;const q=[];
+  for(let i=0;i<a.length;i+=2){const x=a[i],y=b[i];sa+=x;sb+=y;saa+=x*x;sbb+=y*y;sab+=x*y;n++;if(y>60)q.push(x/y)}
+  if(q.length<100)return{r:1,c:0,q};q.sort((p,r)=>p-r);const r=q[q.length>>1],va=saa-sa*sa/n,vb=sbb-sb*sb/n;
+  return{r,c:va>0&&vb>0?(sab-sa*sb/n)/Math.sqrt(va*vb):0,q}}
+function feedDim(S,px,w,h,t){const T0=nowMs(),o=S.o,n=w*h;
+  if(S.w!==w||S.h!==h){reset(S);S.w=w;S.h=h;S.D=null}
+  if(S.H.length&&t<=S.H[S.H.length-1].t){reset(S);S.D=null}
+  const L=new Float32Array(n);for(let i=0,j=0;i<n;i++,j+=4)L[i]=(px[j]+px[j+1]+px[j+2])/3;
+  S.H.push({t,L});while(S.H.length&&t-S.H[0].t>2500)S.H.shift();
+  const at=d=>{let f=null;for(const x of S.H){if(t-x.t>=d)f=x;else break}return f};
+  let ev=null,D=S.D;
+  if(!D){const B=at(o.b0),B0=at(o.bs);
+    if(B&&B0){const k=dRc(L,B.L);
+      if(k.r>=o.lo&&k.r<=o.st&&k.c>=.6){const k0=dRc(B.L,B0.L);
+        if(k0.r>=.9&&k0.r<=1.1&&k0.c>=.8)D=S.D={t0:t,B:B.L,mn:9,u:0,cm:0,nF:0}}}}
+  if(D){const k=dRc(L,D.B);D.nF++;
+    if(k.r<D.mn){D.mn=k.r;let u=0;for(const x of k.q)if(Math.abs(x-k.r)<.12)u++;D.u=u/k.q.length;D.cm=k.c}
+    D.r=k.r;D.c=k.c;
+    if(k.r<.25||k.c<.35)S.D=null;
+    else if(k.r>=o.rec&&k.c>=.6){const d=t-D.t0;S.D=null;
+      if(d>=o.dmin&&d<=o.dmax){const lvl=D.mn>=o.lo&&D.mn<=o.l2&&D.u>=o.u2&&D.cm>=o.c2?2:(D.mn<=o.l1&&D.u>=o.u1&&D.cm>=.4?1:0);
+        const r={t0:D.t0,x:200,y:120,s:1,mn:D.mn,u:D.u,cm:D.cm,du:d/1000,rc:k.c,nF:D.nF,lvl,cand:D.mn<=o.l1,sc:(1-D.mn)*10+D.u*5};
+        S.dbg=Object.assign(S.dbg||{},{T:r});
+        if(lvl){ev=r;S.ev.push(ev);if(S.ev.length>20)S.ev.shift()}}}
+    else if(t-D.t0>o.dmax)S.D=null}
+  const ms=nowMs()-T0;S.tm.push(ms);if(S.tm.length>300)S.tm.shift();
+  S.dbg=Object.assign(S.dbg||{},{t,blobs:[],busy:false,D:S.D?{t0:S.D.t0,r:S.D.r,mn:S.D.mn}:null});
+  return{n:0,busy:false,ev,ms}}
 
 function evalB(S,t){const o=S.o,F=S.Fr.filter(f=>t-f.t<=o.win);if(F.length<8)return null;
   const B=[];let f3=0,mx=0,nb=0;for(const f of F){if(!f.b){nb++;continue}if(f.b.length>=3)f3++;if(f.b.length>mx)mx=f.b.length;f.b.forEach(b=>B.push(b))}

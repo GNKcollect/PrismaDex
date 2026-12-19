@@ -68,7 +68,7 @@ td.ok{color:var(--ok)}td.no{color:var(--bad)}
   <h1><b>Prisma</b>Dex</h1>
   <div><div style="font-weight:600">Diagnostic des étoiles du shiny</div><div class="mut">Même moteur que la Détection auto</div></div>
   <span class="tag" id="pro">3e génération · expérimental</span>
-  <select id="psel" aria-label="Jeu"><option value="g3">Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille</option><option value="g2">Or, Argent, Cristal</option><option value="g4">Diamant, Perle, Platine, HeartGold, SoulSilver</option><option value="g5">Noir, Blanc, Noir 2, Blanc 2</option></select>
+  <select id="psel" aria-label="Jeu"><option value="g3">Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille</option><option value="g2">Or, Argent, Cristal</option><option value="g4">Diamant, Perle, Platine, HeartGold, SoulSilver</option><option value="g5">Noir, Blanc, Noir 2, Blanc 2</option><option value="g6">X, Y, Rubis Oméga, Saphir Alpha</option><option value="g7">Soleil, Lune, Ultra-Soleil, Ultra-Lune</option></select>
   <span class="priv">🔒 La vidéo reste sur ton appareil : rien n’est envoyé.</span>
 </header>
 <main>
@@ -132,7 +132,7 @@ td.ok{color:var(--ok)}td.no{color:var(--bad)}
 <script>
 'use strict';
 const $=id=>document.getElementById(id),vd=$('vd'),ov=$('ov'),stg=$('stg'),zc=$('zc'),zx=zc.getContext('2d'),tl=$('tl'),tx=tl.getContext('2d');
-const PK=['g2','g4','g5'].includes(new URLSearchParams(location.search).get('p'))?new URLSearchParams(location.search).get('p'):'g3',P=ET.PRO[PK],GW=(P.scr||[240,160])[0],GH=(P.scr||[240,160])[1],BX=P.box,OW=BX[2],OH=BX[3];
+const PK=['g2','g4','g5','g6','g7'].includes(new URLSearchParams(location.search).get('p'))?new URLSearchParams(location.search).get('p'):'g3',P=ET.PRO[PK],GW=P.dim?160:(P.scr||[240,160])[0],GH=P.dim?96:(P.scr||[240,160])[1],BX=P.dim?[0,0,160,96]:P.box,OW=BX[2],OH=BX[3];
 $('pro').textContent=PK.slice(1)+'e génération · expérimental';$('stg').style.aspectRatio=GW+'/'+GH;$('psel').value=PK;$('psel').onchange=e=>{location.search='?p='+e.target.value};
 $('zt').textContent=OW+' × '+OH;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -208,13 +208,14 @@ function marks(k,z,T,t){// k : contexte en pixels de la zone × z
     k.strokeStyle=b.t===t?'#ff9a3d':'#b07a3a';k.lineWidth=b.t===t?2:1.2;k.beginPath();k.arc(X(b.x),Y(b.y),r,0,7);k.stroke()}k.globalAlpha=1}
   if(!T||!$('oM').checked)return;
   const col=T.lvl===2?'#4fd27a':T.lvl===1?'#ffb02e':'#8a8a8a';k.strokeStyle=col;k.lineWidth=1;k.setLineDash([3,3]);
+  if(P.dim)return;
   if(P.burst){k.beginPath();k.arc(X(T.x),Y(T.y),T.rm*z,0,7);k.stroke();k.setLineDash([]);k.beginPath();k.moveTo(X(T.x)-6,Y(T.y));k.lineTo(X(T.x)+6,Y(T.y));k.moveTo(X(T.x),Y(T.y)-6);k.lineTo(X(T.x),Y(T.y)+6);k.stroke();return}
   k.beginPath();k.arc(X(T.x),Y(T.y),24*T.s*z,0,7);k.stroke();k.beginPath();k.moveTo(X(T.x-32*T.s),Y(T.y+32*T.s));k.lineTo(X(T.x+32*T.s),Y(T.y-32*T.s));k.stroke();k.setLineDash([]);
   k.beginPath();k.moveTo(X(T.x)-6,Y(T.y));k.lineTo(X(T.x)+6,Y(T.y));k.moveTo(X(T.x),Y(T.y)-6);k.lineTo(X(T.x),Y(T.y)+6);k.stroke();
   if(t==null){(T.m||[]).forEach(b=>{k.strokeStyle='#4fd27a';k.lineWidth=2;k.beginPath();k.arc(X(b.x),Y(b.y),Math.max(3,Math.sqrt(b.a)*z/3),0,7);k.stroke()});return}
   const f=(t-T.t0)*ET.RATE/1000;if(f<1||f>=P.F)return;const o=new Float64Array(80),n=P.st(f,o);
   for(let j=0;j<n;j+=4){const r=(o[j+2]===2?5:o[j+2]===1?3:2)*z/1.5;k.strokeStyle='#4fd27a';k.lineWidth=1.5;k.beginPath();k.arc(X(T.x+T.s*o[j]),Y(T.y+T.s*o[j+1]),r,0,7);k.stroke()}}
-function curT(){const T=ST.dbg&&ST.dbg.T;return T&&(T.cand||T.lvl)&&LT-T.t0<P.F*1000/ET.RATE+700?T:null}
+function curT(){const T=ST.dbg&&ST.dbg.T;return T&&(T.cand||T.lvl)&&LT-T.t0<(P.dim?T.du*1000+3000:P.F*1000/ET.RATE+700)?T:null}
 function draw(){// vue agrandie de la zone
   zx.imageSmoothingEnabled=false;zsx.putImageData(ZID,0,0);zx.drawImage(zs,0,0,zc.width,zc.height);if(ST.dbg&&ST.dbg.busy){zx.fillStyle='rgba(0,0,0,.45)';zx.fillRect(0,0,zc.width,zc.height);zx.fillStyle='#ddd';zx.font='15px system-ui';zx.fillText('Image ignorée : l’écran bouge',10,22)}
   const T=DRAG?null:curT();marks(zx,4,T,DRAG?null:LT);
@@ -237,7 +238,7 @@ let DC=0;
 const Q2S=()=>Math.hypot(Q[1][0]-Q[0][0],Q[1][1]-Q[0][1])/GW;// pixels de la vidéo par pixel du jeu
 function critUI(T){const lv=$('lv');if(!T){lv.className='lv';lv.textContent='Rien pour l’instant';$('crit').innerHTML='';return}
   lv.className='lv l'+T.lvl;lv.textContent=T.lvl===2?'✦ Shiny reconnu':T.lvl===1?'Soupçon':'Candidat écarté';
-  const C=P.burst?[['Étincelles nouvelles (0,6 s)',T.nB,T.nB>=30,'≥ 30'],['Images avec 3 étincelles ou plus',T.f3,T.f3>=8,'≥ 8'],['Directions autour du centre',T.oc+' / 8',T.oc>=6,'≥ 6'],['Écart au centre (px)',Math.round(T.rm),T.rm>=10&&T.rm<=60,'10 à 60'],
+  const C=P.dim?[['Scène assombrie (au plus sombre)',Math.round((1-T.mn)*100)+' %',T.mn>=.3&&T.mn<=.62,'38 à 70 %'],['Pixels assombris pareil',Math.round(T.u*100)+' %',T.u>=.5,'≥ 50 %'],['Ressemblance au plus sombre',Math.round(T.cm*100)+' %',T.cm>=.45,'≥ 45 %'],['Durée',T.du.toFixed(2)+' s',T.du>=.3&&T.du<=1.8,'0,3 à 1,8 s'],['Retour comme avant',Math.round(T.rc*100)+' %',T.rc>=.6,'≥ 60 %'],['Score',T.sc.toFixed(1),1,'']]:P.burst?[['Étincelles nouvelles (0,6 s)',T.nB,T.nB>=30,'≥ 30'],['Images avec 3 étincelles ou plus',T.f3,T.f3>=8,'≥ 8'],['Directions autour du centre',T.oc+' / 8',T.oc>=6,'≥ 6'],['Écart au centre (px)',Math.round(T.rm),T.rm>=10&&T.rm<=60,'10 à 60'],
     ['Part de cyan',Math.round(T.cyf*100)+' %',T.cyf>=.08,'≥ 8 %'],['Étincelles par image juste avant',T.pre.toFixed(2)+' ('+T.pn+' images)',T.pn>=10?T.pre<1.2:T.pre<1.2&&T.cyf>=.1,'< 1,2'],['Étincelles au plus dans une image',T.mx,T.mx<=24,'≤ 24'],['Après l’entrée en combat',T.ae==null?'pas vue':T.ae.toFixed(1)+' s',T.ae!=null&&T.ae>=0&&T.ae<=7,'≤ 7 s'],['Après le dernier écran agité',T.ag.toFixed(1)+' s',T.ag<=2.5,'≤ 2,5 s'],['Centre',Math.round(T.x)+', '+Math.round(T.y),T.x>=P.cz[0]&&T.x<=P.cz[2]&&T.y>=P.cz[1]&&T.y<=P.cz[3],'sur l’adversaire'],['Score',T.sc.toFixed(1),1,'']]:P.fix?[['Points du cercle allumés',T.nS+' / 8',T.nS>=7,'≥ 7'],['Allumés au bon moment',Math.round(T.cov*100)+' %',T.cov>=.8,'≥ 80 %'],['Éteints hors de leur moment',Math.round(T.pr*100)+' %',T.pr>=.95,'≥ 95 %'],
     ['Points éteints juste avant',T.ord,T.ord>=2,'≥ 2'],['Grande étoile vue (images)',T.big,T.big>=3,'≥ 3'],['Centre',T.x+', '+T.y,1,''],['Score',T.sc.toFixed(1),1,'']]:[['Étoiles différentes',T.nS,T.nS>=5,'≥ 5'],['Les 2 groupes',T.gr,T.gr>1,'2'],['Images avec étoiles',T.nF,T.nF>=3,'≥ 3'],['Étoiles attendues vues',Math.round(T.cov*100)+' %',T.cov>=.45,'≥ 45 %'],
     ['Taches sur le trajet',Math.round(T.pr*100)+' %',T.pr>=.8,'≥ 80 %'],['Grande étoile vue',T.big?'oui':'non',!!T.big,'oui'],['Taches juste avant',T.pre,T.pre<6,'< 6'],['Taille',Math.round(T.s*100)+' %',1,''],['Score',T.sc.toFixed(1),1,'']];

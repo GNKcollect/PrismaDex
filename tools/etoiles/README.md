@@ -98,3 +98,11 @@ node tools/etoiles/video.js <vidéo> 160,0,960,720 --pro=g4   # Diamant, Perle, 
 node tools/etoiles/video.js <vidéo> 160,0,960,720 --pro=g5   # Noir, Blanc, Noir 2, Blanc 2
 ```
 Résultats : 5 / 5 reconnus ~0,5 s après la 1re étincelle (aussi 1 image sur 2, et vidéos 640 × 360 très compressées : 19 / 20), 0 fausse alerte sur le reste des vidéos ni sur les vidéos Saphir, Cristal, webcam Émeraude. Pas de combats fabriqués (positions aléatoires). Vidéos pièges (grêle + Poké Ball du joueur, tempête de sable en Platine et Noir 2 / Blanc 2) : seulement des soupçons, après la règle « au plus 24 taches dans une image, moins de 2,5 s après l’entrée en combat » (les bulles de Trempette donnaient un « reconnu »). Avec elle : 20 / 20 reconnus. Puis seulement 7 s surveillées après l’entrée en combat (presque toute la zone qui change d’un coup) : plus aucun soupçon sur les vidéos pièges. Pas testé : dresseur adverse en 4e / 5e gén.
+
+## 3DS (profils g6, g7, moteur « ombre »)
+
+Les étoiles du shiny en 3DS apparaissent n'importe où et le décor 3D est plein de lumières : on repère plutôt **la scène entière qui s'assombrit d'un coup** (≈ ×0,5) pendant environ 1 s, puis revient. Moteur `feedDim` de `docs/etoiles.js`, image entière ramenée à 160 × 96.
+
+Pour tester une vidéo : la lire en 160 × 96 RGBA (ffmpeg `crop=…,scale=160:96:flags=area`, `-pix_fmt rgba`) et appeler `ET.feed(ET.make('g6'), px, 160, 96, t)` image par image (`g7` = même moteur).
+
+Résultats (19/12/2026) : 3 / 3 shiny reconnus (X / Y, Rubis Oméga, Soleil / Lune ; aussi à 30 et 20 images/s, en basse qualité, cadre décalé), rien d'autre dans ces vidéos. Pas testé : rencontres sauvages, attaques qui assombrissent l'écran, Méga-Évolution.

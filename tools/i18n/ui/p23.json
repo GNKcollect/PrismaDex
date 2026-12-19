@@ -103,5 +103,13 @@
  ". Rien n’est ajouté tout seul. Le compteur est facultatif : sans référence, tu peux lancer le repérage seul.": " screen. Nothing is added automatically. The counter is optional: without a reference, you can run shiny spotting on its own.",
  "une alerte quand les étoiles du shiny apparaissent (jeux Game Boy Color, Game Boy Advance et DS, de Cristal à Noir 2 / Blanc 2, avec une carte d’acquisition ou un émulateur), même sans régler le compteur.": "an alert when the shiny stars appear (Game Boy Color, Game Boy Advance and DS games, from Crystal to Black 2 / White 2, with a capture card or an emulator), even without setting up the counter.",
  "Une alerte sonne quand les étoiles apparaissent.": "An alert rings when the stars appear.",
- "Sur DS : seulement l’écran du": "On DS: only the"
+ "Sur DS : seulement l’écran du": "On DS: only the",
+ "Pas encore pour {}. Pour l’instant : jeux Game Boy Color, Game Boy Advance, DS et 3DS (de Cristal à Ultra-Soleil / Ultra-Lune).": "Not available for {} yet. For now: Game Boy Color, Game Boy Advance, DS and 3DS games (from Crystal to Ultra Sun / Ultra Moon).",
+ "✦ Repérage du shiny : le cadre vert n’a pas la forme d’un écran de 3DS (5:3). Entoure exactement l’écran du haut.": "✦ Shiny spotting: the green frame isn't shaped like a 3DS screen (5:3). Outline the top screen exactly.",
+ "Sur 3DS : seulement l’écran du": "On 3DS: only the",
+ ". Les étoiles apparaissent n’importe où : PrismaDex repère la scène qui s’assombrit pendant l’animation.": ". The stars can appear anywhere: PrismaDex spots the whole scene darkening during the animation.",
+ "Les étoiles apparaissent n’importe où : PrismaDex repère la scène qui s’assombrit pendant l’animation.": "The stars can appear anywhere: PrismaDex spots the whole scene darkening during the animation.",
+ "Indice": "Clue",
+ "Scène assombrie de {} %": "Scene darkened by {}%",
+ "une alerte quand les étoiles du shiny apparaissent (jeux Game Boy Color, Game Boy Advance, DS et 3DS, de Cristal à Ultra-Soleil / Ultra-Lune, avec une carte d’acquisition ou un émulateur), même sans régler le compteur.": "an alert when the shiny stars appear (Game Boy Color, Game Boy Advance, DS and 3DS games, from Crystal to Ultra Sun / Ultra Moon, with a capture card or an emulator), even without setting up the counter."
 }
