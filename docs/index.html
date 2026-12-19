@@ -503,7 +503,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* Vitrine : « n° · jeu » sur une seule ligne, nom dessous (cartes plus larges) ; même écart (14 px) entre le panneau de gauche et les cartes qu’entre les cartes */
 .vit{grid-template-columns:repeat(auto-fill,minmax(162px,1fr))}.vit .card .n{white-space:nowrap}
 @media (max-width:520px){.vit{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.lay{column-gap:14px}} /* grands sprites (Feurisson…) : air entre le sprite et le texte */
+@media (min-width:1000px){.lay{column-gap:14px}.side>*{width:290px;max-width:290px;flex:none}} /* grands sprites (Feurisson…) : air entre le sprite et le texte */
 @media (hover:hover){.grid .card.on:hover,.vit .card.on:hover{border-color:rgb(var(--hc));box-shadow:var(--gsh),0 0 0 1px rgba(var(--hc),.45),0 0 14px -3px rgba(var(--hc),.38)}
   .grid .card.off:hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:var(--gsh),0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 0 14px -3px color-mix(in srgb,var(--ink) 22%,transparent)}}
 </style>
