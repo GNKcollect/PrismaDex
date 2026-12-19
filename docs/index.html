@@ -2297,8 +2297,11 @@ const WEL=[
    À chaque publication : APPV = même numéro que VERSION dans sw.js (1.2.3 : 1er chiffre = grosse refonte, 2e = nouvelle
    fonctionnalité, 3e = correction / retouche), et une entrée en tête de NEWS : [version, date, [lignes HTML], discret].
    discret = 1 : pas de fenêtre automatique (petite correction invisible), visible seulement dans l'historique. */
-const APPV='1.8.0';
+const APPV='1.9.0';
 const NEWS=[
+ ['1.9.0','19 décembre 2026',[
+  '<b>Compteur pour OBS</b> : affiche ta shasse en direct sur ton stream (sprite, nom, compteur, chrono, taux…). Chaque +1 arrive dans OBS en moins d’une seconde. Taille, rognage, marges, police et couleurs se règlent à la souris dans un grand aperçu. Bouton « 📺 Compteur pour OBS » en haut de « En cours ».',
+  '<b>IV</b> : les IV lus dans une sauvegarde sont verrouillés et vérifiés (✓ ou ⚠). Pour un shiny ajouté à la main, les fourchettes d’IV possibles restent affichées.']],
  ['1.8.0','18 décembre 2026',[
   '<b>Échanges et transferts</b> : indique le jeu où ton shiny se trouve maintenant (échange, Pal Park, Pokémon Bank, Pokémon HOME…). PrismaDex propose alors les évolutions et les attaques de ce jeu-là (ex. un Togepi de Rubis devenu Togekiss sur Platine). Pour un shiny importé, c’est deviné grâce à sa partie.',
   '<b>Évolutions</b> : seules les évolutions qui existent dans le jeu sont proposées (plus d’Ixon pour un Zigzaton de Rubis), et la liste « Forme » disparaît quand le jeu n’en a qu’une.',

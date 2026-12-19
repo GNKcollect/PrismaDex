@@ -200,5 +200,10 @@
 "Clique sur un élément de l’aperçu pour régler ses marges.": "Click an element in the preview to set its margins.",
 "En négatif, l’élément se rapproche des autres.": "Negative values move the element closer to the others.",
 "En négatif": "Negative values",
-"l’élément se rapproche des autres.": "move the element closer to the others."
+"l’élément se rapproche des autres.": "move the element closer to the others.",
+"<b>Compteur pour OBS</b> : affiche ta shasse en direct sur ton stream (sprite, nom, compteur, chrono, taux…). Chaque +1 arrive dans OBS en moins d’une seconde. Taille, rognage, marges, police et couleurs se règlent à la souris dans un grand aperçu. Bouton « 📺 Compteur pour OBS » en haut de « En cours ».": "<b>OBS counter</b>: show your hunt live on stream (sprite, name, counter, timer, odds…). Each +1 reaches OBS in under a second. Size, crop, margins, font and colours are set with the mouse in a large preview. “📺 OBS counter” button at the top of “In progress”.",
+"<b>IV</b> : les IV lus dans une sauvegarde sont verrouillés et vérifiés (✓ ou ⚠). Pour un shiny ajouté à la main, les fourchettes d’IV possibles restent affichées.": "<b>IV</b>: IVs read from a save file are locked and checked (✓ or ⚠). For a shiny added by hand, the possible IV ranges stay displayed.",
+"19 décembre 2026": "December 19, 2026",
+": affiche ta shasse en direct sur ton stream (sprite, nom, compteur, chrono, taux…). Chaque +1 arrive dans OBS en moins d’une seconde. Taille, rognage, marges, police et couleurs se règlent à la souris dans un grand aperçu. Bouton « 📺 Compteur pour OBS » en haut de « En cours ».": ": show your hunt live on stream (sprite, name, counter, timer, odds…). Each +1 reaches OBS in under a second. Size, crop, margins, font and colours are set with the mouse in a large preview. “📺 OBS counter” button at the top of “In progress”.",
+": les IV lus dans une sauvegarde sont verrouillés et vérifiés (✓ ou ⚠). Pour un shiny ajouté à la main, les fourchettes d’IV possibles restent affichées.": ": IVs read from a save file are locked and checked (✓ or ⚠). For a shiny added by hand, the possible IV ranges stay displayed."
 }
