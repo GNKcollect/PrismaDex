@@ -3,7 +3,7 @@
    node tools/etoiles/run.js [nombre=400] [graine=1] [cas=tout] [--detail]
    4 fabricants en parallèle. Résultat aussi écrit dans tools/etoiles/resultats.json si --save. */
 const {spawn}=require('child_process'),path=require('path'),fs=require('fs');
-const ET=require('../../docs/etoiles.js');
+const ET=require(process.env.ETJS||'../../docs/etoiles.js');
 const A=process.argv.slice(2).filter(a=>!a.startsWith('--')),FL=process.argv.slice(2).filter(a=>a.startsWith('--'));
 const N=+(A[0]||400),S0=+(A[1]||1),KIND=A[2]||'tout',DET=FL.includes('--detail'),OW=128,OH=88,FS=OW*OH*4;
 const CAL=FL.includes('--cal'),P=Math.min(4,N),R=[],TM=[];

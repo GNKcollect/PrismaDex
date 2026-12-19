@@ -1,51 +1,87 @@
 {
  "clips": 600,
- "shiny adverses": 266,
- "reconnus": 254,
- "seulement soupçon": 4,
- "ratés": 8,
- "taux de réussite %": 95.5,
+ "shiny adverses": 257,
+ "reconnus": 236,
+ "seulement soupçon": 11,
+ "ratés": 10,
+ "taux de réussite %": 91.8,
  "fausses alertes (reconnu)": 0,
- "faux soupçons": 63,
+ "faux soupçons": 34,
  "combats": 600,
  "fausses alertes /1000 combats": 0,
- "combats avec shiny du joueur": 123,
+ "combats avec shiny du joueur": 133,
  "fausses alertes shiny du joueur": 0,
- "délai médian ms": 170.27,
- "délai 90 % ms": 226.54,
+ "délai médian ms": 169.56,
+ "délai 90 % ms": 226.12,
  "calcul par image médian ms": 0.5,
- "calcul 95 % ms": 4.54,
- "calcul max ms": 68.6,
+ "calcul 95 % ms": 2.12,
+ "calcul max ms": 55.15,
  "par caméra": {
   "carte": {
-   "n": 135,
-   "adv": 54,
-   "hit": 53,
-   "sus": 0,
-   "miss": 1,
-   "fp": 0,
-   "fps": 20
-  },
-  "webcam": {
-   "n": 304,
-   "adv": 138,
-   "hit": 128,
-   "sus": 3,
-   "miss": 7,
-   "fp": 0,
-   "fps": 33
-  },
-  "emu": {
-   "n": 161,
-   "adv": 74,
-   "hit": 73,
+   "n": 155,
+   "adv": 60,
+   "hit": 59,
    "sus": 1,
    "miss": 0,
    "fp": 0,
    "fps": 10
+  },
+  "emu": {
+   "n": 158,
+   "adv": 69,
+   "hit": 66,
+   "sus": 2,
+   "miss": 1,
+   "fp": 0,
+   "fps": 5
+  },
+  "webcam": {
+   "n": 287,
+   "adv": 128,
+   "hit": 111,
+   "sus": 8,
+   "miss": 9,
+   "fp": 0,
+   "fps": 19
   }
  },
  "par cas": {
+  "shiny": {
+   "n": 156,
+   "adv": 156,
+   "hit": 148,
+   "sus": 5,
+   "miss": 3,
+   "fp": 0,
+   "fps": 5
+  },
+  "normal": {
+   "n": 127,
+   "adv": 0,
+   "hit": 0,
+   "sus": 0,
+   "miss": 0,
+   "fp": 0,
+   "fps": 1
+  },
+  "trans": {
+   "n": 49,
+   "adv": 28,
+   "hit": 24,
+   "sus": 3,
+   "miss": 1,
+   "fp": 0,
+   "fps": 1
+  },
+  "double": {
+   "n": 41,
+   "adv": 41,
+   "hit": 34,
+   "sus": 1,
+   "miss": 6,
+   "fp": 0,
+   "fps": 1
+  },
   "combat": {
    "n": 113,
    "adv": 0,
@@ -53,63 +89,26 @@
    "sus": 0,
    "miss": 0,
    "fp": 0,
-   "fps": 40
-  },
-  "shiny": {
-   "n": 157,
-   "adv": 157,
-   "hit": 154,
-   "sus": 2,
-   "miss": 1,
-   "fp": 0,
-   "fps": 2
+   "fps": 25
   },
   "joueur": {
-   "n": 56,
+   "n": 57,
    "adv": 0,
    "hit": 0,
    "sus": 0,
+   "miss": 0,
+   "fp": 0,
+   "fps": 1
+  },
+  "dresseur": {
+   "n": 57,
+   "adv": 32,
+   "hit": 30,
+   "sus": 2,
    "miss": 0,
    "fp": 0,
    "fps": 0
-  },
-  "normal": {
-   "n": 105,
-   "adv": 0,
-   "hit": 0,
-   "sus": 0,
-   "miss": 0,
-   "fp": 0,
-   "fps": 2
-  },
-  "double": {
-   "n": 64,
-   "adv": 64,
-   "hit": 56,
-   "sus": 2,
-   "miss": 6,
-   "fp": 0,
-   "fps": 3
-  },
-  "trans": {
-   "n": 58,
-   "adv": 27,
-   "hit": 26,
-   "sus": 0,
-   "miss": 1,
-   "fp": 0,
-   "fps": 5
-  },
-  "dresseur": {
-   "n": 47,
-   "adv": 18,
-   "hit": 18,
-   "sus": 0,
-   "miss": 0,
-   "fp": 0,
-   "fps": 11
   }
  },
- "durée s": 566,
- "note": "600 combats fabriqués (graines 5000 à 5599), jamais utilisés pour régler les seuils ; temps de calcul mesuré avec 4 fabricants en parallèle (machine chargée)"
+ "durée s": 647
 }

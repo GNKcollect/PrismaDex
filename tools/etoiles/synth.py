@@ -47,8 +47,8 @@ def draw_stars(img,f,cx,cy):
     for x,y,cl in stars(f):blit(img,(SB,SM,SS)[2-cl],cx+x,cy+y)
 
 class Scene:
-    def __init__(s,rng,SP,kind):
-        s.r=rng;s.kind=kind;s.T=[];s.P=[];s.ev=[]
+    def __init__(s,rng,SP,kind,seed=0):
+        s.seed=seed;s.r=rng;s.kind=kind;s.T=[];s.P=[];s.ev=[]
         r=rng;s.bgk=r.choice(['herbe','grotte','eau','sable','batiment','herbe'])
         s.bg=s.mkbg();s.opp=[];s.ofs=r.uniform(-3,6)
         doubles=kind=='double'
@@ -77,6 +77,8 @@ class Scene:
             for _ in range(r.randint(2,4)):s.ev.append((r.choice(['meteores','meteores','etincelles','gerbe','anneau','flash','coup','sable','pluie','ble']),r.randint(0,s.N-50)))
             if r.random()<.25:s.P.append({'f':r.randint(30,150),'x':72,'y':80})
         if kind=='trans':s.tr=r.randint(0,8)
+        # comme dans le jeu : l'adversaire arrive sombre puis prend ses couleurs (tirage à part : les autres tirages ne bougent pas)
+        rf=random.Random(s.seed*7919+11);s.fade=getattr(s,'intro',-99)>=0 and rf.random()<.7;s.fdl=rf.randint(10,20)
         s.hp=r.uniform(.2,1)
     def mkbg(s):
         r=s.r;k=s.bgk;y=np.arange(160)[:,None,None];img=np.zeros((160,240,3),np.float32)
@@ -99,7 +101,11 @@ class Scene:
             vis=True
             for k,t in s.ev:
                 if k=='coup' and t<=f<t+16 and (f//2)%2:vis=False
-            if vis:blit(img,o['a'],o['c'][0]+sh,o['c'][1]+s.ofs+dy)
+            if vis:
+                a=o['a']
+                if s.fade and f<s.intro+s.fdl:
+                    k=0 if f<s.intro else (f-s.intro)/s.fdl;a=a.copy();a[...,:3]=a[...,:3]*(.3+.7*k)+np.array([40,30,60])*(1-k)*.5
+                blit(img,a,o['c'][0]+sh,o['c'][1]+s.ofs+dy)
         # joueur
         if f>=s.send+25 or s.kind=='combat':blit(img,s.pl,s.plc[0],s.plc[1]+4)
         # Poké Ball qui s'ouvre (particules qui s'écartent du centre)
@@ -217,7 +223,7 @@ KINDS=['shiny','shiny','shiny','normal','normal','joueur','combat','combat','dou
 def clip(seed,kind,SP):
     r=random.Random(seed);np.random.seed(seed%(1<<31))
     if kind=='tout':kind=r.choice(KINDS)
-    sc=Scene(r,SP,kind);cam=Cam(r,r.choice(['emu','carte','webcam','webcam']))
+    sc=Scene(r,SP,kind,seed);cam=Cam(r,r.choice(['emu','carte','webcam','webcam']))
     ph=r.uniform(0,1/cam.fps);fr=[];t=ph;prev=None
     while t*RATE<sc.N-1:
         f=int(t*RATE)

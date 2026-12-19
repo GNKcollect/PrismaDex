@@ -68,3 +68,9 @@ node tools/etoiles/video.js <vidéo> <x,y,largeur,hauteur de l'écran GBA dans l
 - pareil avec les vidéos abîmées exprès (30 images/s, 480 px, forte compression, zone décalée de quelques pixels).
 
 Puis 1 vidéo webcam sur DS (Émeraude, Mew, 8 min 40) : Mew shiny **reconnu** (0,17 s), 0 fausse alerte, 3 à 5 soupçons quand un Mew normal prend ses couleurs en début de combat. Écran filmé de biais : `--persp=x0,y0,x1,y1,x2,y2,x3,y3` (4 coins) puis `auto`.
+
+### Moins de soupçons (19/12/2026)
+- Les combats fabriqués font maintenant arriver l'adversaire **sombre, puis en couleurs**, comme dans le jeu (70 % des combats). C'était la cause des soupçons de la vidéo webcam.
+- Le moteur retire les **taches immobiles** (même endroit pendant 100 ms : ce n'est pas une étoile).
+- 600 nouveaux combats (graine 11000) : 91,8 % reconnus, 0 fausse alerte, 34 soupçons (5,7 %).
+- `ETJS=<fichier> node run.js …` : essayer une autre version du moteur (comparaison avant / après).

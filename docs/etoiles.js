@@ -30,7 +30,7 @@ const PRO={
       if(a>=5&&a<17){const q=Math.floor(a-4);o[k++]=-32+5*q;o[k++]=32-5*q;o[k++]=cl;o[k++]=5+i}}
       return k}}
 };
-const DEF={T0:26,kS:5,tol:5,ev:66,sc:[.92,1,1.08],cr:12,win:1700,vw:950,mb:14};
+const DEF={T0:26,kS:5,tol:5,ev:66,sc:[.92,1,1.08],cr:12,win:1700,vw:950,mb:14,stp:2.5,stt:100};
 const SB=new Float64Array(80);
 // poids d'une tache de surface a (px du jeu) pour une étoile de classe cl (2 grande, 1 moyenne, 0 petite)
 const wt=(cl,a)=>cl===2?(a>=28?1:a>=10?.5:.15):cl===1?(a>=3&&a<=45?1:a<3?.5:.25):(a<=25?.6:.15);
@@ -90,7 +90,20 @@ function feed(S,px,w,h,t){const T0=nowMs(),P=S.P,o=S.o,n=w*h;
       for(let i=0;i<blobs.length;i++)for(let j=i+1;j<blobs.length;j++){const a=blobs[i],b=blobs[j];if(Math.hypot(a.x-b.x,a.y-b.y)<5){const A=a.a+b.a;
         a.x=(a.x*a.a+b.x*b.a)/A;a.y=(a.y*a.a+b.y*b.a)/A;a.a=A;a.s+=b.s;blobs.splice(j,1);j=i}}
       if(blobs.length>o.mb){blobs.sort((u,v)=>v.s-u.s);blobs.length=o.mb}}}
-  S.Fr.push({t,busy});blobs.forEach(b=>S.B.push(b));
+  // tache immobile : une étoile avance d'au moins 5 px du jeu par image. Une tache restée au même endroit
+  // dans toutes les images des 100 dernières ms (Pokémon adverse qui prend ses couleurs en début de combat,
+  // reflet) n'est pas une étoile : elle est retirée, avec ses copies des images d'avant.
+  if(blobs.length&&S.Fr.length){const keep=[],gone=new Set();
+    for(const b of blobs){let t1=t,M=[],nb=0;
+      for(let k=S.Fr.length-1;k>=0&&t-S.Fr[k].t<=400;k--){const f=S.Fr[k];if(!f.b){nb=f.busy;break}
+        const m=f.b.find(u=>Math.hypot(u.x-b.x,u.y-b.y)<o.stp);if(!m)break;M.push(m);t1=f.t}
+      // juste après un écran agité (entrée en combat), on ne sait pas depuis quand la tache est là :
+      // 2 images de suite au même endroit suffisent (une étoile avance de 5 px par image)
+      if(t-t1>=o.stt||(nb&&M.length)){gone.add(b);M.forEach(m=>gone.add(m))}else keep.push(b)}
+    if(gone.size)S.B=S.B.filter(u=>!gone.has(u));
+    S.ns=(S.ns||0)+blobs.length-keep.length;S.Fr.push({t,busy,b:blobs});blobs=keep}
+  else S.Fr.push({t,busy,b:busy?null:blobs});
+  blobs.forEach(b=>S.B.push(b));
   while(S.Fr.length&&t-S.Fr[0].t>o.win)S.Fr.shift();while(S.B.length&&t-S.B[0].t>o.win)S.B.shift();
   let ev=null;
   if(t-S.le>=o.ev&&S.B.some(b=>b.t>S.le&&t-b.t<700)&&S.B.length>=4){S.le=t;ev=evalH(S,t)}
@@ -148,7 +161,7 @@ function verify(S,H){const P=S.P,o=S.o,tol=o.tol*Math.max(1,H.s),bx=P.box,stars=
   // avant les étoiles, le jeu attend 1 s sans rien autour du Pokémon (ni particules de Poké Ball) : des taches juste avant = autre chose (attaque…)
   const pre=new Set();S.B.forEach(b=>{if(b.t>=H.t0-300&&b.t<=H.t0-30&&Math.hypot(b.x-H.x,b.y-H.y)<=40*H.s)pre.add(b.t)});
   // seuils choisis sur 400 combats fabriqués (tools/etoiles : --cal puis ana.py), vérifiés sur d'autres combats
-  let lvl=0;if(nS>=5&&gr.size>1&&nF>=3&&cov>=.4&&pr>=.8&&big&&pre.size<6)lvl=2;else if(nS>=4&&nF>=2&&cov>=.3&&pr>=.65)lvl=1;
+  let lvl=0;if(nS>=5&&gr.size>1&&nF>=3&&cov>=.45&&pr>=.8&&big&&pre.size<6)lvl=2;else if(nS>=4&&nF>=2&&cov>=.3&&pr>=.65)lvl=1;
   return{lvl,cand:nS>=3&&nF>=2,sc,x:H.x,y:H.y,s:H.s,t0:H.t0,nS,nF,cov,pr,pre:pre.size,E,gr:gr.size,big,m:M}}
 
 const ET={PRO,make,feed,reset,RATE,v:1};
