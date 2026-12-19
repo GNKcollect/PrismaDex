@@ -68,6 +68,7 @@ td.ok{color:var(--ok)}td.no{color:var(--bad)}
   <h1><b>Prisma</b>Dex</h1>
   <div><div style="font-weight:600">Diagnostic des étoiles du shiny</div><div class="mut">Même moteur que la Détection auto</div></div>
   <span class="tag" id="pro">3e génération · expérimental</span>
+  <select id="psel" aria-label="Jeu"><option value="g3">Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille</option><option value="g2">Or, Argent, Cristal</option></select>
   <span class="priv">🔒 La vidéo reste sur ton appareil : rien n’est envoyé.</span>
 </header>
 <main>
@@ -103,7 +104,7 @@ td.ok{color:var(--ok)}td.no{color:var(--bad)}
   <section class="pn">
     <h2>Ce que voit le moteur</h2>
     <canvas id="zc" width="512" height="352"></canvas>
-    <div class="mut" style="margin-top:6px">Zone de l’adversaire ramenée à 128 × 88 pixels du jeu. <span style="color:var(--acc)">●</span> tache de l’image, <span style="color:#b07a3a">●</span> taches d’avant, <span style="color:var(--ok)">○</span> étoiles prévues par le modèle.</div>
+    <div class="mut" style="margin-top:6px">Zone de l’adversaire ramenée à <span id="zt">128 × 88</span> pixels du jeu. <span style="color:var(--acc)">●</span> tache de l’image, <span style="color:#b07a3a">●</span> taches d’avant, <span style="color:var(--ok)">○</span> étoiles prévues par le modèle.</div>
   </section>
   <section class="pn">
     <h2>Meilleure hypothèse</h2>
@@ -131,7 +132,9 @@ td.ok{color:var(--ok)}td.no{color:var(--bad)}
 <script>
 'use strict';
 const $=id=>document.getElementById(id),vd=$('vd'),ov=$('ov'),stg=$('stg'),zc=$('zc'),zx=zc.getContext('2d'),tl=$('tl'),tx=tl.getContext('2d');
-const PK='g3',P=ET.PRO[PK],GW=240,GH=160,BX=P.box,OW=BX[2],OH=BX[3];
+const PK=new URLSearchParams(location.search).get('p')==='g2'?'g2':'g3',P=ET.PRO[PK],GW=(P.scr||[240,160])[0],GH=(P.scr||[240,160])[1],BX=P.box,OW=BX[2],OH=BX[3];
+$('pro').textContent=(PK==='g2'?'2e génération':'3e génération')+' · expérimental';$('stg').style.aspectRatio=GW+'/'+GH;$('psel').value=PK;$('psel').onchange=e=>{location.search='?p='+e.target.value};
+$('zt').textContent=OW+' × '+OH;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mm=ms=>{const s=Math.max(0,ms)/1000;return Math.floor(s/60)+':'+(s%60).toFixed(2).padStart(5,'0')};
 // ---- état
@@ -233,7 +236,8 @@ let DC=0;
 const Q2S=()=>Math.hypot(Q[1][0]-Q[0][0],Q[1][1]-Q[0][1])/GW;// pixels de la vidéo par pixel du jeu
 function critUI(T){const lv=$('lv');if(!T){lv.className='lv';lv.textContent='Rien pour l’instant';$('crit').innerHTML='';return}
   lv.className='lv l'+T.lvl;lv.textContent=T.lvl===2?'✦ Shiny reconnu':T.lvl===1?'Soupçon':'Candidat écarté';
-  const C=[['Étoiles différentes',T.nS,T.nS>=5,'≥ 5'],['Les 2 groupes',T.gr,T.gr>1,'2'],['Images avec étoiles',T.nF,T.nF>=3,'≥ 3'],['Étoiles attendues vues',Math.round(T.cov*100)+' %',T.cov>=.45,'≥ 45 %'],
+  const C=P.fix?[['Points du cercle allumés',T.nS+' / 8',T.nS>=7,'≥ 7'],['Allumés au bon moment',Math.round(T.cov*100)+' %',T.cov>=.8,'≥ 80 %'],['Éteints hors de leur moment',Math.round(T.pr*100)+' %',T.pr>=.95,'≥ 95 %'],
+    ['Points éteints juste avant',T.ord,T.ord>=2,'≥ 2'],['Grande étoile vue (images)',T.big,T.big>=3,'≥ 3'],['Centre',T.x+', '+T.y,1,''],['Score',T.sc.toFixed(1),1,'']]:[['Étoiles différentes',T.nS,T.nS>=5,'≥ 5'],['Les 2 groupes',T.gr,T.gr>1,'2'],['Images avec étoiles',T.nF,T.nF>=3,'≥ 3'],['Étoiles attendues vues',Math.round(T.cov*100)+' %',T.cov>=.45,'≥ 45 %'],
     ['Taches sur le trajet',Math.round(T.pr*100)+' %',T.pr>=.8,'≥ 80 %'],['Grande étoile vue',T.big?'oui':'non',!!T.big,'oui'],['Taches juste avant',T.pre,T.pre<6,'< 6'],['Taille',Math.round(T.s*100)+' %',1,''],['Score',T.sc.toFixed(1),1,'']];
   $('crit').innerHTML=C.map(c=>`<tr><td>${esc(c[0])}</td><td class="mut">${esc(c[3])}</td><td class="${c[3]?(c[2]?'ok':'no'):''}">${esc(c[1])}</td></tr>`).join('')}
 function msUI(){const L=TL.slice(-600),s=L.map(x=>x.ms).sort((a,b)=>a-b),e=L.map(x=>x.me).sort((a,b)=>a-b),QQ=(s,p)=>s.length?s[Math.min(s.length-1,Math.floor(s.length*p))].toFixed(2)+' ms':'–',q=p=>QQ(s,p);

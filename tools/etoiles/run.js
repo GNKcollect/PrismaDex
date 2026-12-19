@@ -5,12 +5,13 @@
 const {spawn}=require('child_process'),path=require('path'),fs=require('fs');
 const ET=require(process.env.ETJS||'../../docs/etoiles.js');
 const A=process.argv.slice(2).filter(a=>!a.startsWith('--')),FL=process.argv.slice(2).filter(a=>a.startsWith('--'));
-const N=+(A[0]||400),S0=+(A[1]||1),KIND=A[2]||'tout',DET=FL.includes('--detail'),OW=128,OH=88,FS=OW*OH*4;
+const N=+(A[0]||400),S0=+(A[1]||1),KIND=A[2]||'tout',DET=FL.includes('--detail'),PRK=(FL.find(a=>a.startsWith('--pro='))||'--pro=g3').slice(6),OW=ET.PRO[PRK].box[2],OH=ET.PRO[PRK].box[3],FS=OW*OH*4,
+  SY=PRK==='g2'?'synth2.py':'synth.py',XA=FL.includes('--webcam')?['--webcam']:[];
 const CAL=FL.includes('--cal'),P=Math.min(4,N),R=[],TM=[];
-function job(s0,n){return new Promise(res=>{const p=spawn('python3',[path.join(__dirname,'synth.py'),String(s0),String(n),KIND],{cwd:__dirname});
+function job(s0,n){return new Promise(res=>{const p=spawn('python3',[path.join(__dirname,SY),String(s0),String(n),KIND,...XA],{cwd:__dirname});
   let buf=Buffer.alloc(0),head=null,st=null,got=0,out=[];p.stderr.on('data',d=>process.stderr.write(d));
   p.stdout.on('data',d=>{buf=Buffer.concat([buf,d]);for(;;){
-    if(!head){const i=buf.indexOf(10);if(i<0)break;head=JSON.parse(buf.slice(0,i).toString());buf=buf.slice(i+1);st=ET.make('g3',CAL?{cal:1}:{});got=0;head.E=[];continue}
+    if(!head){const i=buf.indexOf(10);if(i<0)break;head=JSON.parse(buf.slice(0,i).toString());buf=buf.slice(i+1);st=ET.make(PRK,CAL?{cal:1}:{});got=0;head.E=[];continue}
     if(got===head.n){fin(head);head=null;continue}
     if(buf.length<8+FS)break;const t=buf.readDoubleLE(0),px=new Uint8ClampedArray(buf.buffer.slice(buf.byteOffset+8,buf.byteOffset+8+FS));buf=buf.slice(8+FS);
     const r=ET.feed(st,px,OW,OH,t);TM.push(r.ms);if(r.ev)head.E.push(Object.assign({tr:t},r.ev));got++}
@@ -38,6 +39,6 @@ function score(h){const o={hit:0,sus:0,miss:0,fp:0,fps:0,fpp:0,lat:null};
     'délai médian ms':q(tot.lat,.5),'délai 90 % ms':q(tot.lat,.9),'calcul par image médian ms':q(TM,.5),'calcul 95 % ms':q(TM,.95),'calcul max ms':q(TM,1),
     'par caméra':byCam,'par cas':byKind,'durée s':Math.round((Date.now()-t0)/1000)};
   console.log(JSON.stringify(res,null,1));
-  if(DET)R.filter(h=>h.o.miss||h.o.sus||h.o.fp).forEach(h=>console.log(JSON.stringify({seed:h.seed,kind:h.kind,cam:h.cam,fps:h.fps,blur:h.blur,jq:h.jq,bg:h.bg,o:h.o,T:h.T.map(T=>Math.round(T.t)),E:h.E.map(e=>({lvl:e.lvl,t0:Math.round(e.t0),x:e.x,y:e.y,s:e.s,nS:e.nS,nF:e.nF,cov:Math.round(e.cov*100)/100,pr:Math.round(e.pr*100)/100,pre:e.pre,gr:e.gr,big:e.big}))})));
+  if(DET)R.filter(h=>h.o.miss||h.o.sus||h.o.fp||(FL.includes("--fps")&&h.o.fps)).forEach(h=>console.log(JSON.stringify({seed:h.seed,kind:h.kind,ev:h.ev,dir:h.dir,cam:h.cam,fps:h.fps,blur:h.blur,jq:h.jq,bg:h.bg,o:h.o,T:h.T.map(T=>Math.round(T.t)),E:h.E.map(e=>({lvl:e.lvl,ord:e.ord,dx:e.x,dy:e.y,t0:Math.round(e.t0),x:e.x,y:e.y,s:e.s,nS:e.nS,nF:e.nF,cov:Math.round(e.cov*100)/100,pr:Math.round(e.pr*100)/100,pre:e.pre,gr:e.gr,big:e.big}))})));
   const dp=FL.find(a=>a.startsWith('--dump='));if(dp)fs.writeFileSync(dp.slice(7),JSON.stringify(R.map(h=>({seed:h.seed,kind:h.kind,cam:h.cam,fps:h.fps,blur:h.blur,T:h.T,P:h.P,E:h.E}))));
-  if(FL.includes('--save'))fs.writeFileSync(path.join(__dirname,'resultats.json'),JSON.stringify(res,null,1)+'\n')})();
+  if(FL.includes('--save'))fs.writeFileSync(path.join(__dirname,PRK==='g3'?'resultats.json':'resultats-'+PRK+'.json'),JSON.stringify(res,null,1)+'\n')})();

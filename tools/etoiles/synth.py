@@ -165,16 +165,16 @@ def self_fx(s,img,k,a):
             yy,xx=np.ogrid[:160,:240];m=((xx-176)**2+(yy-40)**2)<26**2;img[m]=img[m]*.5+np.array([255,230,60])*.5
 
 class Cam:
-    def __init__(s,r,mode):
-        s.r=r;s.mode=mode
+    def __init__(s,r,mode,scr=(240,160),box=BOX,out=(OW,OH)):
+        s.r=r;s.mode=mode;s.scr=scr;s.box=box;s.out=out;SW,SH=scr
         s.fps={'emu':60,'carte':r.choice([60,30]),'webcam':r.choice([30,30,60])}[mode]
         W,H=1280,720
         if mode=='emu':
-            k=r.choice([2,3,4]);s.q=[(0,0),(240*k,0),(240*k,160*k),(0,160*k)]
+            k=r.choice([2,3,4]);s.q=[(0,0),(SW*k,0),(SW*k,SH*k),(0,SH*k)]
         elif mode=='carte':
-            s.q=[(100,0),(1180,0),(1180,720),(100,720)]
+            cw=min(1280,720*SW/SH);s.q=[((W-cw)/2,0),((W+cw)/2,0),((W+cw)/2,720),((W-cw)/2,720)]
         else:
-            w=r.uniform(.45,.92)*W;h=w*160/240;x0=r.uniform(0,W-w);y0=r.uniform(0,max(1,H-h))
+            w=r.uniform(.45,.92)*min(W,H*SW/SH);h=w*SH/SW;x0=r.uniform(0,W-w);y0=r.uniform(0,max(1,H-h))
             j=lambda:(r.uniform(-.07,.07)*w,r.uniform(-.07,.07)*h)
             s.q=[(x0+a+j()[0],y0+b+j()[1]) for a,b in [(0,0),(w,0),(w,h),(0,h)]]
         s.blur=0 if mode=='emu' else (r.uniform(.3,.9) if mode=='carte' else r.uniform(.6,2.4))
@@ -187,9 +187,9 @@ class Cam:
         s.glare=r.uniform(0,60) if mode=='webcam' and r.random()<.5 else 0;s.gp=(r.random(),r.random())
         s.shake=r.uniform(0,.8) if mode=='webcam' else 0;s.drift=r.uniform(-1,1)*(r.uniform(0,.01) if mode=='webcam' else 0)
         s.zerr=(r.uniform(-.05,.05),r.uniform(-.05,.05),r.uniform(.94,1.06)) if mode=='webcam' else (r.uniform(-.02,.02),r.uniform(-.02,.02),r.uniform(.98,1.02))
-        s.H=homog([(0,0),(240,0),(240,160),(0,160)],s.q)
+        s.H=homog([(0,0),(SW,0),(SW,SH),(0,SH)],s.q)
         # zone de l'adversaire telle que l'utilisateur l'entourera (rectangle autour de la boîte vue par la caméra, un peu à côté)
-        bx=[app(s.H,(BOX[0]+a,BOX[1]+b)) for a,b in [(0,0),(BOX[2],0),(BOX[2],BOX[3]),(0,BOX[3])]]
+        B=box;bx=[app(s.H,(B[0]+a,B[1]+b)) for a,b in [(0,0),(B[2],0),(B[2],B[3]),(0,B[3])]]
         x0,x1=min(p[0] for p in bx),max(p[0] for p in bx);y0,y1=min(p[1] for p in bx),max(p[1] for p in bx)
         w,h=(x1-x0)*s.zerr[2],(y1-y0)*s.zerr[2];cx,cy=(x0+x1)/2+s.zerr[0]*(x1-x0),(y0+y1)/2+s.zerr[1]*(y1-y0)
         s.z=(cx-w/2,cy-h/2,w,h)
@@ -198,10 +198,10 @@ class Cam:
         dx=s.drift*t*30+s.r.gauss(0,s.shake);dy=s.drift*t*20+s.r.gauss(0,s.shake)
         # image de la caméra dans la zone : pour chaque pixel de la zone, point de l'écran du jeu (homographie inverse)
         Hz=np.array([[1,0,x0-dx],[0,1,y0-dy],[0,0,1]]);M=np.linalg.inv(s.H)@Hz;M=M/M[2,2]
-        k=4;up=Image.fromarray(gimg.astype(np.uint8)).resize((240*k,160*k),Image.NEAREST)
+        k=4;up=Image.fromarray(gimg.astype(np.uint8)).resize((s.scr[0]*k,s.scr[1]*k),Image.NEAREST)
         S=np.diag([k,k,1])@M;S=S/S[2,2]
         im=up.transform((W,H),Image.PERSPECTIVE,tuple(S.flatten()[:8]),Image.BILINEAR,fillcolor=(20,20,20))
-        if s.blur:im=im.filter(ImageFilter.GaussianBlur(s.blur*W/ (BOX[2]*4)))
+        if s.blur:im=im.filter(ImageFilter.GaussianBlur(s.blur*W/ (s.box[2]*4)))
         a=np.asarray(im).astype(np.float32)
         if s.mode=='webcam':
             g=a.mean(2,keepdims=True);a=g+(a-g)*s.sat;a=a*s.wb*s.gain
@@ -210,7 +210,7 @@ class Cam:
             if s.glare:a+=s.glare*np.exp(-(((xx/W-s.gp[0])**2+(yy/H-s.gp[1])**2)/.08))[...,None]
             a=255*np.clip(a/255,0,1)**s.gam;a+=np.random.normal(0,s.noise,a.shape)
         a=np.clip(a,0,255).astype(np.uint8);b=io.BytesIO();Image.fromarray(a).save(b,'JPEG',quality=s.jq);b.seek(0)
-        return np.asarray(Image.open(b).convert('RGBA').resize((OW,OH),Image.BOX))
+        return np.asarray(Image.open(b).convert('RGBA').resize(s.out,Image.BOX))
 
 def homog(src,dst):
     A=[]

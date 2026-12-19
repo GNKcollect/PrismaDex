@@ -2406,7 +2406,7 @@ const WEL=[
  ['Importer un .sav','Importe la sauvegarde de ta cartouche ou de ton émulateur, de Cristal à Légendes Z-A, Switch comprise (un .zip marche aussi) : tes shiny arrivent avec toutes leurs infos. PrismaDex reconnaît ta partie, devine la version et le <b>stade de capture</b>, et complète les shiny que tu avais ajoutés à la main. <b>Rom hack</b> avec plus de shiny ? Indique son taux (ex. 1 sur 512). Tu ne sais pas comment récupérer ta sauvegarde ? Le lien <b>« Comment récupérer la sauvegarde »</b> de la fenêtre d’import explique tout.'],
  ['À shasser','Menu Filtrer : <b>Afficher « À shasser »</b> ne garde que les shiny qui te manquent. Le bouton <b>Shasser</b> (au survol d’une carte, ou dans sa fiche) lance une shasse en un clic.'],
  ['Shasses en cours','Compteur de rencontres (Espace ou +), chrono, taux selon la méthode et le Charme Chroma, chances de l’avoir déjà croisé. Clique sur le nombre ou le temps pour les modifier. Les méthodes à chaîne font monter tes chances en direct : <b>Poké Radar</b>, <b>Appels à l’aide (SOS)</b>, <b>Ultra-Brèche</b>, combo de capture (Let’s Go), compteur de KO (Épée / Bouclier), apparitions massives (Écarlate / Violet)… Rom hack : mets ton propre taux. Plusieurs jeux et plusieurs shasses à la fois, à ranger en glissant leur carte. « Je l’ai trouvé ! » joue le son de capture et ouvre la fiche déjà remplie. Un autre shiny que ta cible ? <b>Phase</b> : il rejoint tes captures et la shasse continue. Un petit « tic » à chaque +1 (bouton « Son du +1 » pour le couper).'],
- ['Détection auto','PrismaDex compte tes rencontres tout seul en regardant ton jeu : carte d’acquisition, webcam ou fenêtre d’émulateur. Entoure une zone qui apparaît à chaque rencontre (en jaune) et, si besoin, un écran de fin (en bleu). Plusieurs consoles et plusieurs shasses à la fois, zoom pour viser juste, mini-fenêtre par-dessus ton jeu. Si la console bouge, le cadre la suit. Avec une webcam, le cadre <b>Ton jeu</b> montre son image à côté de ta shasse, et tu règles sa mise au point dans PrismaDex (Chrome ou Edge). La vidéo ne quitte jamais ton appareil. Pas pour Let’s Go, Épée / Bouclier, Légendes Arceus, Écarlate / Violet et Légendes Z-A : les Pokémon s’y voient dans le décor. <b>En essai :</b> une alerte quand les étoiles du shiny apparaissent (Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, avec une carte d’acquisition ou un émulateur).'],
+ ['Détection auto','PrismaDex compte tes rencontres tout seul en regardant ton jeu : carte d’acquisition, webcam ou fenêtre d’émulateur. Entoure une zone qui apparaît à chaque rencontre (en jaune) et, si besoin, un écran de fin (en bleu). Plusieurs consoles et plusieurs shasses à la fois, zoom pour viser juste, mini-fenêtre par-dessus ton jeu. Si la console bouge, le cadre la suit. Avec une webcam, le cadre <b>Ton jeu</b> montre son image à côté de ta shasse, et tu règles sa mise au point dans PrismaDex (Chrome ou Edge). La vidéo ne quitte jamais ton appareil. Pas pour Let’s Go, Épée / Bouclier, Légendes Arceus, Écarlate / Violet et Légendes Z-A : les Pokémon s’y voient dans le décor. <b>En essai :</b> une alerte quand les étoiles du shiny apparaissent (Or, Argent, Cristal, Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, avec une carte d’acquisition ou un émulateur).'],
  ['Compteur pour OBS','Tu streames ? Page « En cours », bouton <b>Compteur pour OBS</b> : règle ce qui s’affiche, la taille et les couleurs, puis colle le lien dans OBS. Chaque +1 arrive sur ton stream en moins d’une seconde.'],
  ['Statistiques et partage','Graphiques, records, moyennes, et ta chance comparée aux probabilités (par méthode ou par jeu). Bouton <b>✦ Créer mon image</b> : choisis tes shiny, <b>fais-les glisser</b> pour les ranger, puis télécharge l’image (en plusieurs images, ou un .zip, au-delà de 96). Compteurs, stats et image suivent le mode : en <b>Classique</b>, un Arcko évolué en Massko compte pour 2.'],
  ['Mes données','Tout reste dans ton navigateur. Synchronise avec <b>Google Drive</b> (données, .sav et réglages, fusionnés entre tes appareils) ou exporte un fichier .json. Les <b>points de restauration</b> permettent de revenir en arrière, et les 2 dernières versions de chaque partie sont gardées. Nouvel appareil ? Dès la fenêtre « Bienvenue », récupère tout depuis ton fichier .json ou Google Drive. L’encadré <b>« Comment tes données sont gardées »</b> donne les bons gestes.'],
@@ -3335,7 +3335,7 @@ function dtCanvas(d){const dl=$('#dlg2'),c=dl.querySelector('#dtc'),vid=dl.query
     if(z)zone(z,ok?'#4ade80':'#ffd24a',ok?'Référence ✓':'Référence',ok);
     if(z2)zone(z2,ok2?'#9fd8ff':'#3b8bff',ok2?'Écran de fin ✓':'Écran de fin',ok2);
     // écran du jeu (vert) et, en pointillés, la place du Pokémon adverse : seule partie lue pour les étoiles
-    if(sz){zone(sz,'#34d17a','Écran du jeu',m3);const B=ETBOX,a=box([sz[0]+sz[2]*B[0]/240,sz[1]+sz[3]*B[1]/160,sz[2]*B[2]/240,sz[3]*B[3]/160],W,H);x.setLineDash([7,5]);x.lineWidth=lw;x.strokeStyle='#34d17a';x.strokeRect(a[0],a[1],a[2],a[3]);x.setLineDash([]);const t2='Pokémon adverse';x.fillStyle='rgba(0,0,0,.55)';x.fillRect(a[0]+a[2]-x.measureText(t2).width-14,a[1]+a[3]-fs-10,x.measureText(t2).width+12,fs+8);x.fillStyle='#34d17a';x.fillText(t2,a[0]+a[2]-x.measureText(t2).width-8,a[1]+a[3]-6)}};
+    if(sz){zone(sz,'#34d17a','Écran du jeu',m3);const Q=etPd(d),B=Q.box,SW=Q.scr[0],SH=Q.scr[1],a=box([sz[0]+sz[2]*B[0]/SW,sz[1]+sz[3]*B[1]/SH,sz[2]*B[2]/SW,sz[3]*B[3]/SH],W,H);x.setLineDash([7,5]);x.lineWidth=lw;x.strokeStyle='#34d17a';x.strokeRect(a[0],a[1],a[2],a[3]);x.setLineDash([]);const t2='Pokémon adverse';x.fillStyle='rgba(0,0,0,.55)';x.fillRect(a[0]+a[2]-x.measureText(t2).width-14,a[1]+a[3]-fs-10,x.measureText(t2).width+12,fs+8);x.fillStyle='#34d17a';x.fillText(t2,a[0]+a[2]-x.measureText(t2).width-8,a[1]+a[3]-6)}};
   const ask=()=>{if(!DET.raf)DET.raf=requestAnimationFrame(draw)};DET.ovl=ask;ZM.ask=ask;ZM.apply()
   if(vid){vid.onloadedmetadata=vid.onresize=ask}if(window.ResizeObserver){if(DET.ro)DET.ro.disconnect();DET.ro=new ResizeObserver(ask);DET.ro.observe(c)}ask()}
 
@@ -3383,9 +3383,14 @@ $('#dlg2').addEventListener('input',e=>{const r=e.target.closest('[data-camr]');
    Moteur docs/etoiles.js (chargé à la demande). 3e génération seulement pour l'instant, et seulement pour une fenêtre
    d'émulateur ou une carte d'acquisition (décision du 19/12/2026 : avec une webcam, trop incertain).
    Il ne touche jamais au compteur ni aux captures : il affiche une alerte, l'utilisateur décide. */
-const ETG3=['Rubis','Saphir','Émeraude','Rouge Feu','Vert Feuille'],ETBOX=[112,0,128,88];
+/* profils : jeux, écran de la console (px), zone de l'adversaire lue (x, y, largeur, hauteur), taille donnée au moteur,
+   forme de l'écran ; lag = les étoiles sont reconnues après coup (2e gén. : ~1,3 s) → image de l'alerte prise dans les images gardées */
+const ETPR={g3:{games:['Rubis','Saphir','Émeraude','Rouge Feu','Vert Feuille'],scr:[240,160],box:[112,0,128,88],ow:128,oh:88,ar:1.5,ek:'✦ Repérage du shiny : le cadre vert n’a pas la forme d’un écran de GBA (3:2). Entoure exactement l’écran du jeu.'},
+  g2:{games:['Or','Argent','Cristal'],scr:[160,144],box:[84,0,76,64],ow:76,oh:64,ar:10/9,ek:'✦ Repérage du shiny : le cadre vert n’a pas la forme d’un écran de Game Boy Color (10:9). Entoure exactement l’écran du jeu.',lag:1}};
+const ETGL=['Or','Argent','Cristal','Rubis','Saphir','Émeraude','Rouge Feu','Vert Feuille'];
 const etGame=(d,h)=>dtGL(d,h)||(hG(h).length===1?hG(h)[0]:'');
-const etPro=g=>ETG3.includes(g)?'g3':'';
+const etPro=g=>Object.keys(ETPR).find(k=>ETPR[k].games.includes(g))||'';
+const etPd=d=>{const h=HU.find(x=>x.id===d.h);return ETPR[h&&etPro(etGame(d,h))]||ETPR.g3};
 // le navigateur ne distingue pas une webcam d'une carte d'acquisition : réponse devinée d'après le nom, modifiable
 const ctGuess=n=>/captur|acquisi|elgato|avermedia|live ?gamer|cam ?link|hdmi|usb ?video|magewell|ripsaw|ezcap|genki|obs|virtual|mirabox|hagibis|shadowcast|game ?capture/i.test(n||'')?'c':'w';
 const etCt=d=>d.src==='scr'?'c':(d.ct||ctGuess(d.dev));
@@ -3395,16 +3400,24 @@ const etAct=d=>{const h=HU.find(x=>x.id===d.h);return !!h&&!!d.et&&!!d.sz&&etOk(
 let ETL=null;function etLoad(){if(window.ET)return Promise.resolve();if(!ETL)ETL=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='etoiles.js';sc.onload=ok;sc.onerror=()=>{ETL=null;ko()};document.head.appendChild(sc)});return ETL}
 // zone de l'adversaire (128 × 88 pixels de la console) lue dans l'écran du jeu entouré : copie 256 × 176 puis moyenne 2 × 2
 const ETC={};
-function etGrab(s,d){const v=s.v;if(!v||v.readyState<2||!v.videoWidth)return null;const W=v.videoWidth,H=v.videoHeight,z=d.sz,B=ETBOX;
-  if(!ETC.c){ETC.c=document.createElement('canvas');ETC.c.width=256;ETC.c.height=176;ETC.x=ETC.c.getContext('2d',{willReadFrequently:true});ETC.px=new Uint8ClampedArray(128*88*4)}
-  const x=ETC.x;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(v,(z[0]+z[2]*B[0]/240)*W,(z[1]+z[3]*B[1]/160)*H,Math.max(1,z[2]*B[2]/240*W),Math.max(1,z[3]*B[3]/160*H),0,0,256,176);
-  const D=x.getImageData(0,0,256,176).data,o=ETC.px;
-  for(let y=0;y<88;y++)for(let X=0;X<128;X++){const a=(y*512+X*2)*4,b=a+1024,p=(y*128+X)*4;o[p]=(D[a]+D[a+4]+D[b]+D[b+4])>>2;o[p+1]=(D[a+1]+D[a+5]+D[b+1]+D[b+5])>>2;o[p+2]=(D[a+2]+D[a+6]+D[b+2]+D[b+6])>>2;o[p+3]=255}
-  return o}
-function etFeed(s,d,t){if(!window.ET)return;const px=etGrab(s,d);if(!px)return;if(!d.es)d.es=ET.make('g3');let r;try{r=ET.feed(d.es,px,128,88,t)}catch(e){return}d.et1=t;d.ems=d.ems?d.ems*.97+r.ms*.03:r.ms;
+function etGrab(s,d,Q){const v=s.v;if(!v||v.readyState<2||!v.videoWidth)return null;const W=v.videoWidth,H=v.videoHeight,z=d.sz,B=Q.box,SW=Q.scr[0],SH=Q.scr[1],ow=Q.ow,oh=Q.oh,cw=ow*2,ch=oh*2;
+  const C=ETC[ow]||(ETC[ow]={});if(!C.c){C.c=document.createElement('canvas');C.c.width=cw;C.c.height=ch;C.x=C.c.getContext('2d',{willReadFrequently:true});C.px=new Uint8ClampedArray(ow*oh*4)}
+  const x=C.x;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(v,(z[0]+z[2]*B[0]/SW)*W,(z[1]+z[3]*B[1]/SH)*H,Math.max(1,z[2]*B[2]/SW*W),Math.max(1,z[3]*B[3]/SH*H),0,0,cw,ch);
+  const D=x.getImageData(0,0,cw,ch).data,o=C.px,L=cw*4;
+  for(let y=0;y<oh;y++)for(let X=0;X<ow;X++){const a=(y*2*cw+X*2)*4,b=a+L,p=(y*ow+X)*4;o[p]=(D[a]+D[a+4]+D[b]+D[b+4])>>2;o[p+1]=(D[a+1]+D[a+5]+D[b+1]+D[b+5])>>2;o[p+2]=(D[a+2]+D[a+6]+D[b+2]+D[b+6])>>2;o[p+3]=255}
+  ETC.c=C.c;return o}
+function etFeed(s,d,t){if(!window.ET)return;const h=HU.find(x=>x.id===d.h),k=h&&etPro(etGame(d,h)),Q=ETPR[k];if(!Q)return;const px=etGrab(s,d,Q);if(!px)return;
+  if(!d.es||d.esk!==k){d.es=ET.make(k);d.esk=k;d.eb=[]}
+  // reconnu après coup : on garde ~1,6 s d'images pour montrer celle des étincelles dans l'alerte
+  if(Q.lag){d.eb.push({t,px:px.slice()});while(d.eb.length&&t-d.eb[0].t>1600)d.eb.shift()}
+  let r;try{r=ET.feed(d.es,px,Q.ow,Q.oh,t)}catch(e){return}d.et1=t;d.ems=d.ems?d.ems*.97+r.ms*.03:r.ms;
   const ev=r.ev;if(!ev||ev.lvl<1)return;const p=d.ev0;
   // une seule alerte par animation : les évaluations suivantes de la même animation (même départ à 1,5 s près) ne servent qu'à passer de « soupçon » à « reconnu »
-  if(p&&Math.abs(ev.t0-p.t0)<1500){if(ev.lvl<=p.lvl)return}d.ev0={t0:ev.t0,lvl:ev.lvl};etEvent(d,ev,ETC.c)}
+  if(p&&Math.abs(ev.t0-p.t0)<1500){if(ev.lvl<=p.lvl)return}d.ev0={t0:ev.t0,lvl:ev.lvl};
+  let cv=ETC.c;if(Q.lag&&d.eb.length){const tt=ev.t0+18*1000/59.73,f=d.eb.reduce((a,b)=>Math.abs(b.t-tt)<Math.abs(a.t-tt)?b:a);
+    cv=document.createElement('canvas');cv.width=Q.ow*2;cv.height=Q.oh*2;const c1=document.createElement('canvas');c1.width=Q.ow;c1.height=Q.oh;c1.getContext('2d').putImageData(new ImageData(f.px,Q.ow,Q.oh),0,0);
+    const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(c1,0,0,cv.width,cv.height)}
+  etEvent(d,ev,cv)}
 // une boucle par source, à la cadence de la vidéo (les étoiles ne restent que 0,64 s) ; secours : l'analyse toutes les 50 ms (onglet en arrière-plan)
 function etKick(){const need=DS.filter(etAct);if(!need.length)return;if(!window.ET){etLoad().catch(()=>{});return}const t=performance.now();
   new Set(need.map(d=>d.s)).forEach(id=>{const s=dtS(id);if(!s)return;if(!s.etl)etLoop(s);else if(t-(s.etT||0)>250)need.filter(d=>d.s===id).forEach(d=>etFeed(s,d,t))})}
@@ -3413,7 +3426,7 @@ function etLoop(s){s.etl=1;const v=s.v,nx=()=>{if(v.requestVideoFrameCallback)v.
     // plus de 6 ms par image en moyenne (beaucoup de consoles) : chacune lit une image sur deux, à tour de rôle (les étoiles restent visibles 0,64 s)
     const k=s.etk=(s.etk||0)+1,half=(s.etc||0)>6;L.forEach((d,i)=>{if(!half||(k+i)%2===0)etFeed(s,d,t)});const c=performance.now()-t;s.etc=s.etc?s.etc*.95+c*.05:c;nx()};nx()}
 function etStat(d){if(!etAct(d))return'';const h=HU.find(x=>x.id===d.h);if(!window.ET)return'✦ Repérage du shiny : chargement…';const s=dtS(d.s);if(!s||!d.et1||performance.now()-d.et1>1500)return'✦ Repérage du shiny : j’attends l’image…';
-  const v=s.v,r=d.sz[2]*v.videoWidth/(d.sz[3]*v.videoHeight);if(r<1.3||r>1.72)return'✦ Repérage du shiny : le cadre vert n’a pas la forme d’un écran de GBA (3:2). Entoure exactement l’écran du jeu.';
+  const v=s.v,Q=etPd(d),r=d.sz[2]*v.videoWidth/(d.sz[3]*v.videoHeight);if(r<Q.ar*.87||r>Q.ar*1.15)return Q.ek;
   if(d.ev0&&Date.now()-d.ev0.at<4000)return d.ev0.lvl>1?'✦ Étoiles du shiny vues !':'✦ Quelques étincelles vues (soupçon, pas d’alerte).';
   return DET.ui===d.h?'✦ Repérage du shiny : je regarde (test, aucune alerte).':'✦ Repérage du shiny : je surveille les étoiles.'}
 /* --- Alerte --- */
@@ -3421,7 +3434,7 @@ let ETQ=[],ETI=0;
 function etEvent(d,ev,cv){const h=HU.find(x=>x.id===d.h);if(!h)return;d.ev0.at=Date.now();const test=DET.ui===d.h;
   if(test){if(ev.lvl>1){d.test++;etBeep(ETSD,1);toast('✨ Étoiles du shiny reconnues (test : rien n’est compté).')}return}
   if(ev.lvl<2&&ETSN!=='2')return;
-  let img='';try{const c=document.createElement('canvas');c.width=256;c.height=176;c.getContext('2d').drawImage(cv,0,0);img=c.toDataURL('image/png')}catch(e){}
+  let img='';try{const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);img=c.toDataURL('image/png')}catch(e){}
   etShowA({h:h.id,d:d.id,lvl:ev.lvl,at:Date.now(),n:h.n||0,n0:h.n||0,g:etGame(d,h),nm:dtName(d),sc:Math.round(ev.cov*100),nS:ev.nS,img})}
 function etShowA(A){if(ETQ.some(x=>x.d===A.d&&Math.abs(x.at-A.at)<3000))return;ETQ.push(A);if(ETQ.length===1)etDraw();etRing()}
 function etDlgEl(){let e=document.getElementById('eta');if(!e){e=document.createElement('dialog');e.id='eta';e.className='eta';e.setAttribute('aria-labelledby','etat');document.body.appendChild(e);
@@ -3462,7 +3475,7 @@ function etUI(d,h){const s=dtS(d.s);if(!s)return'';const g=etGame(d,h),cam=s.src
   if(cam)b+=`<div class="dts etct" role="radiogroup" aria-label="Type de caméra"><span class="hint">Cette caméra est :</span><button class="btn${ct==='c'?' pri':''}" data-act="etct" data-v2="c" aria-pressed="${ct==='c'}">Une carte d’acquisition</button><button class="btn${ct==='w'?' pri':''}" data-act="etct" data-v2="w" aria-pressed="${ct==='w'}">Une webcam</button>${d.ct?'':'<span class="hint">(deviné d’après son nom)</span>'}</div>`;
   if(cam&&ct==='w')return b+`<p class="hint">Avec une webcam, PrismaDex compte tes rencontres mais ne repère pas le shiny : pas assez fiable. Ça marche avec une carte d’acquisition ou la fenêtre d’un émulateur.</p></div>`;
   if(!g)return b+`<p class="hint">Choisis d’abord le jeu de cette console.</p></div>`;
-  if(!etPro(g))return b+`<p class="hint">Pas encore pour ${esc(g)}. Pour l’instant : Rubis, Saphir, Émeraude, Rouge Feu et Vert Feuille.</p></div>`;
+  if(!etPro(g))return b+`<p class="hint">Pas encore pour ${esc(g)}. Pour l’instant : Or, Argent, Cristal, Rubis, Saphir, Émeraude, Rouge Feu et Vert Feuille.</p></div>`;
   b+=`<label class="dtr dtl dtk"><input type="checkbox" data-act="eton"${d.et?' checked':''}> <span>Me prévenir si les étoiles du shiny apparaissent sur le Pokémon adverse</span></label>`;
   if(!d.et)return b+'</div>';
   b+=`<p class="hint">Entoure l’écran du jeu avec le bouton vert <b>L’écran du jeu</b>, au-dessus de l’image${d.sz?'':' : <b>pas encore fait</b>'}. Une alerte sonne quand les étoiles apparaissent. Rien n’est ajouté tout seul.${DS.some(o=>o!==d&&o.s===d.s)?' Plusieurs consoles sur la même image : entoure l’écran de <b>cette</b> console seulement.':''}</p>

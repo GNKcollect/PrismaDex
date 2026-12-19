@@ -28,15 +28,28 @@ const PRO={
     st(f,o){let k=0;for(let i=0;i<5;i++){const cl=i?(i<4?1:0):2,a=f-4*i;
       if(a>=1&&a<22){const p=12*Math.floor(a-1)*TAU/256;o[k++]=24*Math.sin(p);o[k++]=24*Math.cos(p);o[k++]=cl;o[k++]=i}
       if(a>=5&&a<17){const q=Math.floor(a-4);o[k++]=-32+5*q;o[k++]=32-5*q;o[k++]=cl;o[k++]=5+i}}
-      return k}}
+      return k}},
+  /* 2e génération (Or, Argent, Cristal : même code, pret/pokegold et pret/pokecrystal, BattleAnim_SendOutMon .Shiny).
+     8 étincelles qui ne bougent PAS, posées sur un cercle de rayon 16 autour d'un point fixe de l'écran (124, 24 pour
+     l'adversaire, écran 160×144), une toutes les 4 images, dans l'ordre du cercle (45° d'écart) ; chacune vit 20 images
+     (grande étoile 16×16 pendant 4 images, puis petite croix 8×8). En même temps, tout le décor s'inverse 2 fois
+     (images 0-4 et 10-14). Les étoiles ne bougeant pas, on ne cherche pas des trajets : on vérifie, pour un départ donné,
+     que chaque point du cercle s'allume au bon moment (et pas avant). Côté joueur : (40, 80), hors de la zone lue.
+     Pièges du jeu qui posent les mêmes étincelles : Mur Lumière de l'adversaire (centre 100, 40) et Flash du joueur
+     (128, 40) : autre centre, refusés. */
+  g2:{nm:'Or, Argent, Cristal',fix:1,scr:[160,144],
+    box:[84,0,76,64],cen:[[124,24]],pl:[[40,80]],R:16,n:8,dt:4,life:20,big:4,
+    F:48,ra:[50,58],                    // durée ; images de référence (après les étincelles, Pokémon encore immobile)
+    st(f,o){let k=0;for(let j=0;j<8;j++){const a=f-4*j;if(a>=0&&a<20){const p=j*Math.PI/4;o[k++]=16*Math.cos(p);o[k++]=16*Math.sin(p);o[k++]=a<4?2:0;o[k++]=j}}return k}}
 };
+const DEF2={off:3,th:12,kn:4,gap:300};
 const DEF={T0:26,kS:5,tol:5,ev:66,sc:[.92,1,1.08],cr:12,win:1700,vw:950,mb:14,stp:2.5,stt:100};
 const SB=new Float64Array(80);
 // poids d'une tache de surface a (px du jeu) pour une étoile de classe cl (2 grande, 1 moyenne, 0 petite)
 const wt=(cl,a)=>cl===2?(a>=28?1:a>=10?.5:.15):cl===1?(a>=3&&a<=45?1:a<3?.5:.25):(a<=25?.6:.15);
 
-function make(k,o){const P=PRO[k];if(!P)return null;return{P,o:Object.assign({},DEF,o||{}),H:[],B:[],Fr:[],le:-1e9,ev:[],dbg:null,w:0,h:0,tm:[]}}
-function reset(S){S.ub=-1e9;S.H=[];S.B=[];S.Fr=[];S.ev=[];S.dbg=null;S.le=-1e9}
+function make(k,o){const P=PRO[k];if(!P)return null;return{P,o:Object.assign({},DEF,P.fix?DEF2:{},o||{}),H:[],B:[],Fr:[],le:-1e9,ev:[],dbg:null,w:0,h:0,tm:[]}}
+function reset(S){S.lt=null;S.ub=-1e9;S.H=[];S.B=[];S.Fr=[];S.ev=[];S.dbg=null;S.le=-1e9}
 
 // maximum sur un carré de côté 2r+1 (deux passes)
 function dil(a,w,h,r,S){const o=new Int16Array(a.length),tm=S.dt&&S.dt.length===a.length?S.dt:(S.dt=new Int16Array(a.length));
@@ -50,7 +63,7 @@ function boxm(a,w,h,r,o,I){const W1=w+1;for(let x=0;x<=w;x++)I[x]=0;
 
 /* Une image : px = pixels RGBA de la zone (w×h), t = heure de l'image en ms (heure de la vidéo de préférence).
    Rend {n : taches vues, busy : image ignorée (flash, changement d'écran), ev : événement ou null, ms : temps de calcul}. */
-function feed(S,px,w,h,t){const T0=nowMs(),P=S.P,o=S.o,n=w*h;
+function feed(S,px,w,h,t){if(S.P.fix)return feedFix(S,px,w,h,t);const T0=nowMs(),P=S.P,o=S.o,n=w*h;
   if(S.w!==w||S.h!==h){reset(S);S.w=w;S.h=h;S.W={c:new Float32Array(n),l:new Float32Array(n),mc:new Float32Array(n),ml:new Float32Array(n),I:new Float64Array((w+1)*(h+1)),m:new Int32Array(n),q:new Int32Array(n)}}
   const W=S.W,kx=P.box[2]/w,ky=P.box[3]/h,ka=kx*ky;
   if(S.Fr.length&&t<=S.Fr[S.Fr.length-1].t){reset(S)}// heure qui recule (vidéo relue, source changée) : on repart à zéro
@@ -110,6 +123,73 @@ function feed(S,px,w,h,t){const T0=nowMs(),P=S.P,o=S.o,n=w*h;
   const ms=nowMs()-T0;S.tm.push(ms);if(S.tm.length>300)S.tm.shift();
   S.dbg={t,blobs,busy,T:S.dbg&&S.dbg.T};
   return{n:blobs.length,busy,ev,ms}}
+
+
+/* ---- Étincelles fixes (2e génération) ----
+   Chaque image est gardée ~1,3 s. Pour chaque instant de départ t0 possible (pas d'une image), une fois que les
+   étincelles et quelques images d'après sont passées : référence = moyenne des images 50 à 58 après t0 ; écart de
+   chaque image à la référence ; images où tout l'écran a changé (décor inversé, entrée en combat) ignorées. Pour
+   chacun des 8 points du cercle (centre décalé de ±3 px au plus : cadre entouré un peu à côté), on regarde s'il est
+   « allumé » (écart local nettement au-dessus du reste) pendant sa vie prévue, et éteint avant et après. */
+function feedFix(S,px,w,h,t){const T0=nowMs(),P=S.P,o=S.o,n=w*h,df=1000/RATE;
+  if(S.w!==w||S.h!==h){reset(S);S.w=w;S.h=h;fixInit(S)}
+  if(S.Fr.length&&t<=S.Fr[S.Fr.length-1].t){reset(S);S.w=w;S.h=h;fixInit(S)}
+  // image intégrale (3 couleurs) → moyenne de chaque case 5×5 autour des 8 points, pour chaque décalage du centre
+  const K=S.K,W1=w+1,I=K.I;for(let x=0;x<W1*3;x++)I[x]=0;
+  for(let y=0;y<h;y++){let r=0,g=0,bb=0;const q1=(y+1)*W1*3,q0=y*W1*3;I[q1]=I[q1+1]=I[q1+2]=0;
+    for(let x=0,j=y*w*4;x<w;x++,j+=4){r+=px[j];g+=px[j+1];bb+=px[j+2];const k=q1+(x+1)*3,k0=q0+(x+1)*3;I[k]=I[k0]+r;I[k+1]=I[k0+1]+g;I[k+2]=I[k0+2]+bb}}
+  const c=new Float32Array(K.R.length/4*3);
+  for(let i=0,u=0;i<K.R.length;i+=4,u+=3){const x0=K.R[i],y0=K.R[i+1],x1=K.R[i+2],y1=K.R[i+3],ar=(x1-x0)*(y1-y0);
+    if(ar<=0){c[u]=c[u+1]=c[u+2]=-1;continue}const A=(y1*W1+x1)*3,B=(y0*W1+x1)*3,C=(y1*W1+x0)*3,D=(y0*W1+x0)*3;
+    c[u]=(I[A]-I[B]-I[C]+I[D])/ar;c[u+1]=(I[A+1]-I[B+1]-I[C+1]+I[D+1])/ar;c[u+2]=(I[A+2]-I[B+2]-I[C+2]+I[D+2])/ar}
+  // quelques pixels de toute la zone : écran qui change en entier (décor inversé, entrée en combat)
+  const g=new Uint8Array(K.G.length*3);K.G.forEach((j,i)=>{g[i*3]=px[j];g[i*3+1]=px[j+1];g[i*3+2]=px[j+2]});
+  let busy=false;const pv=S.Fr[S.Fr.length-1];if(pv){let d=0;for(let k=0;k<g.length;k++)d+=Math.abs(g[k]-pv.g[k]);busy=d/K.G.length>90}
+  S.Fr.push({t,c,g,busy});while(S.Fr.length&&t-S.Fr[0].t>(P.ra[1]+16)*df)S.Fr.shift();
+  let ev=null;const t1=t-(P.ra[1]+.5)*df,tA=S.Fr[0].t+6*df;
+  if(S.lt==null||S.lt<tA-df)S.lt=tA-df;if(t1-S.lt>5*df)S.lt=t1-5*df;// en retard (image figée, onglet caché) : on saute
+  // les départs voisins d'un vrai départ ressemblent aussi un peu : on garde le meilleur à ±0,4 s, annoncé une fois les voisins vus
+  const fin=()=>{const p=S.pd;S.pd=null;if(!p)return;const e=Object.assign({},p,{t});S.ev.push(e);if(S.ev.length>20)S.ev.shift();ev=Object.assign({},e)};
+  for(let t0=S.lt+df;t0<=t1;t0+=df){S.lt=t0;const r=hypFix(S,t0);if(r){S.dbg=S.dbg||{};if(!S.dbg.T||r.sc>=S.dbg.T.sc||t0-S.dbg.T.t0>400)S.dbg.T=r}
+    if(S.pd&&t0-S.pd.t0>o.gap){if(r&&r.lvl&&r.t0-S.pd.t0<=o.gap){}else fin()}
+    if(r&&r.lvl){if(!S.pd)S.pd=r;else if(r.t0-S.pd.t0<=o.gap){if(r.lvl>S.pd.lvl||(r.lvl===S.pd.lvl&&r.sc>S.pd.sc))S.pd=Object.assign(r,{t0a:S.pd.t0a??S.pd.t0})}else{fin();S.pd=r}}}
+  const ms=nowMs()-T0;S.tm.push(ms);if(S.tm.length>300)S.tm.shift();
+  S.dbg=Object.assign(S.dbg||{},{t,blobs:[],busy});
+  return{n:0,busy,ev,ms}}
+
+// cases lues : pour chaque décalage du centre (±off px), chaque point du cercle, 3×3 cases de 5×5 px du jeu
+function fixInit(S){const P=S.P,o=S.o,w=S.w,h=S.h,kx=P.box[2]/w,ky=P.box[3]/h,M=o.off,C=P.cen[0],R=[];
+  for(let dy=-M;dy<=M;dy++)for(let dx=-M;dx<=M;dx++)for(let j=0;j<P.n;j++){const p=j*Math.PI/4,X=C[0]+dx+P.R*Math.cos(p),Y=C[1]+dy+P.R*Math.sin(p);
+    for(let cy=-1;cy<=1;cy++)for(let cx=-1;cx<=1;cx++){const gx=X+5*cx,gy=Y+5*cy;
+      R.push(Math.max(0,Math.min(w,Math.round((gx-2.5-P.box[0])/kx))),Math.max(0,Math.min(h,Math.round((gy-2.5-P.box[1])/ky))),
+             Math.max(0,Math.min(w,Math.round((gx+2.5-P.box[0])/kx))),Math.max(0,Math.min(h,Math.round((gy+2.5-P.box[1])/ky))))}}
+  const G=[];for(let y=1;y<h;y+=Math.max(1,Math.round(3/ky)))for(let x=1;x<w;x+=Math.max(1,Math.round(3/kx)))G.push((y*w+x)*4);
+  S.K={R:new Int16Array(R),G,I:new Float64Array((w+1)*(h+1)*3),NO:(2*M+1)*(2*M+1)};S.pd=null}
+
+function hypFix(S,t0){const P=S.P,o=S.o,K=S.K,df=1000/RATE,N=P.n,PL=N*27,NO=K.NO,M=o.off;
+  const ref=[],W=[];for(const x of S.Fr){const f=(x.t-t0)/df;if(f>=P.ra[0]&&f<=P.ra[1])ref.push(x);if(f>=-6&&f<P.F+2)W.push({f,x})}
+  if(!ref.length||W.length<12)return null;
+  const L=K.R.length/4*3,Rc=S.Rc&&S.Rc.length===L?S.Rc:(S.Rc=new Float32Array(L)),ng=K.G.length*3,Rg=new Float32Array(ng);Rc.fill(0);
+  for(const x of ref){for(let k=0;k<L;k++)Rc[k]+=x.c[k];for(let k=0;k<ng;k++)Rg[k]+=x.g[k]}for(let k=0;k<L;k++)Rc[k]/=ref.length;for(let k=0;k<ng;k++)Rg[k]/=ref.length;
+  for(const v of W){let d=0;for(let k=0;k<ng;k++)d+=Math.abs(v.x.g[k]-Rg[k]);v.G=d/K.G.length}
+  const Gs=W.map(v=>v.G).sort((p,q)=>p-q),gT=Math.max(40,3*Gs[Math.floor(Gs.length*.2)]);const V=W.filter(v=>v.G<=gT);if(V.length<8)return null;
+  // écart d'un point (décalage oi, point j) à la référence dans l'image v : [grand carré 15×15, case du milieu]
+  const eOf=(v,oi,j)=>{const b=(oi*N+j)*27,c=v.x.c;let s=0,m=0;for(let q=0;q<9;q++){const k=b+q*3;if(c[k]<0)continue;const d=Math.abs(c[k]-Rc[k])+Math.abs(c[k+1]-Rc[k+1])+Math.abs(c[k+2]-Rc[k+2]);s+=d;if(q===4)m=d}return[s/9,m]};
+  const one=oi=>{const E=[];for(let j=0;j<N;j++)E.push(V.map(v=>eOf(v,oi,j)));
+    const qn=k=>{const a=[];E.forEach(r=>r.forEach(v=>a.push(v[k])));a.sort((p,q)=>p-q);return a[Math.floor(a.length*.3)]||0};const th=Math.max(o.th,o.kn*qn(0)+4),th1=Math.max(o.th*1.5,o.kn*qn(1)+6);let B=null;
+    for(const dir of [1,-1]){let on=0,hit=0,off=0,fa=0,pos=0,ord=0,big=0;
+      for(let j=0;j<N;j++){const jj=dir>0?j:(N+4-j)%N,s0=P.dt*j;let jo=0,jh=0,pre=0,preF=0;// sens inverse = même points, autre ordre
+        V.forEach((v,i)=>{const e=E[jj][i],g=v.f-s0;
+          if(g>=.5&&g<=P.life-1){jo++;const x=g<P.big?e[0]:Math.max(e[0],e[1]*.6);if(x>th){jh++;if(g<P.big)big++}}
+          else if(g<-1.5||g>P.life+1.5){off++;if(e[1]>th1){fa++;if(g<0)preF++}if(g<0)pre++}});// éteint : case du milieu seulement (la grande étoile du point voisin déborde sur le grand carré)
+        on+=jo;hit+=jh;if(jo&&jh>=Math.max(1,jo*.5))pos++;if(pre>=1&&!preF&&jh>=Math.max(1,jo*.5)&&s0>=12)ord++}
+      if(!on)continue;const A=hit/on,Bf=off?fa/off:1,sc=pos+4*A-8*Bf+.5*ord;
+      if(!B||sc>B.sc){const oy=Math.floor(oi/(2*M+1))-M,ox=oi%(2*M+1)-M;B={sc,x:P.cen[0][0]+ox,y:P.cen[0][1]+oy,dir,t0,s:1,nS:pos,nF:hit,cov:A,pr:1-Bf,ord,big,th,th1,nv:V.length,E:on,gr:1,pre:0,m:[]}}}
+    return B};
+  const c0=(NO-1)/2;let best=one(c0);if(!best||best.nS<4)return best?Object.assign(best,{lvl:0,cand:0}):null;
+  for(let oi=0;oi<NO;oi++){if(oi===c0)continue;const r=one(oi);if(r&&r.sc>best.sc)best=r}
+  const b=best;// seuils choisis sur 100 combats fabriqués (tools/etoiles/synth2.py), vérifiés sur 300 autres
+  b.lvl=b.nS>=7&&b.cov>=.8&&b.pr>=.95&&b.ord>=2&&b.big>=3?2:(b.nS>=6&&b.cov>=.7&&b.pr>=.92&&b.ord>=2&&b.big>=2?1:0);b.cand=b.nS>=4;return b}
 
 const nowMs=()=>typeof performance!=='undefined'?performance.now():Date.now();
 

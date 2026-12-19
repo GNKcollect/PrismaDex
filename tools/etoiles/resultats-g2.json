@@ -1,0 +1,95 @@
+{
+ "clips": 300,
+ "shiny adverses": 123,
+ "reconnus": 123,
+ "seulement soupçon": 0,
+ "ratés": 0,
+ "taux de réussite %": 100,
+ "fausses alertes (reconnu)": 0,
+ "faux soupçons": 1,
+ "combats": 300,
+ "fausses alertes /1000 combats": 0,
+ "combats avec shiny du joueur": 62,
+ "fausses alertes shiny du joueur": 0,
+ "délai médian ms": 1291.96,
+ "délai 90 % ms": 1301.55,
+ "calcul par image médian ms": 0.36,
+ "calcul 95 % ms": 4.75,
+ "calcul max ms": 29.86,
+ "par caméra": {
+  "emu": {
+   "n": 162,
+   "adv": 65,
+   "hit": 65,
+   "sus": 0,
+   "miss": 0,
+   "fp": 0,
+   "fps": 1
+  },
+  "carte": {
+   "n": 138,
+   "adv": 58,
+   "hit": 58,
+   "sus": 0,
+   "miss": 0,
+   "fp": 0,
+   "fps": 0
+  }
+ },
+ "par cas": {
+  "dresseur": {
+   "n": 30,
+   "adv": 18,
+   "hit": 18,
+   "sus": 0,
+   "miss": 0,
+   "fp": 0,
+   "fps": 0
+  },
+  "combat": {
+   "n": 83,
+   "adv": 0,
+   "hit": 0,
+   "sus": 0,
+   "miss": 0,
+   "fp": 0,
+   "fps": 1
+  },
+  "shiny": {
+   "n": 105,
+   "adv": 105,
+   "hit": 105,
+   "sus": 0,
+   "miss": 0,
+   "fp": 0,
+   "fps": 0
+  },
+  "normal": {
+   "n": 57,
+   "adv": 0,
+   "hit": 0,
+   "sus": 0,
+   "miss": 0,
+   "fp": 0,
+   "fps": 0
+  },
+  "joueur": {
+   "n": 25,
+   "adv": 0,
+   "hit": 0,
+   "sus": 0,
+   "miss": 0,
+   "fp": 0,
+   "fps": 0
+  }
+ },
+ "durée s": 94,
+ "commande": "node tools/etoiles/run.js 300 2000 tout --pro=g2",
+ "webcam (pour info, 100 combats, graine 5000)": {
+  "shiny adverses": 36,
+  "reconnus": 18,
+  "seulement soupçon": 5,
+  "ratés": 13,
+  "fausses alertes (reconnu)": 1
+ }
+}

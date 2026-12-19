@@ -83,5 +83,8 @@
 "Lancer la détection ({} console prête)": "Start detection ({} console ready)",
 "Lancer la détection ({} consoles prêtes)": "Start detection ({} consoles ready)",
 "Détection lancée sur {} consoles : chaque rencontre ajoutera +1.": "Detection started on {} consoles: each encounter will add +1.",
-"Choisis la source de cette console ci-dessus.": "Choose this console’s source above."
+"Choisis la source de cette console ci-dessus.": "Choose this console’s source above.",
+"Pas encore pour {}. Pour l’instant : Or, Argent, Cristal, Rubis, Saphir, Émeraude, Rouge Feu et Vert Feuille.": "Not available for {} yet. For now: Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed and LeafGreen.",
+"✦ Repérage du shiny : le cadre vert n’a pas la forme d’un écran de Game Boy Color (10:9). Entoure exactement l’écran du jeu.": "✦ Shiny spotting: the green frame isn't shaped like a Game Boy Color screen (10:9). Outline the game screen exactly.",
+"une alerte quand les étoiles du shiny apparaissent (Or, Argent, Cristal, Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, avec une carte d’acquisition ou un émulateur).": "an alert when the shiny stars appear (Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, with a capture card or an emulator)."
 }

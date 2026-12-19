@@ -81,3 +81,11 @@ entourer l’écran du jeu (4 coins déplaçables si l’écran est filmé de bi
 Montre les taches, les étoiles prévues, les critères de « reconnu », les mesures (images perdues, temps de calcul), la chronologie et les événements.
 « Télécharger le diagnostic (.json) » : fichier local, jamais envoyé. En local : `cd docs && python3 -m http.server 8000` puis `http://localhost:8000/etoiles-diag.html`.
 Vérifié sur des extraits des vraies vidéos (réencodés en WebM pour le Chromium de Playwright, qui ne lit pas le H.264) : mêmes événements que `video.js`.
+
+## 2e génération : Or, Argent, Cristal (profil `g2`, 19/12/2026)
+Animation lue dans pret/pokecrystal et pret/pokegold (même code, rien recopié) : 8 étincelles **immobiles** sur un cercle de rayon 16 autour de (124, 24) (écran 160 × 144), une toutes les 4 images, 20 images de vie, décor inversé aux images 0-4 et 10-14.
+Le moteur ne suit donc pas des taches : pour chaque départ possible, il vérifie que chaque point du cercle s'allume au bon moment, et pas avant (référence = images 50 à 58 après le départ). Réponse ~1,3 s après la 1re étincelle.
+- `synth2.py` : combats Cristal fabriqués (sprites `crystal` de `docs/p/u.png`). Pièges : shiny du joueur, Mur Lumière de l'adversaire, Flash du joueur (mêmes étincelles, autre centre), Métronome, anneau d'étoiles ailleurs, cri animé, écran qui tremble, flashs, Poké Ball d'un dresseur. `--webcam` = webcam seulement.
+- `node tools/etoiles/run.js 300 2000 tout --pro=g2` → `resultats-g2.json` : **123 / 123 shiny reconnus, 0 fausse alerte, 1 soupçon**, 0,36 ms par image (médiane).
+- Webcam (pour info) : 50 % seulement → pas proposé avec une webcam, comme pour la 3e gén.
+- **Pas encore vérifié sur une vraie vidéo** de Cristal : le modèle vient du code du jeu, mais seule une vraie vidéo dira si les détails (couleurs, durées) sont justes.
