@@ -80,7 +80,7 @@ td.ok{color:var(--ok)}td.no{color:var(--bad)}
   </div>
   <ol class="steps" style="margin-top:12px">
     <li><b>Ouvre</b> une vidéo de combat ou une source en direct.</li>
-    <li><b>Entoure l’écran du jeu</b> (sans le bord de la console) : glisse sur l’image, puis tire les 4 coins si l’écran est filmé de biais.</li>
+    <li><b>Entoure l’écran du jeu</b> (sans le bord de la console) : glisse sur l’image. Tire ensuite les 4 coins si l’écran est filmé de biais. Pour refaire le cadre : « Entourer l’écran ».</li>
     <li><b>Lance la lecture</b>. La zone verte est celle que lit le moteur (l’adversaire).</li>
   </ol>
   <div class="stg" id="stg" style="aspect-ratio:3/2"><video id="vd" playsinline muted></video><canvas id="ov"></canvas><div class="ph" id="ph">Aucune source pour l’instant.</div></div>
@@ -90,7 +90,7 @@ td.ok{color:var(--ok)}td.no{color:var(--bad)}
     <button class="btn" id="sf" disabled title="Image suivante (→)">1 image ▶</button>
     <select id="spd" aria-label="Vitesse"><option value="1">Vitesse ×1</option><option value="0.5">×0,5</option><option value="0.25">×0,25</option></select>
     <span class="tm" id="tm">0:00.00</span>
-    <button class="btn" id="draw" title="Glisser sur l’image pour entourer l’écran">Entourer l’écran</button>
+    <button class="btn" id="draw" title="Puis glisse sur l’image : un nouveau cadre, même en partant d’un coin">Entourer l’écran</button>
     <button class="btn" id="whole">Image entière</button>
     <label><input type="checkbox" id="oB" checked> Taches</label>
     <label><input type="checkbox" id="oM" checked> Modèle</label>
@@ -143,7 +143,7 @@ const VW=()=>vd.videoWidth||1,VH=()=>vd.videoHeight||1;
 function qDef(){return[[0,0],[VW(),0],[VW(),VH()],[0,VH()]]}
 function qKey(){return 'shinydex-etdiag-'+(LIVE?'live':'file')+'-'+VW()+'x'+VH()}
 function qSave(){try{localStorage.setItem(qKey(),JSON.stringify(Q))}catch(e){}}
-function qLoad(){try{const q=JSON.parse(localStorage.getItem(qKey())||'null');if(Array.isArray(q)&&q.length===4&&q.every(p=>p.length===2&&p.every(Number.isFinite)))return q}catch(e){}return qDef()}
+function qLoad(){try{const q=JSON.parse(localStorage.getItem(qKey())||'null');if(Array.isArray(q)&&q.length===4&&q.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))&&qOk(q))return q}catch(e){}return qDef()}
 // carré unité → quadrilatère (projection)
 function homo(q){const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;
   let a,b,c,d,e,f,g=0,h=0;
@@ -170,7 +170,7 @@ function onFrame(now,md){if(!SRC)return;reqF();
   if(LPF!=null&&md.presentedFrames-LPF>1&&!vd.seeking)LOST+=md.presentedFrames-LPF-1;LPF=md.presentedFrames;
   if(!LIVE&&LT!=null&&t>LT){const d=t-LT;if(d<60)REC.push(d)}
   if(!LIVE&&LT!=null&&(t<LT||t-LT>500))ET.reset(ST);
-  if(LT!=null&&t===LT){draw();return}LT=t;
+  if(DRAG||(LT!=null&&t===LT)){draw();return}LT=t;
   if(!LIVE&&REC.length>=8){const s=REC.slice(-40).sort((a,b)=>a-b);FPS=1000/s[s.length>>1]}
   const a0=performance.now();grab();const r=ET.feed(ST,px,OW,OH,t),a1=performance.now();
   NF++;if(r.busy)NB++;const ms=a1-a0;
@@ -212,9 +212,9 @@ function marks(k,z,T,t){// k : contexte en pixels de la zone × z
 function curT(){const T=ST.dbg&&ST.dbg.T;return T&&(T.cand||T.lvl)&&LT-T.t0<P.F*1000/ET.RATE+700?T:null}
 function draw(){// vue agrandie de la zone
   zx.imageSmoothingEnabled=false;zsx.putImageData(ZID,0,0);zx.drawImage(zs,0,0,zc.width,zc.height);if(ST.dbg&&ST.dbg.busy){zx.fillStyle='rgba(0,0,0,.45)';zx.fillRect(0,0,zc.width,zc.height);zx.fillStyle='#ddd';zx.font='15px system-ui';zx.fillText('Image ignorée : l’écran bouge',10,22)}
-  const T=curT();marks(zx,4,T,LT);
+  const T=DRAG?null:curT();marks(zx,4,T,DRAG?null:LT);
   // calque de la vidéo
-  const W=ov.clientWidth,Hh=ov.clientHeight,dp=devicePixelRatio||1;if(ov.width!==Math.round(W*dp)){ov.width=Math.round(W*dp);ov.height=Math.round(Hh*dp)}
+  const W=ov.clientWidth,Hh=ov.clientHeight,dp=devicePixelRatio||1;if(ov.width!==Math.round(W*dp)||ov.height!==Math.round(Hh*dp)){ov.width=Math.round(W*dp);ov.height=Math.round(Hh*dp)}
   const k=ov.getContext('2d');k.setTransform(dp,0,0,dp,0,0);k.clearRect(0,0,W,Hh);if(!SRC||!H)return;
   const s=W/VW(),V=(x,y)=>{const[a,b]=g2v(x,y);return[a*s,b*s]};
   const poly=(pts,st,dash,lw)=>{k.strokeStyle=st;k.lineWidth=lw||1.5;k.setLineDash(dash||[]);k.beginPath();pts.forEach((p,i)=>i?k.lineTo(p[0],p[1]):k.moveTo(p[0],p[1]));k.closePath();k.stroke();k.setLineDash([])};
@@ -222,10 +222,10 @@ function draw(){// vue agrandie de la zone
   const zq=[V(BX[0],BX[1]),V(BX[0]+OW,BX[1]),V(BX[0]+OW,BX[1]+OH),V(BX[0],BX[1]+OH)];
   k.fillStyle='rgba(63,210,122,.07)';k.beginPath();zq.forEach((p,i)=>i?k.lineTo(...p):k.moveTo(...p));k.closePath();k.fill();poly(zq,'rgba(63,210,122,.7)');
   k.fillStyle='#fff';Q.forEach(p=>{k.beginPath();k.arc(p[0]*s,p[1]*s,6,0,7);k.fill()});
-  if($('oB').checked)for(const b of ST.B){if(LT-b.t>700||b.t>LT)continue;const[x,y]=V(b.x,b.y);k.globalAlpha=b.t===LT?1:.4;k.strokeStyle='#ff9a3d';k.lineWidth=2;k.beginPath();k.arc(x,y,Math.max(4,Math.sqrt(b.a)*s*Q2S()/2+2),0,7);k.stroke()}k.globalAlpha=1;
+  if($('oB').checked&&!DRAG)for(const b of ST.B){if(LT-b.t>700||b.t>LT)continue;const[x,y]=V(b.x,b.y);k.globalAlpha=b.t===LT?1:.4;k.strokeStyle='#ff9a3d';k.lineWidth=2;k.beginPath();k.arc(x,y,Math.max(4,Math.sqrt(b.a)*s*Q2S()/2+2),0,7);k.stroke()}k.globalAlpha=1;
   if(T&&$('oM').checked){const f=(LT-T.t0)*ET.RATE/1000;if(f>=1&&f<P.F){const o=new Float64Array(80),n=P.st(f,o);k.strokeStyle=T.lvl===2?'#4fd27a':T.lvl===1?'#ffb02e':'#aaa';
     for(let j=0;j<n;j+=4){const[x,y]=V(T.x+T.s*o[j],T.y+T.s*o[j+1]);k.lineWidth=1.5;k.beginPath();k.arc(x,y,(o[j+2]===2?5:o[j+2]===1?3:2)*s*Q2S()+2,0,7);k.stroke()}}}
-  const R=DRAW&&DRAG&&DRAG.r;if(R)poly([[R[0],R[1]],[R[2],R[1]],[R[2],R[3]],[R[0],R[3]]],'#ff8a1f',[4,3],2);
+  const R=DRAG&&DRAG.r;if(R)poly([[R[0],R[1]],[R[2],R[1]],[R[2],R[3]],[R[0],R[3]]],'#ff8a1f',[4,3],2);
   $('tm').textContent=LIVE?'En direct':mm(vd.currentTime*1000)+(DUR?' / '+mm(DUR*1000):'');
   if(++DC%4===0){critUI(T);msUI();tlDraw()}}
 let DC=0;
@@ -235,14 +235,14 @@ function critUI(T){const lv=$('lv');if(!T){lv.className='lv';lv.textContent='Rie
   const C=[['Étoiles différentes',T.nS,T.nS>=5,'≥ 5'],['Les 2 groupes',T.gr,T.gr>1,'2'],['Images avec étoiles',T.nF,T.nF>=3,'≥ 3'],['Étoiles attendues vues',Math.round(T.cov*100)+' %',T.cov>=.45,'≥ 45 %'],
     ['Taches sur le trajet',Math.round(T.pr*100)+' %',T.pr>=.8,'≥ 80 %'],['Grande étoile vue',T.big?'oui':'non',!!T.big,'oui'],['Taches juste avant',T.pre,T.pre<6,'< 6'],['Taille',Math.round(T.s*100)+' %',1,''],['Score',T.sc.toFixed(1),1,'']];
   $('crit').innerHTML=C.map(c=>`<tr><td>${esc(c[0])}</td><td class="mut">${esc(c[3])}</td><td class="${c[3]?(c[2]?'ok':'no'):''}">${esc(c[1])}</td></tr>`).join('')}
-function msUI(){const L=TL.slice(-600),s=L.map(x=>x.ms).sort((a,b)=>a-b),e=L.map(x=>x.me).sort((a,b)=>a-b),Q=(s,p)=>s.length?s[Math.min(s.length-1,Math.floor(s.length*p))].toFixed(2)+' ms':'–',q=p=>Q(s,p);
+function msUI(){const L=TL.slice(-600),s=L.map(x=>x.ms).sort((a,b)=>a-b),e=L.map(x=>x.me).sort((a,b)=>a-b),QQ=(s,p)=>s.length?s[Math.min(s.length-1,Math.floor(s.length*p))].toFixed(2)+' ms':'–',q=p=>QQ(s,p);
   const ips=STAT.length>1?((STAT.length-1)/((STAT[STAT.length-1].w-STAT[0].w)/1000)).toFixed(1):'–';
   const R=[['Images analysées',NF],['Images par seconde (réelles)',ips],['Images de la vidéo',FPS?FPS.toFixed(1)+' i/s':(LIVE?'–':'…')],['Images perdues',LOST+(NF?' ('+(LOST/(NF+LOST)*100).toFixed(1)+' %)':'')],
-    ['Images ignorées (écran qui bouge)',NB],['Moteur seul : médian',Q(e,.5)],['Moteur seul : 95 %',Q(e,.95)],['Lecture de l’image + moteur : médian',q(.5)],['Lecture de l’image + moteur : 95 %',q(.95)],['Lecture de l’image + moteur : max',s.length?s[s.length-1].toFixed(1)+' ms':'–'],
+    ['Images ignorées (écran qui bouge)',NB],['Moteur seul : médian',QQ(e,.5)],['Moteur seul : 95 %',QQ(e,.95)],['Lecture de l’image + moteur : médian',q(.5)],['Lecture de l’image + moteur : 95 %',q(.95)],['Lecture de l’image + moteur : max',s.length?s[s.length-1].toFixed(1)+' ms':'–'],
     ['Taches dans la mémoire',ST.B.length],['Lecture de la zone',CROP?`${CROP.cw}×${CROP.ch}, ${CROP.n*CROP.n} points par pixel`:'–'],['Pixels de la vidéo par pixel du jeu',Q?Q2S().toFixed(2):'–']];
   $('ms').innerHTML=R.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}
 function tlRange(){if(LIVE){const e=TL.length?TL[TL.length-1].t:0;return[e-60000,e]}return[0,Math.max(1,(DUR||1)*1000)]}
-function tlDraw(){const W=tl.clientWidth,Hh=tl.clientHeight,dp=devicePixelRatio||1;if(tl.width!==Math.round(W*dp)){tl.width=Math.round(W*dp);tl.height=Math.round(Hh*dp)}
+function tlDraw(){const W=tl.clientWidth,Hh=tl.clientHeight,dp=devicePixelRatio||1;if(tl.width!==Math.round(W*dp)||tl.height!==Math.round(Hh*dp)){tl.width=Math.round(W*dp);tl.height=Math.round(Hh*dp)}
   tx.setTransform(dp,0,0,dp,0,0);tx.clearRect(0,0,W,Hh);const[a,b]=tlRange(),X=t=>(t-a)/(b-a)*W,base=Hh-22;
   for(const f of TL){const x=X(f.t);if(x<0||x>W)continue;if(f.b){tx.fillStyle='#4a4a4a';tx.fillRect(x,8,Math.max(1,W/(b-a)*20),base-8)}
     if(f.n){tx.fillStyle='#8a6a3a';const h=Math.min(base-8,f.n*6);tx.fillRect(x,base-h,1.2,h)}if(f.ms>16){tx.fillStyle='#e33';tx.fillRect(x,base+2,1.5,5)}}
@@ -280,15 +280,29 @@ $('scr').onclick=async()=>{if(!navigator.mediaDevices.getDisplayMedia){alert('To
 $('stop').onclick=stopSrc;
 // ---- entourer l'écran du jeu, tirer les coins
 const evP=e=>{const r=ov.getBoundingClientRect(),s=VW()/r.width;return[(e.clientX-r.left)*s,(e.clientY-r.top)*s,(e.clientX-r.left),(e.clientY-r.top)]};
-ov.addEventListener('pointerdown',e=>{if(!SRC)return;const[x,y,dx,dy]=evP(e),s=ov.clientWidth/VW();
-  const c=Q.findIndex(p=>Math.hypot(p[0]*s-dx,p[1]*s-dy)<14);ov.setPointerCapture(e.pointerId);
-  if(c>=0&&!DRAW){DRAG={c};return}DRAG={x,y,dx,dy,r:null}});
-ov.addEventListener('pointermove',e=>{if(!DRAG)return;const[x,y,dx,dy]=evP(e);
-  if(DRAG.c!=null){Q[DRAG.c]=[Math.max(0,Math.min(VW(),x)),Math.max(0,Math.min(VH(),y))];H=homo(Q);draw();return}
-  if(Math.hypot(dx-DRAG.dx,dy-DRAG.dy)>6){DRAW=1;DRAG.r=[Math.min(DRAG.dx,dx),Math.min(DRAG.dy,dy),Math.max(DRAG.dx,dx),Math.max(DRAG.dy,dy)];DRAG.q=[Math.min(DRAG.x,x),Math.min(DRAG.y,y),Math.max(DRAG.x,x),Math.max(DRAG.y,y)];draw()}});
-ov.addEventListener('pointerup',()=>{if(!DRAG)return;if(DRAG.q&&DRAG.q[2]-DRAG.q[0]>20&&DRAG.q[3]-DRAG.q[1]>14){const[a,b,c,d]=DRAG.q;Q=[[a,b],[c,b],[c,d],[a,d]]}
-  const ch=DRAG.c!=null||DRAG.q;DRAG=null;DRAW=0;$('draw').classList.remove('on');if(ch){qSave();build();LT=null}draw()});
-$('draw').onclick=()=>{$('draw').classList.toggle('on')};// le glisser marche de toute façon ; le bouton sert d'aide visuelle
+// cadre valable : 4 coins qui tournent dans le même sens (convexe, jamais croisé) et assez grand
+function qOk(q){let sg=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4],z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
+    if(Math.abs(z)<1)return false;const s=Math.sign(z);if(sg&&s!==sg)return false;sg=s}
+  for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4];if(Math.hypot(a[0]-b[0],a[1]-b[1])<24)return false}return sg>0}
+// tant que le cadre est l'image entière (ses coins sont aux bords), glisser trace toujours un nouveau cadre
+const qWhole=()=>Q.every((p,i)=>Math.hypot(p[0]-qDef()[i][0],p[1]-qDef()[i][1])<2);
+ov.addEventListener('pointerdown',e=>{if(!SRC||e.button>0)return;const[x,y,dx,dy]=evP(e),s=ov.clientWidth/VW();ov.setPointerCapture(e.pointerId);
+  const c=DRAW||qWhole()?-1:Q.findIndex(p=>Math.hypot(p[0]*s-dx,p[1]*s-dy)<16);
+  if(c>=0){DRAG={c,q0:Q.map(p=>p.slice())};return}DRAG={x,y,dx,dy,r:null}});
+ov.addEventListener('pointermove',e=>{const[x,y,dx,dy]=evP(e);
+  if(!DRAG){if(SRC&&!DRAW&&!qWhole()){const s=ov.clientWidth/VW();ov.style.cursor=Q.some(p=>Math.hypot(p[0]*s-dx,p[1]*s-dy)<16)?'grab':'crosshair'}return}
+  const cx=Math.max(0,Math.min(VW(),x)),cy=Math.max(0,Math.min(VH(),y));
+  if(DRAG.c!=null){const q=Q.map(p=>p.slice());q[DRAG.c]=[cx,cy];if(qOk(q)){Q=q;H=homo(Q)}draw();return}
+  if(Math.hypot(dx-DRAG.dx,dy-DRAG.dy)>6){const r=ov.getBoundingClientRect(),ex=Math.max(0,Math.min(r.width,dx)),ey=Math.max(0,Math.min(r.height,dy));
+    DRAG.r=[Math.min(DRAG.dx,ex),Math.min(DRAG.dy,ey),Math.max(DRAG.dx,ex),Math.max(DRAG.dy,ey)];DRAG.q=[Math.min(DRAG.x,cx),Math.min(DRAG.y,cy),Math.max(DRAG.x,cx),Math.max(DRAG.y,cy)];draw()}});
+function dragEnd(ok){if(!DRAG)return;let ch=0;
+  if(!ok&&DRAG.q0){Q=DRAG.q0;H=homo(Q)}
+  else if(ok&&DRAG.q&&DRAG.q[2]-DRAG.q[0]>40&&DRAG.q[3]-DRAG.q[1]>28){const[a,b,c,d]=DRAG.q;Q=[[a,b],[c,b],[c,d],[a,d]];ch=1}
+  else if(ok&&DRAG.c!=null)ch=1;
+  DRAG=null;DRAW=0;$('draw').classList.remove('on');ov.style.cursor='';if(ch)qSave();build();LT=null;draw()}
+ov.addEventListener('pointerup',()=>dragEnd(1));ov.addEventListener('pointercancel',()=>dragEnd(0));
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(DRAG)dragEnd(0);else if(DRAW){DRAW=0;$('draw').classList.remove('on')}}});
+$('draw').onclick=()=>{DRAW=DRAW?0:1;$('draw').classList.toggle('on',!!DRAW)};// prochain glisser = nouveau cadre, même en partant d'un coin
 $('whole').onclick=()=>{if(!SRC)return;Q=qDef();qSave();build();LT=null;draw()};
 ['oB','oM'].forEach(i=>$(i).onchange=draw);
 addEventListener('resize',()=>draw());
