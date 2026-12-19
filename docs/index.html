@@ -504,7 +504,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .vit{grid-template-columns:repeat(auto-fill,minmax(162px,1fr))}.vit .card .n{white-space:nowrap}
 @media (max-width:520px){.vit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #hut .hutb{display:flex;flex-direction:column;gap:6px}#hut .chip{width:100%;padding:7px 2px;font-size:13.5px;line-height:1.45}
-@media (min-width:1000px){body.onhu .huhd{padding-left:16px}.lay{column-gap:14px}.side>*{width:290px;max-width:290px;flex:none}} /* grands sprites (Feurisson…) : air entre le sprite et le texte */
+@media (min-width:1000px){body.onhu .huhd{padding-left:16px}}@media (min-width:1600px){body.onhu .huhd{padding-left:0}body.onhu .huhd>h2{margin-left:auto}body.onhu .huhd>.hint{flex:0 1 auto;width:max-content;max-width:580px;text-wrap:wrap;margin-right:auto}body.onhu #g .huhd>.huhb{margin-left:-20px}.lay{column-gap:14px}.side>*{width:290px;max-width:290px;flex:none}} /* grands sprites (Feurisson…) : air entre le sprite et le texte */
 @media (hover:hover){.grid .card.on:hover,.vit .card.on:hover{border-color:rgb(var(--hc));box-shadow:var(--gsh),0 0 0 1px rgba(var(--hc),.45),0 0 14px -3px rgba(var(--hc),.38)}
   .grid .card.off:hover{border-color:color-mix(in srgb,var(--ink) 45%,transparent);box-shadow:var(--gsh),0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 0 14px -3px color-mix(in srgb,var(--ink) 22%,transparent)}}
 </style>
@@ -677,7 +677,7 @@ html.ns .hug .hu:has(.spw.nsp){--hc:var(--hcn)}html.ns .hug .hu .spw.nsp{opacity
 /* pastille « Shiny totaux » : texte centré malgré le bouton « ! » posé sur le coin */
 #c2.tot{padding:5px 20px 7px}
 /* séparateur du bas de page : trait sur toute la largeur, comme sous l'en-tête */
-footer.cred{padding:32px 20px;border-image:linear-gradient(var(--line) 1px,transparent 1px) fill 0 / 0 / 0 100vw}footer.cred .sep{padding-top:24px;border-image:linear-gradient(var(--line) 1px,transparent 1px) fill 0 / 0 / 0 100vw}/* pied de page hors de main : sur toutes les pages, stats comprises */
+footer.cred{padding:32px 20px;border-image:linear-gradient(var(--line) 1px,transparent 1px) fill 0 / 0 / 0 100vw}footer.cred .sep{padding-top:24px;border-image:linear-gradient(var(--line) 1px,transparent 1px) fill 0 / 0 / 0 100vw}footer.cred .crl.sep{border-image:linear-gradient(var(--line) 1px,var(--bg) 1px) fill 0 / 0 / 0 100vw 600px}/* pied de page hors de main : sur toutes les pages, stats comprises */
 /* (border-image débordant de 100vw de chaque côté : dessiné sur toute la largeur de l'écran sans créer de défilement horizontal) */
 /* espace entre l'en-tête (menu du haut) et le contenu, le même sur toutes les pages */
 :root{--top:30px}@media (max-width:999px){:root{--top:18px}}
