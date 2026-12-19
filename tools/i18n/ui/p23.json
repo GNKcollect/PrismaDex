@@ -129,5 +129,11 @@
  ", au-dessus de l’image :": ", above the picture:",
  "Pour les jeux où 2 Pokémon sauvages peuvent apparaître (herbes sombres de Noir / Blanc…) : entoure,": "For games where 2 wild Pokémon can appear (dark grass in Black / White…): circle,",
  ", un élément qui n’existe qu’à 2 Pokémon, par exemple la": ", something that only exists with 2 Pokémon, for example the",
- "adverse (cadre violet). Vu juste après une rencontre = elle compte pour 2.": "of the opponent (purple box). Seen right after an encounter = it counts as 2."
+ "adverse (cadre violet). Vu juste après une rencontre = elle compte pour 2. Pas la 1re barre : elle existe aussi en combat simple.": "of the opponent (purple box). Seen right after an encounter = it counts as 2. Not the 1st bar: it also exists in single battles.",
+ "Ton image du combat double a été retirée : elle apparaissait à chaque rencontre, même en combat simple. Entoure plutôt la 2e barre de PV (celle du bas), pendant un combat double.": "Your double battle image was removed: it showed up at every encounter, even in single battles. Circle the 2nd HP bar (the lower one) instead, during a double battle.",
+ "Combat double détecté, encore ! Ta zone violette existe-t-elle aussi en combat simple ? Essaie un combat à 1 Pokémon : la jauge « Double » doit rester basse.": "Double battle detected, again! Does your purple area also exist in single battles? Try a battle with 1 Pokémon: the “Double” meter should stay low.",
+ "Combat double retiré : ta zone violette apparaît à chaque rencontre, même en combat simple. {}Entoure ce qui n’existe qu’à 2 Pokémon, comme la 2e barre de PV (celle du bas).": "Double battle removed: your purple area shows up at every encounter, even in single battles. {}Circle what only exists with 2 Pokémon, like the 2nd HP bar (the lower one).",
+ "Les {} rencontres comptées en trop ont été retirées.": "The {} extra encounters were removed.",
+ "Combat double retiré : ta zone violette apparaît à chaque rencontre, même en combat simple.": "Double battle removed: your purple area shows up at every encounter, even in single battles.",
+ "Entoure ce qui n’existe qu’à 2 Pokémon, comme la 2e barre de PV (celle du bas).": "Circle what only exists with 2 Pokémon, like the 2nd HP bar (the lower one)."
 }
