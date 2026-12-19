@@ -1,13 +1,13 @@
 /* Service worker de PrismaDex : fonctionnement hors ligne.
    Réseau : toujours « no-cache » (le navigateur revérifie auprès du serveur) pour ne jamais figer une ancienne version dans le cache.
    Pour forcer une mise à jour chez tout le monde, change VERSION à CHAQUE publication : APPV d'index.html + « -n » (compteur caché, ex. 1.1.0-2). APPV (numéro visible) ne change que pour une vraie nouveauté (voir NEWS). */
-const VERSION = '1.10.0-2'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
+const VERSION = '1.10.0-3'; // = APPV d'index.html (+ « -n » pour les petites retouches, invisible)
 const CACHE = 'shinydex-' + VERSION;
 // Sprites, sons, polices, cartouches : presque jamais modifiés, gardés d'une version à l'autre (sinon tout était retéléchargé à chaque publication).
 // Si on change un fichier de ces dossiers SANS changer son nom, monter ce numéro.
 const ASSETS = 'shinydex-assets-1';
 const isA = u => /^\/(p|k|s|c|t|d|son|fonts)\//.test(new URL(u, location.href).pathname);
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable-512.png?v=2', 'apple-touch-icon.png?v=2', 'favicon.png?v=2', 'favicon.svg?v=2', 'p/u.png', 'fonts/fonts.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2', 'fonts/upheavtt.ttf', 'det-tick.js', 'lieux.json', 'en-data.js', 'en.js'];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable-512.png?v=2', 'apple-touch-icon.png?v=2', 'favicon.png?v=2', 'favicon.svg?v=2', 'p/u.png', 'fonts/fonts.css', 'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2', 'fonts/upheavtt.ttf', 'det-tick.js', 'etoiles.js', 'lieux.json', 'en-data.js', 'en.js'];
 
 self.addEventListener('install', e => {
   const get = u => new Request(u, { cache: 'reload' });

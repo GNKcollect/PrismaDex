@@ -232,7 +232,7 @@ body.onam #hus,body.onam #hut{display:none!important}
 .dtzm .btn i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}.dtzm i.zr{background:#ffd24a}.dtzm i.zf{background:#3b8bff}
 .dtzm .btn.zon[data-zm="1"]{border-color:#ffd24a;box-shadow:0 0 0 1px #ffd24a inset;font-weight:700}.dtzm .btn.zon[data-zm="2"]{border-color:#3b8bff;box-shadow:0 0 0 1px #3b8bff inset;font-weight:700}
 .dtlab{position:absolute;z-index:2;pointer-events:none;padding:4px 9px;border-radius:7px;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}.dtlab.r{background:#ffd24a;color:#1b1b1b}.dtlab.f{background:#3b8bff;color:#fff}.dtl{margin-top:10px;flex-direction:row!important;align-items:center}
-.dtk{display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:10px!important;color:var(--ink);font-weight:600;cursor:pointer}#dlg2 .dtk>#dtk{width:18px!important;min-width:0!important;max-width:18px!important;height:18px;flex:0 0 18px;margin:2px 0 0!important}.dtk .hint{font-weight:400}.dtl input{flex:1;min-width:120px;accent-color:var(--glow)}
+.dtk{display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:10px!important;color:var(--ink);font-weight:600;cursor:pointer}#dlg2 .dtk>#dtk,#dlg2 .dtk>[data-act="eton"]{width:18px!important;min-width:0!important;max-width:18px!important;height:18px;flex:0 0 18px;margin:2px 0 0!important}.dtk .hint{font-weight:400}.dtl input{flex:1;min-width:120px;accent-color:var(--glow)}
 body.dpip{margin:0;padding:12px 14px;background:var(--bg);color:var(--ink);font-family:var(--font,sans-serif);font-size:13px}.dpn{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-weight:700}.dpn b{font-size:34px;font-variant-numeric:tabular-nums}body.dpip p{margin:6px 0;color:var(--mut)}.dpb{display:flex;gap:8px}.dpb .btn{flex:1;font-size:18px;padding:6px}
 .hue{text-align:center;padding:40px 16px;border:1px dashed var(--line);border-radius:18px;color:var(--mut)}#hf .hpk{display:flex;align-items:center;gap:12px}#hf .hpk .sw{flex:none}.hpl{flex:1;position:relative}.hpa{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.16);max-height:330px;overflow:auto;padding:4px}.hpo{display:flex;align-items:center;gap:10px;padding:4px 10px;border-radius:9px;cursor:pointer;font-size:15px;color:var(--ink)}.hpo b{flex:1;font-weight:600}.hpo small{color:var(--mut);font-variant-numeric:tabular-nums}.hpo.on,.hpo:hover{background:color-mix(in srgb,var(--glow) 30%,transparent)}.hps{width:40px;height:40px;display:grid;place-items:center;flex:none;overflow:hidden}.hps img{max-width:40px;max-height:40px}@media (max-width:520px){.hug{grid-template-columns:minmax(0,1fr)}.hun b{font-size:46px}.huh .spw,.huh .spw:has(.z4){width:92px;height:92px}.huh .spw .sw{zoom:.9;transform:none}.huh .spw .z4{zoom:.56}.hug{grid-template-columns:minmax(0,1fr)}.hu{padding:18px}.huh{gap:10px}.hu .huh .cart{padding:8px 10px}.hu .huh .cart img{height:30px}}.ch>.cart,.huh .cart{flex:none;display:flex;align-items:center;padding:14px 20px;margin:-19px 0 -19px auto;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 3px 10px rgba(0,0,0,.08)}.ch>.cart img,.huh .cart img{display:block;height:52px;width:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));-webkit-user-drag:none}:root[data-theme="dark"] .ch>.cart img,:root[data-theme="dark"] .huh .cart img{filter:drop-shadow(0 0 4px rgba(255,255,255,.32)) drop-shadow(0 0 1px rgba(255,255,255,.4))}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch>.cart img,:root:not([data-theme="light"]) .huh .cart img{filter:drop-shadow(0 0 4px rgba(255,255,255,.32)) drop-shadow(0 0 1px rgba(255,255,255,.4))}}.cred{max-width:760px;margin:48px auto 0;padding:0 20px;line-height:1.6;text-align:center;font-size:12px;color:var(--mut)}.cred a{color:inherit}.nn{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.15}.sx{font-size:20px;margin-left:6px}.sx.m{color:#4a8ff0}.sx.f{color:#e86aa7}
 .sub{color:var(--mut);margin:2px 0 10px}.tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -478,6 +478,33 @@ html:has(#dlg2[open]) #dlg[open]{visibility:hidden}
 @keyframes jadd{0%,100%{box-shadow:0 0 0 0 rgba(255,138,31,0)}35%{box-shadow:0 0 0 3px var(--glow),0 0 28px rgba(255,138,31,.55)}}
 .grid .card.jadd,.vit .card.jadd{animation:jadd 1.3s ease-in-out 2;opacity:1!important}
 @media (prefers-reduced-motion:reduce){.grid .card.jadd,.vit .card.jadd{animation:none;box-shadow:0 0 0 3px var(--glow)}}
+
+/* Repérage des étoiles du shiny (en essai) : section de la fenêtre Détection auto, zone verte, alerte */
+.dtzm i.zg{background:#34d17a}
+.dtzm .btn.zon[data-zm="3"]{border-color:#34d17a;box-shadow:0 0 0 1px #34d17a inset;font-weight:700}
+.dtlab.g{background:#34d17a;color:#0e2a19}
+.ets{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4) 18px;border-radius:12px;border:1.5px solid #34d17a;background:color-mix(in srgb,#34d17a 7%,var(--panel))}
+.ets h4{margin:0;font-size:15px}
+.ets .etx{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;background:color-mix(in srgb,#34d17a 25%,transparent);color:var(--ink);vertical-align:2px}
+.ets .hint,.ets .dts,.ets .dtl{margin:0}
+.etct{align-items:center}
+.etsx:empty{display:none}
+small.etc{display:block;color:#34d17a;font-weight:600}
+dialog.eta{max-width:min(520px,calc(100vw - 16px));border:2px solid var(--glow);border-radius:18px;padding:0;box-shadow:0 0 0 6px color-mix(in srgb,var(--glow) 25%,transparent),0 20px 60px rgba(0,0,0,.6);animation:etpop .25s ease-out}
+dialog.eta::backdrop{background:rgba(0,0,0,.55)}
+@keyframes etpop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.etab{padding:22px 24px;display:flex;flex-direction:column;gap:var(--s3)}
+.etab h2{margin:0;color:var(--acc)}
+.etab p{margin:0}
+.eti{position:relative;align-self:center;border-radius:10px;overflow:hidden;border:1px solid var(--line);line-height:0}
+.eti img{width:min(384px,100%);height:auto;image-rendering:pixelated}
+.eti.etns img{filter:blur(14px) brightness(.6)}
+.eti.etns .btn{white-space:nowrap;position:absolute;inset:auto 50% 50% auto;transform:translate(50%,50%);line-height:normal}
+.etd{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}
+.etd dt{color:var(--mut)}.etd dd{margin:0;font-weight:600}
+.eta3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--s2)}
+@media(max-width:520px){.eta3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){dialog.eta{animation:none}}
 </style>
 <style>/* --gx/--gy non héritées : les changer ne recalcule que la carte, pas tout son contenu (x6 moins de travail quand l’en-tête se compacte) */
 @property --gx{syntax:'<length>';inherits:false;initial-value:0px}@property --gy{syntax:'<length>';inherits:false;initial-value:0px}
@@ -1802,6 +1829,8 @@ const nsp=(sp,g)=>{const L=IX[sp]||[];if(!g)return L.length?'':' nsp';const n=gn
 function nsSet(v){NS=!!v;lss(NSK,NS?'1':'0');document.documentElement.classList.toggle('ns',NS);document.querySelectorAll('[data-act="nstog"]').forEach(b=>b.setAttribute('aria-pressed',NS));if(typeof prefTouch==='function')prefTouch('ns')}
 /* Petit « tic » à chaque rencontre ajoutée (Web Audio, aucun fichier) ; clé shinydex-snd : '0' = coupé */
 let SND=lss0('shinydex-snd')!=='0',ACX=null;
+/* son et sensibilité de l'alerte du repérage des étoiles du shiny (voir « Repérage des étoiles ») */
+let ETSN=lss0('shinydex-etsens')==='2'?'2':'1',ETSD=['a','b','0'].includes(lss0('shinydex-etsnd'))?lss0('shinydex-etsnd'):'a';
 function sndSet(on){SND=!!on;lss('shinydex-snd',SND?'1':'0');document.querySelectorAll('[data-act="sndtog"]').forEach(b=>{b.setAttribute('aria-pressed',SND);b.innerHTML=sndLab()});prefTouch('snd')}
 const sndLab=()=>(SND?'<svg class="nsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>Son du +1':'<svg class="nsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>Son du +1 coupé');
 document.querySelectorAll('[data-act="sndtog"]').forEach(b=>{b.setAttribute('aria-pressed',SND);b.innerHTML=sndLab()});
@@ -1822,12 +1851,13 @@ function capAsk(){if(lss0('shinydex-csask'))return;if(!(lss0('shinydex-psask')||
   const d=$('#dlg2');if(d.open||$('#dlg').open)return setTimeout(capAsk,3000);lss('shinydex-csask','1');
   d.innerHTML=`<div class="dh"><h2>Nouveau : son de capture</h2><button class="btn" style="margin-left:auto" data-act="closef">Fermer</button></div><div class="db"><p style="margin-top:0">Quand tu cliques sur « Je l’ai trouvé ! », PrismaDex peut jouer le son de capture des jeux. Choisis-le (▶ pour écouter) et règle son volume :</p><div class="row cappk">${capChips()}</div><p class="hint" style="margin-top:16px">Tu pourras le changer à tout moment dans ton profil (clic sur ta photo, en haut à gauche).</p><div class="row" style="justify-content:flex-end"><button class="btn pri" data-act="closef">C’est bon</button></div></div>`;d.showModal()}
 function prefGet(){const j=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
-  return{th:lss0('shinydex-theme'),bg:lss0('shinydex-bg'),md:mode,fps:DFPS,det:DP,vs:j(VSK),vo:lss0(VSK+'-o'),vp:j(VSK+'-p'),ns:NS?1:0,snd:SND?1:0,cs:CSND,cv:CVOL,am:AMI}}
+  return{th:lss0('shinydex-theme'),bg:lss0('shinydex-bg'),md:mode,fps:DFPS,det:DP,vs:j(VSK),vo:lss0(VSK+'-o'),vp:j(VSK+'-p'),ns:NS?1:0,snd:SND?1:0,cs:CSND,cv:CVOL,am:AMI,es:ETSD,ese:ETSN}}
 function prefSet(p,keep){if(!p||typeof p!=='object'||Array.isArray(p))return;PFQ=1;const K=new Set(keep||[]);
   try{if(!K.has('th')&&(p.th==='light'||p.th==='dark'))thSet(p.th);
     if(!K.has('bg')&&typeof p.bg==='string'&&p.bg)bgSet(p.bg);
     if(!K.has('md')&&(p.md==='living'||p.md==='classic')){mode=p.md;lss(MK,mode)}
     if(!K.has('fps')&&[60,30,12].includes(+p.fps))dtFps(+p.fps);
+    if(!K.has('es')&&['a','b','0'].includes(p.es))etSet('sd',p.es);if(!K.has('ese')&&(p.ese==='1'||p.ese==='2'))etSet('sn',p.ese);
     if(!K.has('cs')&&typeof p.cs==='string')capSet(p.cs);
     if(!K.has('cv')&&typeof p.cv==='number'&&p.cv>=0&&p.cv<=1)capVol(p.cv);
     if(!K.has('ns')&&(p.ns===0||p.ns===1))nsSet(p.ns);
@@ -2376,7 +2406,7 @@ const WEL=[
  ['Importer un .sav','Importe la sauvegarde de ta cartouche ou de ton émulateur, de Cristal à Légendes Z-A, Switch comprise (un .zip marche aussi) : tes shiny arrivent avec toutes leurs infos. PrismaDex reconnaît ta partie, devine la version et le <b>stade de capture</b>, et complète les shiny que tu avais ajoutés à la main. <b>Rom hack</b> avec plus de shiny ? Indique son taux (ex. 1 sur 512). Tu ne sais pas comment récupérer ta sauvegarde ? Le lien <b>« Comment récupérer la sauvegarde »</b> de la fenêtre d’import explique tout.'],
  ['À shasser','Menu Filtrer : <b>Afficher « À shasser »</b> ne garde que les shiny qui te manquent. Le bouton <b>Shasser</b> (au survol d’une carte, ou dans sa fiche) lance une shasse en un clic.'],
  ['Shasses en cours','Compteur de rencontres (Espace ou +), chrono, taux selon la méthode et le Charme Chroma, chances de l’avoir déjà croisé. Clique sur le nombre ou le temps pour les modifier. Les méthodes à chaîne font monter tes chances en direct : <b>Poké Radar</b>, <b>Appels à l’aide (SOS)</b>, <b>Ultra-Brèche</b>, combo de capture (Let’s Go), compteur de KO (Épée / Bouclier), apparitions massives (Écarlate / Violet)… Rom hack : mets ton propre taux. Plusieurs jeux et plusieurs shasses à la fois, à ranger en glissant leur carte. « Je l’ai trouvé ! » joue le son de capture et ouvre la fiche déjà remplie. Un autre shiny que ta cible ? <b>Phase</b> : il rejoint tes captures et la shasse continue. Un petit « tic » à chaque +1 (bouton « Son du +1 » pour le couper).'],
- ['Détection auto','PrismaDex compte tes rencontres tout seul en regardant ton jeu : carte d’acquisition, webcam ou fenêtre d’émulateur. Entoure une zone qui apparaît à chaque rencontre (en jaune) et, si besoin, un écran de fin (en bleu). Plusieurs consoles et plusieurs shasses à la fois, zoom pour viser juste, mini-fenêtre par-dessus ton jeu. Si la console bouge, le cadre la suit. Avec une webcam, le cadre <b>Ton jeu</b> montre son image à côté de ta shasse, et tu règles sa mise au point dans PrismaDex (Chrome ou Edge). La vidéo ne quitte jamais ton appareil. Pas pour Let’s Go, Épée / Bouclier, Légendes Arceus, Écarlate / Violet et Légendes Z-A : les Pokémon s’y voient dans le décor.'],
+ ['Détection auto','PrismaDex compte tes rencontres tout seul en regardant ton jeu : carte d’acquisition, webcam ou fenêtre d’émulateur. Entoure une zone qui apparaît à chaque rencontre (en jaune) et, si besoin, un écran de fin (en bleu). Plusieurs consoles et plusieurs shasses à la fois, zoom pour viser juste, mini-fenêtre par-dessus ton jeu. Si la console bouge, le cadre la suit. Avec une webcam, le cadre <b>Ton jeu</b> montre son image à côté de ta shasse, et tu règles sa mise au point dans PrismaDex (Chrome ou Edge). La vidéo ne quitte jamais ton appareil. Pas pour Let’s Go, Épée / Bouclier, Légendes Arceus, Écarlate / Violet et Légendes Z-A : les Pokémon s’y voient dans le décor. <b>En essai :</b> une alerte quand les étoiles du shiny apparaissent (Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille, avec une carte d’acquisition ou un émulateur).'],
  ['Compteur pour OBS','Tu streames ? Page « En cours », bouton <b>Compteur pour OBS</b> : règle ce qui s’affiche, la taille et les couleurs, puis colle le lien dans OBS. Chaque +1 arrive sur ton stream en moins d’une seconde.'],
  ['Statistiques et partage','Graphiques, records, moyennes, et ta chance comparée aux probabilités (par méthode ou par jeu). Bouton <b>✦ Créer mon image</b> : choisis tes shiny, <b>fais-les glisser</b> pour les ranger, puis télécharge l’image (en plusieurs images, ou un .zip, au-delà de 96). Compteurs, stats et image suivent le mode : en <b>Classique</b>, un Arcko évolué en Massko compte pour 2.'],
  ['Mes données','Tout reste dans ton navigateur. Synchronise avec <b>Google Drive</b> (données, .sav et réglages, fusionnés entre tes appareils) ou exporte un fichier .json. Les <b>points de restauration</b> permettent de revenir en arrière, et les 2 dernières versions de chaque partie sont gardées. Nouvel appareil ? Dès la fenêtre « Bienvenue », récupère tout depuis ton fichier .json ou Google Drive. L’encadré <b>« Comment tes données sont gardées »</b> donne les bons gestes.'],
@@ -3003,7 +3033,7 @@ function hRateHTML(h){const o=hOdds(h),pc=hPct(h);
    n'est pas redevenue différente (fin du combat, nouveau soft reset). */
 const DTK='shinydex-det-v1',DW=32,DH=24,DTMAX=8,DTMS=50;// analyse toutes les 50 ms (20 fois par seconde)
 function dtCl1(p){if(!p||typeof p!=='object')return null;const z=Array.isArray(p.z)&&p.z.length===4&&p.z.every(v=>typeof v==='number'&&v>=0&&v<=1)?p.z:null;if(!z||typeof p.r!=='string'||!/^[A-Za-z0-9+/]{1,1100}={0,2}$/.test(p.r))return null;
-  return{z,r:p.r,t:Math.min(97,Math.max(60,Math.round(+p.t)||80)),src:p.src==='scr'?'scr':'cam',dev:clStr(String(p.dev||'')).slice(0,100),nm:clStr(String(p.nm||'')).slice(0,24),g:clStr(String(p.g||'')).slice(0,30),z2:Array.isArray(p.z2)&&p.z2.length===4&&p.z2.every(v=>typeof v==='number'&&v>=0&&v<=1)?p.z2:null,did:typeof p.did==='string'&&/^[A-Za-z0-9+/=_-]{1,200}$/.test(p.did)?p.did:'',r2:typeof p.r2==='string'&&/^[A-Za-z0-9+/]{1,1100}={0,2}$/.test(p.r2)?p.r2:'',k:p.k===0?0:1}}
+  return{z,r:p.r,t:Math.min(97,Math.max(60,Math.round(+p.t)||80)),src:p.src==='scr'?'scr':'cam',dev:clStr(String(p.dev||'')).slice(0,100),nm:clStr(String(p.nm||'')).slice(0,24),g:clStr(String(p.g||'')).slice(0,30),z2:Array.isArray(p.z2)&&p.z2.length===4&&p.z2.every(v=>typeof v==='number'&&v>=0&&v<=1)?p.z2:null,did:typeof p.did==='string'&&/^[A-Za-z0-9+/=_-]{1,200}$/.test(p.did)?p.did:'',r2:typeof p.r2==='string'&&/^[A-Za-z0-9+/]{1,1100}={0,2}$/.test(p.r2)?p.r2:'',k:p.k===0?0:1,ct:p.ct==='c'||p.ct==='w'?p.ct:'',et:p.et===0?0:1,sz:Array.isArray(p.sz)&&p.sz.length===4&&p.sz.every(v=>typeof v==='number'&&v>=0&&v<=1)?p.sz:null}}
 function dtClean(o){const r={};if(!o||typeof o!=='object')return r;Object.keys(o).slice(0,300).forEach(k=>{if(k.length>120||/^(__proto__|constructor|prototype)$/.test(k))return;const p=o[k];
   const L=(p&&Array.isArray(p.ds)?p.ds:p&&p.z?[p]:[]).slice(0,DTMAX).map(dtCl1).filter(Boolean);if(L.length)r[k]={ds:L}});return r}
 let DP={};try{DP=dtClean(JSON.parse(localStorage.getItem(DTK)||'{}'))}catch(e){DP={}}
@@ -3023,7 +3053,7 @@ function dtGDef(h){const G=hG(h);dtOf(h.id).forEach((d,i)=>{if(G.length<2){d.g='
 const dtGL=(d,h)=>d.g&&hG(h).length>1&&hG(h).includes(d.g)?d.g:'';
 const dtM2=d=>DET.zm===2&&!!d.ref;
 const dtNum=d=>'Console '+(dtOf(d.h).indexOf(d)+1),dtName=d=>d.nm||dtNum(d);
-function dtNew(hid,p){const d={id:'d'+(++DTN),h:hid,s:'',z:p?p.z.slice():null,ref:p?dtDec(p.r):null,ref2:p&&p.r2?dtDec(p.r2):null,g:p&&p.g||'',z2:p&&p.z2?p.z2.slice():null,nm:p&&p.nm||'',k:p&&p.k===0?0:1,sc2:0,h2:0,t:p?p.t:80,src:p?p.src:'',dev:p?p.dev:'',did:p&&p.did||'',arm:1,hit:0,low:0,last:0,sc:0,prev:null,stw:[],test:0,on:0,cv:null};DS.push(d);return d}
+function dtNew(hid,p){const d={id:'d'+(++DTN),h:hid,s:'',z:p?p.z.slice():null,ref:p?dtDec(p.r):null,ref2:p&&p.r2?dtDec(p.r2):null,g:p&&p.g||'',z2:p&&p.z2?p.z2.slice():null,nm:p&&p.nm||'',k:p&&p.k===0?0:1,ct:p&&p.ct||'',et:p&&p.et===0?0:1,sz:p&&p.sz?p.sz.slice():null,sc2:0,h2:0,t:p?p.t:80,src:p?p.src:'',dev:p?p.dev:'',did:p&&p.did||'',arm:1,hit:0,low:0,last:0,sc:0,prev:null,stw:[],test:0,on:0,cv:null};DS.push(d);return d}
 function dtBind(d,s){const id=s?s.id:'';if(d.s!==id){d.s=id;d.prev=null;d.stw=[];d.sc=0}if(s){d.src=s.src;d.dev=s.dev;d.did=s.did||''}}
 // Source déjà ouverte qui correspond aux réglages gardés d'une console : caméra = même appareil (identifiant, sinon nom s'il est unique) ; fenêtre = seulement s'il n'y en a qu'une
 function dtMatch(d){const C=STR.filter(s=>s.src===d.src);if(d.src==='cam'){const a=d.did&&C.find(s=>s.did===d.did);if(a)return a;const L=C.filter(s=>s.dev===d.dev);return L.length===1?L[0]:null}return C.length===1?C[0]:null}
@@ -3081,10 +3111,10 @@ async function dtTrack(d,w){const z=w===2?d.z2||d.z:d.z;let r=await dtFind(d,w,z
   // contraste comparé à la référence (la ressemblance seule ignore le contraste : un simple bord du décor pourrait passer pour l'élément)
   if(r){const g=await dtGrab(d,r.z),R=w===2?d.ref2:d.ref;r.q=g&&R?dtStat(g)[1]/Math.max(1,dtStat(R)[1]):0}return r}
 // déplace les zones de la console comme la zone a bougé (de a vers b)
-function dtMove(d,a,b){const k=b[2]/a[2],k2=b[3]/a[3],f=z=>z&&[Math.min(1,Math.max(0,b[0]+(z[0]-a[0])*k)),Math.min(1,Math.max(0,b[1]+(z[1]-a[1])*k2)),Math.min(1,z[2]*k),Math.min(1,z[3]*k2)];d.z=f(d.z);if(d.z2)d.z2=f(d.z2);d.prev=null;d.stw=[];d.mv=Date.now()}
+function dtMove(d,a,b){const k=b[2]/a[2],k2=b[3]/a[3],f=z=>z&&[Math.min(1,Math.max(0,b[0]+(z[0]-a[0])*k)),Math.min(1,Math.max(0,b[1]+(z[1]-a[1])*k2)),Math.min(1,z[2]*k),Math.min(1,z[3]*k2)];d.z=f(d.z);if(d.z2)d.z2=f(d.z2);if(d.sz){d.sz=f(d.sz);d.es=null}d.prev=null;d.stw=[];d.mv=Date.now()}
 // frein automatique : si une analyse prend du temps (ordinateur lent), on en saute assez pour ne jamais occuper la page plus de la moitié du temps
 async function dtTick(){const t0=Date.now();if(DET.busy&&t0-DET.busy<2000||t0<(DET.nx||0))return;DET.busy=t0;DET.tid=(DET.tid||0)+1;try{await dtTick1()}catch(e){}const du=Date.now()-t0;DET.du=DET.du?DET.du*.8+du*.2:du;DET.nx=t0+Math.max(0,DET.du*2-DTMS);if(DET.busy===t0)DET.busy=0}
-async function dtTick1(){
+async function dtTick1(){etKick();
   [...new Set(DS.filter(d=>d.on&&!HU.some(x=>x.id===d.h)).map(d=>d.h))].forEach(hid=>dtStop(hid,'Shasse terminée : détection arrêtée.'));
   const L=DS.slice(),Z=L.map(d=>d.z+'|'+d.z2+'|'+d.s),[G,G2]=await Promise.all([Promise.all(L.map(d=>dtGrab(d).catch(()=>null))),Promise.all(L.map(d=>d.ref2&&d.z2?dtGrab(d,d.z2).catch(()=>null):null))]);
   const TR=[],TR2=[];for(let i=0;i<L.length;i++){const d=L[i];if(!d.k||!d.ref||!G[i]||DET.drag||!DS.includes(d)||Z[i]!==d.z+'|'+d.z2+'|'+d.s)continue;
@@ -3116,7 +3146,7 @@ function dtStatus(d){const h=HU.find(x=>x.id===d.h),ui=DET.ui===d.h;if(!dtS(d.s)
   if(Date.now()-d.last<1600)return ui?'Détecté ! (test, rien n’est compté)':'Rencontre détectée : +1 !';if(!d.arm)return d.ref2?'Rencontre en cours… J’attends l’écran de fin'+(d.m2?` (vu au mieux à ${d.m2} %, il faut ${d.t-10} %)`:'')+'.':'Rencontre en cours… J’attends que l’écran change.';if(d.ref2&&now0()-(d.end||0)<1600)return'Écran de fin vu : prêt pour la prochaine rencontre.';return ui?'Je regarde… Fais apparaître l’écran de rencontre pour tester.':'Je surveille…'}
 function dtMeter(root){if(!root)return;root.querySelectorAll('[data-dtd]').forEach(el=>{const d=DS.find(x=>x.id===el.dataset.dtd);if(!d)return;const ok=d.ref&&d.sc>=d.t;
     el.querySelectorAll('[data-dtm]').forEach(m=>{m.classList.toggle('ok',!!ok);m.querySelector('i').style.width=d.sc+'%';m.querySelector('em').style.left=d.t+'%'});
-    el.querySelectorAll('[data-dtp]').forEach(e=>e.textContent=d.ref&&dtS(d.s)?d.sc+' %':'–');el.querySelectorAll('[data-dtm2]').forEach(m=>{m.classList.toggle('ok',!!(d.ref2&&d.sc2>=d.t-10));m.querySelector('i').style.width=(d.ref2?d.sc2:0)+'%';m.querySelector('em').style.left=(d.t-10)+'%'});el.querySelectorAll('[data-dtp2]').forEach(e=>e.textContent=d.ref2&&dtS(d.s)?d.sc2+' %':'–');const s=dtStatus(d);el.querySelectorAll('[data-dts]').forEach(e=>{if(e.textContent!==s)e.textContent=s});el.querySelectorAll('[data-dtx]').forEach(e=>e.textContent=d.test)});
+    el.querySelectorAll('[data-dtp]').forEach(e=>e.textContent=d.ref&&dtS(d.s)?d.sc+' %':'–');el.querySelectorAll('[data-dtm2]').forEach(m=>{m.classList.toggle('ok',!!(d.ref2&&d.sc2>=d.t-10));m.querySelector('i').style.width=(d.ref2?d.sc2:0)+'%';m.querySelector('em').style.left=(d.t-10)+'%'});el.querySelectorAll('[data-dtp2]').forEach(e=>e.textContent=d.ref2&&dtS(d.s)?d.sc2+' %':'–');const s=dtStatus(d);el.querySelectorAll('[data-dts]').forEach(e=>{if(e.textContent!==s)e.textContent=s});el.querySelectorAll('[data-dtx]').forEach(e=>e.textContent=d.test);el.querySelectorAll('[data-ets]').forEach(e=>{const t=etStat(d);if(e.textContent!==t)e.textContent=t;e.hidden=!t})});
   root.querySelectorAll('[data-gvh]').forEach(e=>{const h=HU.find(x=>x.id===e.dataset.gvh);e.classList.toggle('gvp',!!h&&!h.run)});root.querySelectorAll('.gvrb').forEach(e=>{const h=HU.find(x=>x.id===e.dataset.gvrun),k=h&&h.run?'p':'r';if(e.dataset.st!==k){e.dataset.st=k;e.innerHTML=k==='p'?IC.pause+'<span>Pause</span>':IC.play+'<span>Reprendre</span>';e.classList.toggle('pri',k==='r')}});root.querySelectorAll('[data-dtn]').forEach(e=>{const h=HU.find(x=>x.id===e.dataset.dtn);e.textContent=fnum(h?h.n||0:0)});root.querySelectorAll('[data-dtch]').forEach(e=>{const h=HU.find(x=>x.id===e.dataset.dtch);e.textContent=fnum(h?h.ch||0:0)})}
 function dtShow(){dtMeter(document.body);if(DET.ui&&DET.ovl)DET.ovl();if(DET.ui){const dl=$('#dlg2');const q=dl.querySelector('#dtq'),d=dtCur();if(q&&d){const w=dtQual(d);if(q.textContent!==w)q.textContent=w;q.hidden=!w}}if(DET.pip)dtMeter(DET.pip.document.body)}
 function dtQual(d){const s=dtS(d.s),v=s&&s.v;if(!v||!v.videoWidth)return'';const m=[];if(v.videoHeight<360)m.push(`Image en basse définition (${v.videoWidth}×${v.videoHeight}) : choisis une zone assez grande.`);
@@ -3218,8 +3248,8 @@ function dtDlg(){if(!DET.ui)return;const dl=$('#dlg2'),h=HU.find(x=>x.id===DET.u
   <div class="dts"><label class="dtr dtl" style="margin:0">Nom<input id="dtnm" maxlength="24" value="${esc(d.nm||'')}" placeholder="${esc(dtNum(d))}" aria-label="Nom de la console" style="width:170px"></label>${hG(h).length>1?`<label class="dtr dtl" style="margin:0">Jeu<select id="dtgm"><option value="">— Quel jeu ? —</option>${hG(h).map(g=>`<option value="${esc(g)}"${dtGL(d,h)===g?' selected':''}>${esc(g)}</option>`).join('')}</select></label>`:''}<label class="dtr dtl" style="margin:0">Source<select id="dtss"><option value="">— Choisis une source —</option>${STR.map(s=>`<option value="${s.id}"${s.id===d.s?' selected':''}>${esc(s.name)}</option>`).join('')}</select></label>${L.length>1?'<button class="btn del" data-act="dtdel" style="margin-left:auto">Retirer cette console</button>':''}</div>
   <p class="hint dth">Entoure une zone qui apparaît à chaque rencontre, puis dessine le rectangle sur l’image avec la souris ou le doigt. Pour viser juste, <b>zoome</b> sur l’image (molette, boutons + / − en haut à droite, ou 2 doigts) et déplace-la avec <b>Déplacer</b> (ou clic droit maintenu) ; reclique sur <b>Sélection</b> pour entourer à nouveau. Évite le Pokémon sauvage lui-même (il change de couleur s’il est shiny !).</p>
   <p class="dttip"><b>Conseil :</b> choisis une zone qui n’apparaît <b>qu’une fois par rencontre</b>, par exemple la partie fixe du message « Un … sauvage apparaît ! » (sans le nom du Pokémon). Une zone qui revient après un menu (barre de PV…) compterait en trop : ajoute alors un <b>écran de fin</b> (onglet au-dessus de l’image).</p>
-  <div class="dts dtzm" role="group" aria-label="Ce que tu entoures sur l’image"><span class="hint">Tu entoures :</span><button class="btn${dtM2(d)?'':' zon'}" data-act="dtzm" data-zm="1" aria-pressed="${dtM2(d)?'false':'true'}"><i class="zr"></i>L’image de référence</button><button class="btn${dtM2(d)?' zon':''}" data-act="dtzm" data-zm="2" aria-pressed="${dtM2(d)?'true':'false'}"${d.ref?'':' disabled title="Prends d’abord la référence"'}><i class="zf"></i>L’écran de fin <span class="hint" style="margin:0;font-weight:400">(facultatif)</span></button></div>
-  ${dtM2(d)?'<p class="hint dth">Utile si ta référence revient quand tu quittes un menu (Sac, Pokémon…) : par exemple « Vous prenez la fuite ! ». PrismaDex ne recompte qu’après l’avoir vu. Sans cadre bleu, il regarde la même zone que la référence.</p>':''}
+  <div class="dts dtzm" role="group" aria-label="Ce que tu entoures sur l’image"><span class="hint">Tu entoures :</span><button class="btn${dtM2(d)||DET.zm===3?'':' zon'}" data-act="dtzm" data-zm="1" aria-pressed="${dtM2(d)||DET.zm===3?'false':'true'}"><i class="zr"></i>L’image de référence</button><button class="btn${dtM2(d)&&DET.zm!==3?' zon':''}" data-act="dtzm" data-zm="2" aria-pressed="${dtM2(d)&&DET.zm!==3?'true':'false'}"${d.ref?'':' disabled title="Prends d’abord la référence"'}><i class="zf"></i>L’écran de fin <span class="hint" style="margin:0;font-weight:400">(facultatif)</span></button>${etShow(d)?`<button class="btn${DET.zm===3?' zon':''}" data-act="dtzm" data-zm="3" aria-pressed="${DET.zm===3}"><i class="zg"></i>L’écran du jeu <span class="hint" style="margin:0;font-weight:400">(repérage du shiny)</span></button>`:''}</div>
+  ${DET.zm===3&&etShow(d)?'<p class="hint dth">Entoure <b>tout l’écran du jeu</b>, bord à bord (cadre vert). PrismaDex regarde seulement la place du Pokémon adverse (pointillés).</p>':''}${DET.zm!==3&&dtM2(d)?'<p class="hint dth">Utile si ta référence revient quand tu quittes un menu (Sac, Pokémon…) : par exemple « Vous prenez la fuite ! ». PrismaDex ne recompte qu’après l’avoir vu. Sans cadre bleu, il regarde la même zone que la référence.</p>':''}
   <div class="dtv"><div class="dtvp"><div class="dtz"><video id="dtvid" muted playsinline autoplay disablepictureinpicture></video><canvas id="dtc" width="640" height="360"></canvas></div></div><div id="dtlab" class="dtlab" hidden></div>${dtS(d.s)?`<div class="dtzb" role="group" aria-label="Zoom sur l’image"><button type="button" data-dtz="-" title="Dézoomer" aria-label="Dézoomer">−</button><b data-dtzk>×1</b><button type="button" data-dtz="+" title="Zoomer" aria-label="Zoomer">+</button><button type="button" data-dtz="0" title="Revenir à l’image entière">Image entière</button><button type="button" data-dtz="p" class="dtzp" aria-pressed="false">${dtzP(0)}</button></div>`:''}${dtS(d.s)?'':`<p>${STR.length?'Choisis la source de cette console ci-dessus.':'Ajoute d’abord une source vidéo (étape 1).'}</p>`}</div>
   <p class="hint dtw" id="dtq" hidden></p>
   <div class="dts">${dtM2(d)?`<button class="btn" data-act="dtref" data-w="2"${dtS(d.s)?'':' disabled'}>Prendre l’écran de fin</button><button class="btn" data-act="dtref" data-w="2" data-d="5"${dtS(d.s)?'':' disabled'}>Dans 5 s</button>`:`<button class="btn" data-act="dtref"${dtS(d.s)&&d.z?'':' disabled'}>Prendre la référence</button><button class="btn" data-act="dtref" data-d="5"${dtS(d.s)&&d.z?'':' disabled'}>Dans 5 s</button>`}<canvas id="dtrc" width="${DW}" height="${DH}" title="Référence"${d.ref?'':' hidden'}></canvas><canvas id="dtrc2" width="${DW}" height="${DH}" title="Écran de fin"${d.ref2?'':' hidden'}></canvas>${dtM2(d)&&(d.ref2||d.z2)?'<button class="btn" data-act="dtr2x">Retirer l’écran de fin</button>':''}<span class="hint" data-dtcd data-dtcd2></span></div>
@@ -3227,6 +3257,7 @@ function dtDlg(){if(!DET.ui)return;const dl=$('#dlg2'),h=HU.find(x=>x.id===DET.u
   ${d.ref2?'<div class="dtr dtme dtsub"><span>Fin</span><div class="dtm" data-dtm2><i></i><em></em></div><b data-dtp2>–</b></div>':''}
   <label class="dtr dtl">Seuil : <b id="dttv">${d.t} %</b><input type="range" id="dtt" min="60" max="97" value="${d.t}"><span class="hint">plus haut = plus strict</span></label>
   <label class="dtr dtl dtk"><input type="checkbox" id="dtk"${d.k?' checked':''}> <span>Suivre l’élément s’il bouge <span class="hint">(console ou caméra déplacée : PrismaDex le cherche dans l’image et le cadre le suit)</span></span></label>
+  ${etUI(d,h)}
   <p class="hint dtst"><span data-dts></span> · Détections de test : <b data-dtx>${d.test}</b></p></div>
   <h3 class="dtn">3. Lance la détection</h3>
   <div class="dts"><button class="btn pri" data-act="dtgo"${ready?'':' disabled'}>${on?'Reprendre':'Lancer'} la détection${L.length>1?` (${ready} console${ready>1?'s':''} prête${ready>1?'s':''})`:''}</button>${on?'<button class="btn del" data-act="dtoff2">Arrêter la détection</button>':''}</div>
@@ -3277,7 +3308,7 @@ function dtCanvas(d){const dl=$('#dlg2'),c=dl.querySelector('#dtc'),vid=dl.query
   const pt=e=>{const b=c.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)),Math.min(1,Math.max(0,(e.clientY-b.top)/b.height))]};
   // texte qui suit la souris : ce que l'on est en train d'entourer
   const lab=dl.querySelector('#dtlab'),labAt=e=>{if(!lab)return;if(!dtS(d.s)||ZM.pan||ZM.mv||e.pointerType!=='mouse'&&!DET.drag){lab.hidden=true;return}const m2=dtM2(d),b=lab.parentNode.getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top;
-    lab.textContent=m2?'Sélection de l’écran de fin':'Sélection de l’image de référence';lab.className='dtlab '+(m2?'f':'r');lab.hidden=false;const lw=lab.offsetWidth,lh=lab.offsetHeight;
+    const m3=DET.zm===3;lab.textContent=m3?'Sélection de l’écran du jeu':m2?'Sélection de l’écran de fin':'Sélection de l’image de référence';lab.className='dtlab '+(m3?'g':m2?'f':'r');lab.hidden=false;const lw=lab.offsetWidth,lh=lab.offsetHeight;
     lab.style.left=Math.max(4,X+14+lw>b.width?X-14-lw:X+14)+'px';lab.style.top=Math.max(4,Y+16+lh>b.height?Y-14-lh:Y+16)+'px'};
   c.onpointerleave=()=>{if(lab&&!DET.drag)lab.hidden=true};
   /* Zoom sur l'image pour entourer une zone précise : vidéo + calque agrandis ensemble (la zone tracée reste juste).
@@ -3287,28 +3318,30 @@ function dtCanvas(d){const dl=$('#dlg2'),c=dl.querySelector('#dtc'),vid=dl.query
   c.onpointerdown=e=>{if(!dtS(d.s))return;try{c.setPointerCapture(e.pointerId)}catch(x){}if(ZM.down(e)){DET.drag=null;if(lab)lab.hidden=true;ask();return}const p=pt(e);DET.drag=[p[0],p[1],p[0],p[1]];labAt(e);ask()};
   c.onpointermove=e=>{if(ZM.move(e))return;labAt(e);if(!DET.drag)return;const p=pt(e);DET.drag[2]=p[0];DET.drag[3]=p[1];ask()};
   c.onpointerup=c.onpointercancel=e=>{if(ZM.up(e))return;const g=DET.drag;DET.drag=null;if(lab&&e.pointerType!=='mouse')lab.hidden=true;if(!g)return;const z=[Math.min(g[0],g[2]),Math.min(g[1],g[3]),Math.abs(g[2]-g[0]),Math.abs(g[3]-g[1])];
-    if(z[2]<.02||z[3]<.02){ask();return toast('Zone trop petite : dessine un rectangle plus grand.')}if(dtM2(d)){d.z2=z;d.ref2=null;d.h2=0}else{d.z=z;d.ref=null;if(!d.z2)d.ref2=null;d.prev=null;d.stw=[]}dtDlg()};
+    if(z[2]<.02||z[3]<.02){ask();return toast('Zone trop petite : dessine un rectangle plus grand.')}if(DET.zm===3){d.sz=z;d.es=null;d.ev0=null}else if(dtM2(d)){d.z2=z;d.ref2=null;d.h2=0}else{d.z=z;d.ref=null;if(!d.z2)d.ref2=null;d.prev=null;d.stw=[]}dtDlg()};
   const x=c.getContext('2d'),box=(z,W,H)=>[z[0]*W,z[1]*H,z[2]*W,z[3]*H];let sig='';
   const draw=()=>{DET.raf=0;if(!DET.ui||!c.isConnected)return;const s=dtS(d.s),r=c.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),cap=Math.min(1,4096/Math.max(1,r.width*dpr)),W=Math.max(1,Math.round(r.width*dpr*cap)),H=Math.max(1,Math.round(r.height*dpr*cap)),ppx=W/Math.max(1,r.width),bw=r.width/ZM.k();
     // deux zones de couleurs différentes : référence (jaune, verte quand elle est reconnue) et écran de fin (bleue, bleu clair quand il est reconnu)
-    const m2=dtM2(d),dz=DET.drag?[Math.min(DET.drag[0],DET.drag[2]),Math.min(DET.drag[1],DET.drag[3]),Math.abs(DET.drag[2]-DET.drag[0]),Math.abs(DET.drag[3]-DET.drag[1])]:null,
-      z=dz&&!m2?dz:d.z,z2=dz&&m2?dz:d.z2,ok=!!(d.ref&&d.sc>=d.t),ok2=!!(d.ref2&&d.sc2>=d.t-10),
-      oth=s?DS.filter(o=>o!==d&&o.s===d.s&&o.z):[],k=[W,H,ZM.k(),!!s,z&&z.join(),z2&&z2.join(),m2,ok,ok2,oth.map(o=>o.z.join()+(o.h===d.h?dtName(o):'')).join(';')].join('|');
+    const m3=DET.zm===3,m2=!m3&&dtM2(d),dz=DET.drag?[Math.min(DET.drag[0],DET.drag[2]),Math.min(DET.drag[1],DET.drag[3]),Math.abs(DET.drag[2]-DET.drag[0]),Math.abs(DET.drag[3]-DET.drag[1])]:null,
+      z=dz&&!m2&&!m3?dz:d.z,z2=dz&&m2?dz:d.z2,sz=dz&&m3?dz:d.sz&&etShow(d)?d.sz:null,ok=!!(d.ref&&d.sc>=d.t),ok2=!!(d.ref2&&d.sc2>=d.t-10),
+      oth=s?DS.filter(o=>o!==d&&o.s===d.s&&o.z):[],k=[W,H,ZM.k(),!!s,z&&z.join(),z2&&z2.join(),m2,ok,ok2,oth.map(o=>o.z.join()+(o.h===d.h?dtName(o):'')).join(';'),m3,sz&&sz.join()].join('|');
     if(k===sig)return;sig=k;if(c.width!==W||c.height!==H){c.width=W;c.height=H}x.clearRect(0,0,W,H);if(!s)return;
     const lw=Math.max(2,bw/320*dpr)*ppx/dpr,fs=Math.max(12,Math.round(bw/55*dpr))*ppx/dpr;x.font=`bold ${fs}px sans-serif`;
     // les zones des autres consoles qui utilisent la même source (écran entier partagé)
     oth.forEach(o=>{const a=box(o.z,W,H);x.setLineDash([6,4]);x.lineWidth=lw;x.strokeStyle='rgba(255,255,255,.8)';x.strokeRect(a[0],a[1],a[2],a[3]);x.setLineDash([]);x.fillStyle='rgba(255,255,255,.9)';x.fillText(o.h===d.h?dtName(o):'Autre shasse',a[0]+4,a[1]+fs+2)});
-    const act=m2?(z2||z):z;if(act){const a=box(act,W,H);x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.rect(0,0,W,H);x.rect(a[0],a[1],a[2],a[3]);x.fill('evenodd')}
-    const zone=(zz,col,txt,on)=>{const a=box(zz,W,H);x.lineWidth=on?lw*1.6:lw;x.strokeStyle=col;x.strokeRect(a[0],a[1],a[2],a[3]);const tw=x.measureText(txt).width+12,th=fs+8,ty=a[1]>=th?a[1]-th:a[1]+a[3];x.fillStyle=col;x.fillRect(a[0]-lw/2,ty,tw,th);x.fillStyle=col==='#3b8bff'?'#fff':'#1b1b1b';x.fillText(txt,a[0]+6,ty+fs+1)};
+    const act=m3?sz:m2?(z2||z):z;if(act){const a=box(act,W,H);x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.rect(0,0,W,H);x.rect(a[0],a[1],a[2],a[3]);x.fill('evenodd')}
+    const zone=(zz,col,txt,on)=>{const a=box(zz,W,H);x.lineWidth=on?lw*1.6:lw;x.strokeStyle=col;x.strokeRect(a[0],a[1],a[2],a[3]);const tw=x.measureText(txt).width+12,th=fs+8,ty=a[1]>=th?a[1]-th:a[1]+a[3]+th<=H?a[1]+a[3]:a[1]+lw;x.fillStyle=col;x.fillRect(a[0]-lw/2,ty,tw,th);x.fillStyle=col==='#3b8bff'?'#fff':'#1b1b1b';x.fillText(txt,a[0]+6,ty+fs+1)};
     if(z)zone(z,ok?'#4ade80':'#ffd24a',ok?'Référence ✓':'Référence',ok);
-    if(z2)zone(z2,ok2?'#9fd8ff':'#3b8bff',ok2?'Écran de fin ✓':'Écran de fin',ok2)};
+    if(z2)zone(z2,ok2?'#9fd8ff':'#3b8bff',ok2?'Écran de fin ✓':'Écran de fin',ok2);
+    // écran du jeu (vert) et, en pointillés, la place du Pokémon adverse : seule partie lue pour les étoiles
+    if(sz){zone(sz,'#34d17a','Écran du jeu',m3);const B=ETBOX,a=box([sz[0]+sz[2]*B[0]/240,sz[1]+sz[3]*B[1]/160,sz[2]*B[2]/240,sz[3]*B[3]/160],W,H);x.setLineDash([7,5]);x.lineWidth=lw;x.strokeStyle='#34d17a';x.strokeRect(a[0],a[1],a[2],a[3]);x.setLineDash([]);const t2='Pokémon adverse';x.fillStyle='rgba(0,0,0,.55)';x.fillRect(a[0]+a[2]-x.measureText(t2).width-14,a[1]+a[3]-fs-10,x.measureText(t2).width+12,fs+8);x.fillStyle='#34d17a';x.fillText(t2,a[0]+a[2]-x.measureText(t2).width-8,a[1]+a[3]-6)}};
   const ask=()=>{if(!DET.raf)DET.raf=requestAnimationFrame(draw)};DET.ovl=ask;ZM.ask=ask;ZM.apply()
   if(vid){vid.onloadedmetadata=vid.onresize=ask}if(window.ResizeObserver){if(DET.ro)DET.ro.disconnect();DET.ro=new ResizeObserver(ask);DET.ro.observe(c)}ask()}
 
 async function dtTake(w,id){const d=id?DS.find(x=>x.id===id):dtCur();if(!d||!DET.ui)return;DET.tid=(DET.tid||0)+1;const zz=w===2&&d.z2?d.z2:null;let g=null;try{g=await dtGrab(d,zz)}catch(e){}if(!zz)g=g||d.prev;if(!DS.includes(d))return;if(!g)return toast('Pas encore d’image : attends une seconde.');if(dtStat(g)[1]<6)return toast('Zone trop unie (presque une seule couleur) : choisis une zone avec des détails, comme la barre de PV.');
   if(w===2){if(d.ref&&(zz?d.sc>=d.t-10:dtNcc(g,d.ref)*100>=d.t-10))return toast('Cet écran ressemble trop à la référence de rencontre : attends le message de fin (ex. « Vous prenez la fuite ! »).');d.ref2=g;d.h2=0;dtDlg();return toast('Écran de fin pris ! Désormais, PrismaDex attend de le voir avant de recompter.')}
   const oth=DET.cur!==d.id;d.ref=g;d.arm=0;d.hit=0;d.low=0;d.last=0;dtDlg();toast('Référence prise'+(oth?' pour « '+dtName(d)+' »':'')+' ! Quitte puis refais une rencontre pour tester.')}
-function dtSaveP(h,R){R=R||dtOf(h.id).filter(d=>d.on);if(!R.length)return;const p={ds:R.map(d=>({z:d.z.map(v=>Math.round(v*1e4)/1e4),r:dtEnc(d.ref),t:d.t,src:d.src,dev:d.dev,did:d.did||'',r2:d.ref2?dtEnc(d.ref2):'',z2:d.z2?d.z2.map(v=>Math.round(v*1e4)/1e4):null,g:d.g||'',nm:d.nm||'',k:d.k?1:0}))};DP[h.id]=p;DP[dtGk(h)]=p;dtSave()}
+function dtSaveP(h,R){R=R||dtOf(h.id).filter(d=>d.on);if(!R.length)return;const p={ds:R.map(d=>({z:d.z.map(v=>Math.round(v*1e4)/1e4),r:dtEnc(d.ref),t:d.t,src:d.src,dev:d.dev,did:d.did||'',r2:d.ref2?dtEnc(d.ref2):'',z2:d.z2?d.z2.map(v=>Math.round(v*1e4)/1e4):null,g:d.g||'',nm:d.nm||'',k:d.k?1:0,ct:d.ct||'',et:d.et?1:0,sz:d.sz?d.sz.map(v=>Math.round(v*1e4)/1e4):null}))};DP[h.id]=p;DP[dtGk(h)]=p;dtSave()}
 function dtGo(){const h=HU.find(x=>x.id===DET.ui);if(!h)return;const L=dtOf(h.id),R=L.filter(d=>dtS(d.s)&&d.ref&&d.z);if(!R.length)return;
   dtSaveP(h,R);
   L.forEach(d=>{d.on=R.includes(d)?1:0;d.arm=d.sc<d.t;d.hit=0});if(!h.run){h.run=h.last=Date.now();saveHU()}
@@ -3334,10 +3367,106 @@ $('#dlg2').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
   if(a==='camz0'){const s=dtS(b.dataset.s),cap=s&&camCap(s);if(cap){const c={};if(camZok(cap,'z'))c.zm=cap.zoom.min;['p','t'].forEach(k=>{if(camZok(cap,k)){const n=camZ(k)[1],r=cap[n];c[camZ(k)[2]]=Math.min(r.max,Math.max(r.min,0))}});camApply(s,c).then(()=>{camSave(s,c);dtDlg()})}return}
   if(a==='dtnew'){const n=dtNew(DET.ui);{const hh=HU.find(x=>x.id===DET.ui);if(hh)dtGDef(hh)}if(d&&dtS(d.s)&&STR.length===1)dtBind(n,dtS(d.s));DET.cur=n.id;return dtDlg()}
   if(a==='dtdel'&&d){const L=dtOf(DET.ui);if(L.length<2)return;const was=d.on;DS=DS.filter(x=>x!==d);DET.cur=dtOf(DET.ui)[0].id;if(was){if(view==='hu')render();dtPipBuild()}return dtDlg()}
-  if(a==='dtzm'){DET.zm=+b.dataset.zm===2?2:1;return dtDlg()}
+  if(a==='dtzm'){const m=+b.dataset.zm;DET.zm=m===2?2:m===3&&d&&etShow(d)?3:1;return dtDlg()}
   if(a==='dtr2x'&&d){d.ref2=null;d.z2=null;if(DET.zm===2)DET.zm=1;d.arm=1;return dtDlg()}
   if(a==='dtref'){const n=+b.dataset.d||0,w=+b.dataset.w||1,sel=w===2?'[data-dtcd2]':'[data-dtcd]';clearInterval(DET.cd);document.querySelectorAll('[data-dtcd],[data-dtcd2]').forEach(e=>e.textContent='');const tid=DET.cur;if(!n)return dtTake(w,tid);let k=n;const lab=()=>{const e2=$('#dlg2').querySelector(sel);if(e2)e2.textContent=k?'Photo dans '+k+' s…':''};lab();DET.cd=setInterval(()=>{k--;lab();if(!k){clearInterval(DET.cd);if(DET.ui)dtTake(w,tid)}},1000)}});
 $('#dlg2').addEventListener('input',e=>{const r=e.target.closest('[data-camr]');if(!r||!DET.ui)return;const s=dtS(r.dataset.s);if(s)camVal(s,r.dataset.camr,+r.value)});
+/* ===== Repérage des étoiles du shiny (en essai, branche test) =====
+   Moteur docs/etoiles.js (chargé à la demande). 3e génération seulement pour l'instant, et seulement pour une fenêtre
+   d'émulateur ou une carte d'acquisition (décision du 19/12/2026 : avec une webcam, trop incertain).
+   Il ne touche jamais au compteur ni aux captures : il affiche une alerte, l'utilisateur décide. */
+const ETG3=['Rubis','Saphir','Émeraude','Rouge Feu','Vert Feuille'],ETBOX=[112,0,128,88];
+const etGame=(d,h)=>dtGL(d,h)||(hG(h).length===1?hG(h)[0]:'');
+const etPro=g=>ETG3.includes(g)?'g3':'';
+// le navigateur ne distingue pas une webcam d'une carte d'acquisition : réponse devinée d'après le nom, modifiable
+const ctGuess=n=>/captur|acquisi|elgato|avermedia|live ?gamer|cam ?link|hdmi|usb ?video|magewell|ripsaw|ezcap|genki|obs|virtual|mirabox|hagibis|shadowcast|game ?capture/i.test(n||'')?'c':'w';
+const etCt=d=>d.src==='scr'?'c':(d.ct||ctGuess(d.dev));
+const etOk=(d,h)=>{const s=dtS(d.s);return !!s&&(s.src==='scr'||etCt(d)==='c')&&!!etPro(etGame(d,h))};
+const etShow=d=>{const h=HU.find(x=>x.id===d.h);return !!h&&!!d.et&&etOk(d,h)};
+const etAct=d=>{const h=HU.find(x=>x.id===d.h);return !!h&&!!d.et&&!!d.sz&&etOk(d,h)&&(DET.ui===d.h||!!d.on&&!!h.run)};
+let ETL=null;function etLoad(){if(window.ET)return Promise.resolve();if(!ETL)ETL=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='etoiles.js';sc.onload=ok;sc.onerror=()=>{ETL=null;ko()};document.head.appendChild(sc)});return ETL}
+// zone de l'adversaire (128 × 88 pixels de la console) lue dans l'écran du jeu entouré : copie 256 × 176 puis moyenne 2 × 2
+const ETC={};
+function etGrab(s,d){const v=s.v;if(!v||v.readyState<2||!v.videoWidth)return null;const W=v.videoWidth,H=v.videoHeight,z=d.sz,B=ETBOX;
+  if(!ETC.c){ETC.c=document.createElement('canvas');ETC.c.width=256;ETC.c.height=176;ETC.x=ETC.c.getContext('2d',{willReadFrequently:true});ETC.px=new Uint8ClampedArray(128*88*4)}
+  const x=ETC.x;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(v,(z[0]+z[2]*B[0]/240)*W,(z[1]+z[3]*B[1]/160)*H,Math.max(1,z[2]*B[2]/240*W),Math.max(1,z[3]*B[3]/160*H),0,0,256,176);
+  const D=x.getImageData(0,0,256,176).data,o=ETC.px;
+  for(let y=0;y<88;y++)for(let X=0;X<128;X++){const a=(y*512+X*2)*4,b=a+1024,p=(y*128+X)*4;o[p]=(D[a]+D[a+4]+D[b]+D[b+4])>>2;o[p+1]=(D[a+1]+D[a+5]+D[b+1]+D[b+5])>>2;o[p+2]=(D[a+2]+D[a+6]+D[b+2]+D[b+6])>>2;o[p+3]=255}
+  return o}
+function etFeed(s,d,t){if(!window.ET)return;const px=etGrab(s,d);if(!px)return;if(!d.es)d.es=ET.make('g3');let r;try{r=ET.feed(d.es,px,128,88,t)}catch(e){return}d.et1=t;d.ems=d.ems?d.ems*.97+r.ms*.03:r.ms;
+  const ev=r.ev;if(!ev||ev.lvl<1)return;const p=d.ev0;
+  // une seule alerte par animation : les évaluations suivantes de la même animation (même départ à 1,5 s près) ne servent qu'à passer de « soupçon » à « reconnu »
+  if(p&&Math.abs(ev.t0-p.t0)<1500){if(ev.lvl<=p.lvl)return}d.ev0={t0:ev.t0,lvl:ev.lvl};etEvent(d,ev,ETC.c)}
+// une boucle par source, à la cadence de la vidéo (les étoiles ne restent que 0,64 s) ; secours : l'analyse toutes les 50 ms (onglet en arrière-plan)
+function etKick(){const need=DS.filter(etAct);if(!need.length)return;if(!window.ET){etLoad().catch(()=>{});return}const t=performance.now();
+  new Set(need.map(d=>d.s)).forEach(id=>{const s=dtS(id);if(!s)return;if(!s.etl)etLoop(s);else if(t-(s.etT||0)>250)need.filter(d=>d.s===id).forEach(d=>etFeed(s,d,t))})}
+function etLoop(s){s.etl=1;const v=s.v,nx=()=>{if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(st);else setTimeout(st,16)},
+  st=()=>{if(!STR.includes(s)||s.v!==v){s.etl=0;return}const L=DS.filter(d=>d.s===s.id&&etAct(d));if(!L.length){s.etl=0;return}const t=performance.now();s.etT=t;L.forEach(d=>etFeed(s,d,t));nx()};nx()}
+function etStat(d){if(!etAct(d))return'';const h=HU.find(x=>x.id===d.h);if(!window.ET)return'✦ Repérage du shiny : chargement…';const s=dtS(d.s);if(!s||!d.et1||performance.now()-d.et1>1500)return'✦ Repérage du shiny : j’attends l’image…';
+  const v=s.v,r=d.sz[2]*v.videoWidth/(d.sz[3]*v.videoHeight);if(r<1.3||r>1.72)return'✦ Repérage du shiny : le cadre vert n’a pas la forme d’un écran de GBA (3:2). Entoure exactement l’écran du jeu.';
+  if(d.ev0&&Date.now()-d.ev0.at<4000)return d.ev0.lvl>1?'✦ Étoiles du shiny vues !':'✦ Quelques étincelles vues (soupçon, pas d’alerte).';
+  return DET.ui===d.h?'✦ Repérage du shiny : je regarde (test, aucune alerte).':'✦ Repérage du shiny : je surveille les étoiles.'}
+/* --- Alerte --- */
+let ETQ=[],ETI=0;
+function etEvent(d,ev,cv){const h=HU.find(x=>x.id===d.h);if(!h)return;d.ev0.at=Date.now();const test=DET.ui===d.h;
+  if(test){if(ev.lvl>1){d.test++;etBeep(ETSD,1);toast('✨ Étoiles du shiny reconnues (test : rien n’est compté).')}return}
+  if(ev.lvl<2&&ETSN!=='2')return;
+  let img='';try{const c=document.createElement('canvas');c.width=256;c.height=176;c.getContext('2d').drawImage(cv,0,0);img=c.toDataURL('image/png')}catch(e){}
+  etShowA({h:h.id,d:d.id,lvl:ev.lvl,at:Date.now(),n:h.n||0,n0:h.n||0,g:etGame(d,h),nm:dtName(d),sc:Math.round(ev.cov*100),nS:ev.nS,img})}
+function etShowA(A){if(ETQ.some(x=>x.h===A.h&&Math.abs(x.at-A.at)<3000))return;ETQ.push(A);if(ETQ.length===1)etDraw();etRing()}
+function etDlgEl(){let e=document.getElementById('eta');if(!e){e=document.createElement('dialog');e.id='eta';e.className='eta';e.setAttribute('aria-labelledby','etat');document.body.appendChild(e);
+    e.addEventListener('cancel',x=>x.preventDefault());e.addEventListener('click',etClick)}return e}
+function etDraw(){const e=etDlgEl(),A=ETQ[0];if(!A){if(e.open)e.close();clearInterval(ETI);ETI=0;etTitle(0);return}const h=HU.find(x=>x.id===A.h);if(!h){ETQ.shift();return etDraw()}
+  const sp=esc(P[h.sp-1][1]),ns=NS&&A.img,t=new Date(A.at).toLocaleTimeString(LGL,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  e.innerHTML=`<div class="etab"><h2 id="etat">${A.test?'Test : ':''}${A.lvl>1?'✨ Shiny repéré ?':'✨ Shiny possible ?'}</h2>
+  <p class="etl">${A.lvl>1?'PrismaDex a vu les étoiles du shiny':'PrismaDex a vu quelques étincelles (soupçon)'} sur <b>${esc(A.nm)}</b>${A.g?` · ${esc(A.g)}`:''}. Regarde ton jeu !</p>
+  ${A.img?`<div class="eti${ns?' etns':''}"><img src="${A.img}" alt="Image du jeu au moment des étoiles" width="256" height="176">${ns?'<button class="btn" data-eta="voir">Voir l’image (no spoil)</button>':''}</div>`:''}
+  <dl class="etd"><dt>Shasse</dt><dd>${sp}</dd><dt>Heure</dt><dd>${t}</dd><dt>Rencontre</dt><dd data-etn>n° ${fnum(Math.max(1,A.n))}</dd><dt>Étoiles vues</dt><dd>${A.nS} · ${A.sc} % du trajet</dd></dl>
+  <p class="hint">Rien n’a été ajouté. C’est toi qui confirmes. Le repérage est <b>en essai</b> : il peut se tromper ou rater un shiny.</p>
+  <div class="eta3"><button class="btn pri" data-eta="ok">✨ Confirmer le shiny</button><button class="btn" data-eta="ph">C’est une phase</button><button class="btn del" data-eta="no">Fausse détection</button></div>
+  ${ETQ.length>1?`<p class="hint">Encore ${ETQ.length-1} alerte${ETQ.length>2?'s':''} après celle-ci.</p>`:''}</div>`;
+  if(!e.open)e.showModal();etTitle(1)}
+// le son revient toutes les 5 s (pendant 2 min) tant que l'alerte n'est pas traitée ; le titre de l'onglet clignote
+function etRing(){etBeep(ETSD);clearInterval(ETI);let k=0;ETI=setInterval(()=>{if(!ETQ.length){clearInterval(ETI);ETI=0;return}const A=ETQ[0],h=HU.find(x=>x.id===A.h);
+    // la rencontre en cours : celle que le compteur a reconnue juste après les étoiles (le message « … sauvage apparaît » vient après)
+    if(h&&Date.now()-A.at<8000&&(h.n||0)>A.n0&&A.n!==h.n){A.n=h.n;const n=document.querySelector('#eta [data-etn]');if(n)n.textContent='n° '+fnum(A.n)}
+    if(++k%5===0&&k<=120)etBeep(ETSD)},1000)}
+let ETT0='';function etTitle(on){clearInterval(etTitle.i);if(!on){if(ETT0){document.title=ETT0;ETT0=''}return}ETT0=ETT0||document.title;let b=0;etTitle.i=setInterval(()=>{document.title=(b=!b)?'✨ Shiny ?!':ETT0},1000)}
+function etClick(e){const b=e.target.closest('[data-eta]');if(!b)return;const k=b.dataset.eta,A=ETQ[0];if(!A)return;
+  if(k==='voir'){const w=b.closest('.eti');if(w)w.classList.remove('etns');b.remove();return}
+  ETQ.shift();etDraw();if(A.test){if(k!=='no')toast('Test : en vrai, ce bouton ouvrirait la fiche de capture.');return}
+  const h=HU.find(x=>x.id===A.h),d=DS.find(x=>x.id===A.d);if(!h)return;
+  if(k==='no'){try{const L=JSON.parse(localStorage.getItem('shinydex-etfd')||'[]');L.unshift({t:A.at,g:A.g,sc:A.sc,nS:A.nS,lvl:A.lvl});localStorage.setItem('shinydex-etfd',JSON.stringify(L.slice(0,30)))}catch(x){}
+    return toast('Noté : fausse détection. Elle reste seulement sur ton appareil.')}
+  // la console qui a vu les étoiles donne le jeu (comme « Je l’ai trouvé ! » après une rencontre détectée)
+  if(d)d.last=Date.now();if(DET.ui){DET.ui='';if($('#dlg2').open)$('#dlg2').close()}capPlay(capFor(A.g||hLastG(h)));
+  if(k==='ok')return hFound(h);openFound(h)}
+/* Sons d'alerte (fabriqués, distincts du jingle de capture), volume = celui du son de capture */
+function etBeep(k,soft){if(k==='0')return;try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();if(ACX.state==='suspended')ACX.resume();const t0=ACX.currentTime,V=(soft?.5:1)*.22*CVOL;
+    const N=k==='b'?[[880,0,.9],[1109,.12,.9],[1319,.24,1.2],[1760,.36,1.4]]:[[1568,0,.25],[2093,.07,.25],[2637,.14,.25],[3136,.21,.3],[4186,.3,.5],[3136,.5,.25],[4186,.58,.6]];
+    N.forEach(([f,a,du])=>{const o=ACX.createOscillator(),g=ACX.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+a);g.gain.linearRampToValueAtTime(V,t0+a+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+a+du);o.connect(g).connect(ACX.destination);o.start(t0+a);o.stop(t0+a+du+.05)})}catch(e){}}
+function etSet(k,v){if(k==='sn'){ETSN=v==='2'?'2':'1';lss('shinydex-etsens',ETSN);prefTouch('ese')}else{ETSD=['a','b','0'].includes(v)?v:'a';lss('shinydex-etsnd',ETSD);prefTouch('es')}}
+/* Section de la fenêtre Détection auto (console choisie) */
+function etUI(d,h){const s=dtS(d.s);if(!s)return'';const g=etGame(d,h),cam=s.src==='cam',ct=etCt(d);
+  let b=`<div class="ets"><h4>✦ Repérage du shiny <span class="etx">en essai</span></h4>`;
+  if(cam)b+=`<div class="dts etct" role="radiogroup" aria-label="Type de caméra"><span class="hint">Cette caméra est :</span><button class="btn${ct==='c'?' pri':''}" data-act="etct" data-v2="c" aria-pressed="${ct==='c'}">Une carte d’acquisition</button><button class="btn${ct==='w'?' pri':''}" data-act="etct" data-v2="w" aria-pressed="${ct==='w'}">Une webcam</button>${d.ct?'':'<span class="hint">(deviné d’après son nom)</span>'}</div>`;
+  if(cam&&ct==='w')return b+`<p class="hint">Avec une webcam, PrismaDex compte tes rencontres mais ne repère pas le shiny : pas assez fiable. Ça marche avec une carte d’acquisition ou la fenêtre d’un émulateur.</p></div>`;
+  if(!g)return b+`<p class="hint">Choisis d’abord le jeu de cette console.</p></div>`;
+  if(!etPro(g))return b+`<p class="hint">Pas encore pour ${esc(g)}. Pour l’instant : Rubis, Saphir, Émeraude, Rouge Feu et Vert Feuille.</p></div>`;
+  b+=`<label class="dtr dtl dtk"><input type="checkbox" data-act="eton"${d.et?' checked':''}> <span>Me prévenir si les étoiles du shiny apparaissent sur le Pokémon adverse</span></label>`;
+  if(!d.et)return b+'</div>';
+  b+=`<p class="hint">Entoure l’écran du jeu avec le bouton vert <b>L’écran du jeu</b>, au-dessus de l’image${d.sz?'':' : <b>pas encore fait</b>'}. Une alerte sonne quand les étoiles apparaissent. Rien n’est ajouté tout seul.</p>
+  <div class="dts"><button class="btn" data-act="etall">Toute l’image = l’écran du jeu</button><button class="btn" data-act="ettest">Tester l’alerte</button><a class="btn" href="etoiles-diag" target="_blank" rel="noopener">Mode diagnostic</a></div>
+  <div class="dts"><label class="dtr dtl" style="margin:0">Alerte<select data-etsel="sn"><option value="1"${ETSN==='1'?' selected':''}>Étoiles reconnues seulement</option><option value="2"${ETSN==='2'?' selected':''}>Aussi les soupçons (plus d’alertes)</option></select></label>
+  <label class="dtr dtl" style="margin:0">Son<select data-etsel="sd"><option value="a"${ETSD==='a'?' selected':''}>Étincelles</option><option value="b"${ETSD==='b'?' selected':''}>Carillon</option><option value="0"${ETSD==='0'?' selected':''}>Aucun</option></select></label><button class="btn" data-act="etplay" title="Écouter" aria-label="Écouter le son d’alerte">▶</button></div>
+  <p class="hint etsx" data-ets></p></div>`;return b}
+$('#dlg2').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!DET.ui)return;const a=b.dataset.act,d=dtCur();if(!d)return;
+  if(a==='etct'){d.ct=b.dataset.v2==='c'?'c':'w';d.es=null;if(!etShow(d)&&DET.zm===3)DET.zm=1;return dtDlg()}
+  if(a==='eton'){d.et=b.checked?1:0;if(!d.et&&DET.zm===3)DET.zm=1;else if(d.et&&!d.sz)DET.zm=3;return dtDlg()}
+  if(a==='etall'){d.sz=[0,0,1,1];d.es=null;d.ev0=null;return dtDlg()}
+  if(a==='etplay')return etBeep(ETSD);
+  if(a==='ettest'){const h=HU.find(x=>x.id===DET.ui);if(h)etShowA({h:h.id,d:d.id,lvl:2,at:Date.now(),n:h.n||0,n0:h.n||0,g:etGame(d,h),nm:dtName(d),sc:62,nS:7,img:'',test:1});return}});
+$('#dlg2').addEventListener('change',e=>{const s=e.target.closest('[data-etsel]');if(s&&DET.ui)etSet(s.dataset.etsel,s.value)});
 $('#dlg2').addEventListener('close',()=>{if(DET.ro){DET.ro.disconnect();DET.ro=null}DET.ovl=null;DET.zv=null;DET.zpan=0;const pv=$('#dlg2').querySelector('#dtvid');if(pv)pv.srcObject=null;if(!DET.ui)return;DET.ui='';clearInterval(DET.cd);cancelAnimationFrame(DET.raf);DET.raf=0;dtGc();if(view==='hu')render();dtPipBuild()});
 // Vue de jeu : l'image de la webcam / carte d'acquisition en grand (la webcam posée devant la console cache souvent son écran), avec zoom et déplacement
 const GV={h:'',z:{}};
@@ -3366,7 +3495,7 @@ document.addEventListener('click',e=>{const p=e.target.closest('.hgv');if(!p)ret
   const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='gview')return gvOpen(h);if(a.dataset.act==='dtpip')return dtPip()});
 function gvOpen(h){const S=gvSrc(h);if(!S.length)return toast('Pas de vidéo : lance d’abord la détection.');GV.h=h.id;const dl=$('#dlg2'),st=+h.step>1?+h.step:1,D=dtOf(h.id).filter(d=>d.on);
   dl.innerHTML=`<div class="gvw"><div class="gvb"><div class="gvt"><b class="gvn">${esc(P[h.sp-1][1])}</b><b class="gvc" data-dtn="${h.id}">${fnum(h.n||0)}</b>${chOn(h)?`<span class="gvch">Chaîne <b data-dtch="${h.id}">${fnum(h.ch||0)}</b></span>`:''}</div>
-  <div class="gvs">${D.map(d=>`<div data-dtd="${d.id}"><div class="dtr">${D.length>1||d.nm?`<span class="dtnm">${esc(dtName(d))}</span>`:''}<div class="dtm" data-dtm><i></i><em style="left:${d.t}%"></em></div><b data-dtp>–</b></div><small data-dts>${esc(dtStatus(d))}</small></div>`).join('')}</div>
+  <div class="gvs">${D.map(d=>`<div data-dtd="${d.id}"><div class="dtr">${D.length>1||d.nm?`<span class="dtnm">${esc(dtName(d))}</span>`:''}<div class="dtm" data-dtm><i></i><em style="left:${d.t}%"></em></div><b data-dtp>–</b></div><small data-dts>${esc(dtStatus(d))}</small><small class="etc" data-ets hidden></small></div>`).join('')}</div>
   <div class="gva">${gvRB(h)}<button class="btn" data-gva="-1" title="Retirer ${st} (touche −)" aria-label="Retirer ${st}">−</button><button class="btn pri" data-gva="1" title="Ajouter ${st} (touche Espace ou +)">+${st}</button>${document.fullscreenEnabled?'<button class="btn" data-gvf>Plein écran</button>':''}<button class="btn" data-act="closef">Fermer</button></div></div>
   <div class="gvg">${S.map(s=>`<div class="gvv" data-gvs="${s.id}" data-gvh="${h.id}"><video muted playsinline autoplay disablepictureinpicture></video>${S.length>1?`<span class="gvl">${esc(s.name)}</span>`:''}${gvZB}${gvPO(h)}</div>`).join('')}</div>
   <p class="hint gvh">Zoome sur l’écran de ta console (molette ou boutons), glisse pour déplacer, double-clic pour revenir. Espace ou + = +1. Pause arrête le chrono et la détection.</p></div>`;
@@ -3388,7 +3517,7 @@ function huCard(h){
   <div class="hbar"><i data-hb style="width:${Math.min(100,pc)}%"></i></div>
   <div class="hut">${hPlayBtn(h)}<button class="btn hti" data-act="hrst" title="Remettre le chrono à zéro" aria-label="Remettre le chrono à zéro">${IC.rst}</button><span>Temps : <b data-ht data-act="htset" tabindex="0" role="button" title="Clique pour entrer le temps à la main (temps estimé, ex. une shasse commencée avant PrismaDex)">${hms(hTime(h))}</b></span></div>
   <div class="hnzr"><button class="btn hnz" data-act="hnz" title="Remettre le compteur de rencontres à 0 (le chrono n’est pas touché)">${IC.rst}<span>Compteur à 0</span></button></div>
-  ${dtOn(h.id)?`<div class="hdt"><div class="dtr"><i class="dtdot" aria-hidden="true"></i><b class="dtt">Détection auto</b></div>${dtOf(h.id).filter(d=>d.on).map((d,_,A)=>`<div class="dtc" data-dtd="${d.id}"><div class="dtr">${A.length>1||d.nm?`<span class="dtnm">${esc(dtName(d))}${dtGL(d,h)?` <small>· ${esc(dtGL(d,h))}</small>`:''}</span>`:'<span class="dtnm">Ressemblance</span>'}<div class="dtm" data-dtm><i></i><em style="left:${d.t}%"></em></div><b data-dtp>–</b></div><small data-dts>${esc(dtStatus(d))}</small></div>`).join('')}<div class="dtr">${window.documentPictureInPicture&&!gvSrc(h).some(s=>s.src==='cam')?'<button class="btn" data-act="dtpip" title="Petite fenêtre qui reste par-dessus ton jeu">Mini-fenêtre</button>':''}<button class="btn" data-act="hdet">Réglages</button><button class="btn" data-act="dtoff">Arrêter</button></div></div>`:''}
+  ${dtOn(h.id)?`<div class="hdt"><div class="dtr"><i class="dtdot" aria-hidden="true"></i><b class="dtt">Détection auto</b></div>${dtOf(h.id).filter(d=>d.on).map((d,_,A)=>`<div class="dtc" data-dtd="${d.id}"><div class="dtr">${A.length>1||d.nm?`<span class="dtnm">${esc(dtName(d))}${dtGL(d,h)?` <small>· ${esc(dtGL(d,h))}</small>`:''}</span>`:'<span class="dtnm">Ressemblance</span>'}<div class="dtm" data-dtm><i></i><em style="left:${d.t}%"></em></div><b data-dtp>–</b></div><small data-dts>${esc(dtStatus(d))}</small><small class="etc" data-ets hidden></small></div>`).join('')}<div class="dtr">${window.documentPictureInPicture&&!gvSrc(h).some(s=>s.src==='cam')?'<button class="btn" data-act="dtpip" title="Petite fenêtre qui reste par-dessus ton jeu">Mini-fenêtre</button>':''}<button class="btn" data-act="hdet">Réglages</button><button class="btn" data-act="dtoff">Arrêter</button></div></div>`:''}
   </div><div class="act"><button class="btn pri" data-act="hfound">✨ Je l’ai trouvé !</button>${dtOn(h.id)||!detOk(h)?'':'<button class="btn" data-act="hdet" title="Compter les rencontres tout seul grâce à ta carte d’acquisition, ta webcam ou la fenêtre de ton émulateur">Détection auto</button>'}<button class="btn" data-act="hedit">Modifier</button><button class="btn del" data-act="hdel">Supprimer</button></div></div>`}
 const HUSO=[['perso','Mon ordre',null],['n','Plus de rencontres',(a,b)=>(b.n||0)-(a.n||0)],['pct','Plus de chances cumulées',(a,b)=>hPct(b)-hPct(a)],['last','Dernière rencontre',(a,b)=>(b.last||0)-(a.last||0)],['new','Plus récentes',(a,b)=>(b.t0||0)-(a.t0||0)],['old','Plus anciennes',(a,b)=>(a.t0||0)-(b.t0||0)],['nom','Nom',(a,b)=>P[a.sp-1][1].localeCompare(P[b.sp-1][1],'fr')],['num','N° du Pokédex',(a,b)=>a.sp-b.sp]];
 /* Filtres et tri de « En cours » (HUO, clé shinydex-hufil) ; « Mon ordre » = ordre de HU, rangé à la main (poignée .hdrag) */
