@@ -53,7 +53,7 @@ const PRO={
   g5:{nm:'Noir, Blanc, Noir 2, Blanc 2',burst:1,F:60,scr:[256,192],box:[112,0,144,144],cz:[140,45,235,105],rq:.45},
   // 3DS : étoiles au hasard autour du Pokémon, caméra qui bouge ; mais toute la scène s'assombrit d'un coup (≈ ×0,5) pendant ≈ 1 s, puis revient
   g6:{nm:'X, Y, Rubis Oméga, Saphir Alpha',dim:1,scr:[400,240],box:[0,0,400,240]},
-  g7:{nm:'Soleil, Lune, Ultra-Soleil, Ultra-Lune',dim:1,scr:[400,240],box:[0,0,400,240]}
+  g7:{nm:'Soleil, Lune, Ultra-Soleil, Ultra-Lune',dim:1,pl:[0,.35,.77,.96],scr:[400,240],box:[0,0,400,240]}
 };
 // 3DS (20/12/2026, vidéos de rencontres sauvages) : pixels comptés dès 20 de clarté (scènes de nuit : à 60, l'encadré de texte faussait le rapport),
 // image de référence 0,15 s avant (caméra qui bouge juste avant les étoiles : pêche, hordes), stable si ressemblance ≥ 0,7.
@@ -257,6 +257,11 @@ function dRc(a,b,yt){yt=yt||60;let n=0,sa=0,sb=0,saa=0,sbb=0,sab=0;const q=[];
   for(let i=0;i<a.length;i+=2){const x=a[i],y=b[i];sa+=x;sb+=y;saa+=x*x;sbb+=y*y;sab+=x*y;n++;if(y>yt)q.push(x/y)}
   if(q.length<100)return{r:1,c:0,q};q.sort((p,r)=>p-r);const r=q[q.length>>1],va=saa-sa*sa/n,vb=sbb-sb*sb/n;
   return{r,c:va>0&&vb>0?(sab-sa*sb/n)/Math.sqrt(va*vb):0,q}}
+// 7e gén. : quand c'est TON Pokémon shiny qui arrive (envoyé ou rappelé au combat), ta barre de PV (bleu-vert, en bas à gauche)
+// est affichée pendant l'assombrissement ; jamais pour un shiny adverse (sauvage, appel SOS). Part de pixels bleu-vert dans `pl`
+// (fractions de l'image) ≥ 0,15 = ton shiny : pas d'alerte (vidéo SOS de l'utilisatrice : 0,27 ; shiny adverses : 0 à 0,02).
+function dPl(px,w,h,z){const x0=Math.floor(z[0]*w),x1=Math.ceil(z[1]*w),y0=Math.floor(z[2]*h),y1=Math.ceil(z[3]*h);let n=0,c=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const j=(y*w+x)*4,r=px[j],g=px[j+1],b=px[j+2];n++;if(g>110&&b>110&&b-r>60&&g-r>40)c++}return n?c/n:0}
 function feedDim(S,px,w,h,t){const T0=nowMs(),o=S.o,n=w*h;
   if(S.w!==w||S.h!==h){reset(S);S.w=w;S.h=h;S.D=null}
   if(S.H.length&&t<=S.H[S.H.length-1].t){reset(S);S.D=null}
@@ -268,15 +273,16 @@ function feedDim(S,px,w,h,t){const T0=nowMs(),o=S.o,n=w*h;
     if(B&&B0){const k=dRc(L,B.L,o.yt);
       if(k.r>=o.lo&&k.r<=o.st&&k.c>=.6){const k0=dRc(B.L,B0.L,o.yt);
         if(k0.r>=.9&&k0.r<=1.1&&k0.c>=o.sc0)D=S.D={t0:t,B:B.L,mn:9,u:0,cm:0,nF:0}}}}
-  if(D){const k=dRc(L,D.B,o.yt);D.nF++;
+  if(D){const k=dRc(L,D.B,o.yt);D.nF++;if(S.P.pl){const v=dPl(px,w,h,S.P.pl);if(v>(D.pl||0))D.pl=v}
     if(k.r<D.mn){D.mn=k.r;let u=0;for(const x of k.q)if(Math.abs(x-k.r)<.12)u++;D.u=u/k.q.length;D.cm=k.c}
     D.r=k.r;D.c=k.c;
     if(k.r<.25||k.c<.35)S.D=null;
     else if(k.r>=o.rec&&k.c>=.6){const d=t-D.t0;S.D=null;
       if(d>=o.dmin&&d<=o.dmax){const lvl=D.mn>=o.lo&&D.mn<=o.l2&&D.u>=o.u2&&D.cm>=o.c2?2:(D.mn<=o.l1&&D.u>=o.u1&&D.cm>=.4?1:0);
-        const r={t0:D.t0,x:200,y:120,s:1,mn:D.mn,u:D.u,cm:D.cm,du:d/1000,rc:k.c,nF:D.nF,lvl,cand:D.mn<=o.l1,sc:(1-D.mn)*10+D.u*5};
+        const pl=S.P.pl&&D.pl>=.15?1:0;const r={pl,t0:D.t0,x:200,y:120,s:1,mn:D.mn,u:D.u,cm:D.cm,du:d/1000,rc:k.c,nF:D.nF,lvl,cand:D.mn<=o.l1,sc:(1-D.mn)*10+D.u*5};
         S.dbg=Object.assign(S.dbg||{},{T:r});
-        if(lvl){ev=r;S.ev.push(ev);if(S.ev.length>20)S.ev.shift()}}}
+        if(pl)r.lvl=0;
+        if(r.lvl){ev=r;S.ev.push(ev);if(S.ev.length>20)S.ev.shift()}}}
     else if(t-D.t0>o.dmax)S.D=null}
   const ms=nowMs()-T0;S.tm.push(ms);if(S.tm.length>300)S.tm.shift();
   S.dbg=Object.assign(S.dbg||{},{t,blobs:[],busy:false,D:S.D?{t0:S.D.t0,r:S.D.r,mn:S.D.mn}:null});
