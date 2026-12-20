@@ -206,7 +206,7 @@ Noms, données et sprites de Pokémon appartiennent à Nintendo / Game Freak / T
 - **Récap annuel** (demandé le 14/12/2026, rien de fait ; **décision du 16/12/2026 : pas pour 2026**, à mettre en place pour **décembre 2027** : seulement les captures dont la date `dt` est dans l’année, sinon tous les anciens shiny des joueurs apparaîtraient dans le récap 2026) : image « Mon année shiny » chaque année (captures de l’année, rencontres, espèces, plus longue shasse, plus rapide, jeu / méthode / balle favoris, photo + pseudo), dans le style de PrismaDex (ne pas copier le visuel d’un autre site).
 - **Plus tard** (choix de l’utilisateur) : Discord, profils, cartouches HD, détection du shiny lui-même (essayée et abandonnée, voir ci-dessous).
 - Détection auto : profils partagés entre appareils (Drive). Ne jamais copier le code d'Encounty (licence AGPL-3.0).
-- **Étoiles du shiny, nouvelle méthode (en cours, branche `test` seulement, repris le 19/12/2026)**
+- **Étoiles du shiny, nouvelle méthode (repris le 19/12/2026 ; étapes 1 à 6 + combat double +2 + SOS publiées sur `main` en version 1.11.0, validée le 20/12/2026 ; repérage toujours « en essai »)**
 
   Demande de l’utilisatrice : nouveau moteur, avec l’interface de l’ancien essai (fenêtre d’essai avec image, alerte). Plan validé, par étapes :
   1. moteur 3e gén. + tests fabriqués : **fait** ;
