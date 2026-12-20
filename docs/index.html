@@ -3053,7 +3053,8 @@ const dtOf=hid=>DS.filter(d=>d.h===hid),dtOn=hid=>DS.some(d=>d.h===hid&&d.on),dt
 // jeu de chaque console (shasse sur plusieurs jeux) : par défaut 1re console = 1er jeu coché, 2e = 2e jeu…
 function dtGDef(h){const G=hG(h);dtOf(h.id).forEach((d,i)=>{if(G.length<2){d.g='';return}if(!G.includes(d.g)){const used=dtOf(h.id).map(x=>x.g);d.g=G[i]&&!used.includes(G[i])?G[i]:G.find(g=>!used.includes(g))||''}})}
 const dtGL=(d,h)=>d.g&&hG(h).length>1&&hG(h).includes(d.g)?d.g:'';
-const DQMAX=4;
+const DQMAX=4,DLOW=20;// DLOW : la zone doit disparaître 1 s (20 analyses) avant de recompter (pas un simple clignotement pendant le combat)
+
 const dtM2=d=>DET.zm===2&&!!d.ref,dtM4=d=>DET.zm===4&&!!d.ref;
 const dtNum=d=>'Console '+(dtOf(d.h).indexOf(d)+1),dtName=d=>d.nm||dtNum(d);
 function dtNew(hid,p){const d={id:'d'+(++DTN),h:hid,s:'',z:p&&p.z?p.z.slice():null,ref:p&&p.r?dtDec(p.r):null,ref2:p&&p.r2?dtDec(p.r2):null,ref3:p&&p.r3?dtDec(p.r3):null,z3:p&&p.z3?p.z3.slice():null,sc3:0,h3:0,dx:0,g:p&&p.g||'',z2:p&&p.z2?p.z2.slice():null,nm:p&&p.nm||'',k:p&&p.k===0?0:1,ct:p&&p.ct||'',et:p&&p.et===0?0:1,sz:p&&p.sz?p.sz.slice():null,sc2:0,h2:0,t:p?p.t:80,src:p?p.src:'',dev:p?p.dev:'',did:p&&p.did||'',arm:1,hit:0,low:0,last:0,sc:0,prev:null,stw:[],test:0,on:0,cv:null};DS.push(d);return d}
@@ -3140,7 +3141,7 @@ async function dtTick1(){etKick();
     const g3=d.ref3?(d.z3?G3[i]:g):null,s3=d.sc3=g3?Math.round(Math.max(0,dtNcc(g3,d.ref3))*100):0,sm=Math.max(sc,s3);
     const cnt=n=>{if(DET.ui===d.h){d.test+=n;return 0}if(d.nb)return 0;if(d.on&&h&&h.run){huAdd(h,n);dtFlash(h.id);return 1}return 0};
     if(sm>=t){d.hit++;d.low=0;if(d.arm&&d.hit>=3&&now-d.last>(d.ref2?900:1500)){if(d.last&&!d.dx){d.dq=0;d.dqa=0}d.arm=0;d.m2=0;d.last=now;d.dx=0;d.h3=0;d.nb=etHold(d,now);cnt(1)}}
-    else{d.hit=0;if(sm<t-20){if(++d.low>=6&&!d.ref2)d.arm=1}else d.low=0}
+    else{d.hit=0;if(sm<t-20){if(++d.low>=DLOW&&!d.ref2)d.arm=1}else d.low=0}
     if(d.ref3&&d.last&&!d.dx&&now-d.last<3000){if(s3>=t){if(++d.h3>=2){d.dx=now;d.dq=(d.dq||0)+1;
       // la zone violette apparaît à chaque rencontre (ex. 1re barre de PV, présente aussi en combat simple) : on annule les +1 en trop et on la retire
       if(d.dq>=DQMAX&&DET.ui!==d.h){const n=d.dqa||0;for(let k=0;k<n;k++)huAdd(h,-1);d.ref3=null;d.bad3=1;d.dq=0;d.dqa=0;if(h)dtSaveP(h);toast(`Combat double retiré : ta zone violette apparaît à chaque rencontre, même en combat simple. ${n?`Les ${n} rencontres comptées en trop ont été retirées. `:''}Entoure ce qui n’existe qu’à 2 Pokémon, comme la 2e barre de PV (celle du bas).`)}
