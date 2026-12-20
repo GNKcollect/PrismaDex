@@ -60,6 +60,8 @@
  "n° {}": "#{}",
  "{} · {} % du trajet": "{} · {}% of the path",
  "Rien n’a été ajouté. C’est toi qui confirmes. Le repérage est": "Nothing was added. You confirm. Spotting is still in",
+ "Rien n’a été ajouté. C’est toi qui confirmes. En attendant ta réponse, les rencontres suivantes ne sont pas comptées. Le repérage est": "Nothing was added. You confirm. Until you answer, the next encounters are not counted. Spotting is still in",
+ "En attendant ta réponse, les rencontres suivantes ne sont pas comptées.": "Until you answer, the next encounters are not counted.",
  ": il peut se tromper ou rater un shiny.": ": it can be wrong or miss a shiny.",
  "✨ Confirmer le shiny": "✨ Confirm the shiny",
  "C’est une phase": "It's a phase",
@@ -135,5 +137,6 @@
  "Combat double retiré : ta zone violette apparaît à chaque rencontre, même en combat simple. {}Entoure ce qui n’existe qu’à 2 Pokémon, comme la 2e barre de PV (celle du bas).": "Double battle removed: your purple area shows up at every encounter, even in single battles. {}Circle what only exists with 2 Pokémon, like the 2nd HP bar (the lower one).",
  "Les {} rencontres comptées en trop ont été retirées.": "The {} extra encounters were removed.",
  "Combat double retiré : ta zone violette apparaît à chaque rencontre, même en combat simple.": "Double battle removed: your purple area shows up at every encounter, even in single battles.",
- "Entoure ce qui n’existe qu’à 2 Pokémon, comme la 2e barre de PV (celle du bas).": "Circle what only exists with 2 Pokémon, like the 2nd HP bar (the lower one)."
+ "Entoure ce qui n’existe qu’à 2 Pokémon, comme la 2e barre de PV (celle du bas).": "Circle what only exists with 2 Pokémon, like the 2nd HP bar (the lower one).",
+ "Alerte shiny en attente : rencontre pas comptée.": "Shiny alert waiting: encounter not counted."
 }
