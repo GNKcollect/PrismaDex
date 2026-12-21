@@ -261,5 +261,6 @@
  "Sur 3DS : seulement l’écran du haut.": "On 3DS: only the top screen.",
  "entoure seulement le mot « apparaît ! » de « Un … sauvage apparaît ! ». Il ne vient qu’une fois par rencontre : pas besoin d’écran de fin.": "outline only the word \"appeared!\" of \"A wild … appeared!\". It only comes once per encounter: no end screen needed.",
  "avec « apparaît ! », chaque allié qui arrive compte +1. Pas d’image du combat double ici.": "with \"appeared!\", each ally that arrives counts +1. No double battle picture here.",
- "Fin": "End"
+ "Fin": "End",
+ "Détection et chrono arrêtés.": "Detection and timer stopped."
 }

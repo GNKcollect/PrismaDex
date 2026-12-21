@@ -3214,6 +3214,8 @@ function dtFlash(hid){const c=document.querySelector(`[data-hu="${hid}"]`);if(!c
 function dtKill(s){camOff(s.st,s.did);s.v.srcObject=null;STR=STR.filter(x=>x!==s);DS.forEach(d=>{if(d.s===s.id)dtBind(d,null)})}
 // Ferme les sources qui ne servent plus (ni à une console lancée, ni à la fenêtre de réglages ouverte)
 function dtGc(){STR.filter(s=>!DS.some(d=>d.s===s.id&&(d.on||d.h===DET.ui))).forEach(dtKill);dtTicker()}
+/* Arrêt demandé par l’utilisateur : le chrono s’arrête aussi */
+function dtOff(hid){const h=HU.find(x=>x.id===hid),r=h&&h.run;dtStop(hid,r?'Détection et chrono arrêtés.':'Détection arrêtée.');if(r)huToggle(h)}
 function dtStop(hid,msg){DS.forEach(d=>{if(d.h===hid)d.on=0});if(!HU.some(x=>x.id===hid))DS=DS.filter(d=>d.h!==hid);dtGc();if(view==='hu')render();if(DET.ui===hid)dtDlg();dtPipBuild();if(msg)toast(msg)}
 function dtLost(s){const was=new Set(DS.filter(d=>d.s===s.id&&d.on).map(d=>d.h));DS.forEach(d=>{if(d.s===s.id)d.on=0});dtKill(s);dtGc();
   let msg='';was.forEach(hid=>{msg=dtOn(hid)?'Une vidéo a été coupée : une console n’est plus surveillée.':'La vidéo a été coupée : détection arrêtée.'});
@@ -3458,7 +3460,7 @@ function dtPipBuild(){if(GV.h&&!dtOn(GV.h)&&$('#dlg2').open&&$('#dlg2').querySel
   w.document.querySelectorAll('[data-pvs]').forEach(v=>{const s=dtS(v.dataset.pvs);if(s){v.srcObject=s.st;v.play().catch(()=>{})}});
   const z=dtPipSz();w.document.body.style.minWidth=(z[0]-28)+'px';dtShow();w.requestAnimationFrame(()=>dtPipFit(w))}
 $('#dlg2').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!DET.ui)return;const a=b.dataset.act,d=dtCur();
-  if(a==='dtcam')return dtAdd('cam');if(a==='dtre'){const h=HU.find(x=>x.id===DET.ui);return h&&dtReopen(h)}if(a==='dtscr')return dtAdd('scr');if(a==='dtgo')return dtGo();if(a==='dtoff2'){const hid=DET.ui;$('#dlg2').close();return dtStop(hid,'Détection arrêtée.')}
+  if(a==='dtcam')return dtAdd('cam');if(a==='dtre'){const h=HU.find(x=>x.id===DET.ui);return h&&dtReopen(h)}if(a==='dtscr')return dtAdd('scr');if(a==='dtgo')return dtGo();if(a==='dtoff2'){const hid=DET.ui;$('#dlg2').close();return dtOff(hid)}
   if(a==='dtsx'){const s=dtS(b.dataset.s);if(s){const was=DS.some(x=>x.s===s.id&&x.on);DS.forEach(x=>{if(x.s===s.id)x.on=0});dtKill(s);dtTicker();if(was){if(view==='hu')render();dtPipBuild()}}return dtDlg()}
   if(a==='dtsel'){DET.cur=b.dataset.d;return dtDlg()}
   if(a.startsWith('dtpf')){const h=HU.find(x=>x.id===DET.ui);if(!h)return;const cur=dtPfOf(h);
@@ -3863,7 +3865,7 @@ document.addEventListener('click',ev=>{
       h.ms=0;if(h.run)h.run=Date.now();saveHU();delete t.dataset.ok;t.classList.remove('cf');t.title='Remettre le chrono à zéro';t.innerHTML=IC.rst;t.blur();const e=document.querySelector(`[data-hu="${h.id}"] [data-ht]`);if(e)e.textContent=hms(hTime(h));return}
     if(a0==='hbrk'){if(!t.dataset.ok){t.dataset.ok=1;t.classList.add('cf');t.textContent='Confirmer ?';setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.classList.remove('cf');t.textContent='Chaîne cassée'}},4000);return}
       radInit(h);const c0=h.ch;h.ch=0;h.chm=h.chb;saveHU();huUpd(h);return toast(c0?'Chaîne de '+fnum(c0)+' terminée. Record : '+fnum(h.chb)+'.':'La chaîne est déjà à 0.')}
-    if(a0==='hdet')return detOk(h)?dtOpen(h):toast('Détection auto impossible dans ce jeu : les Pokémon sont visibles dans le décor, il n’y a pas d’entrée en combat à repérer.');if(a0==='dtoff')return dtStop(h.id,'Détection arrêtée.');if(a0==='dtpip')return dtPip();if(a0==='gview')return gvOpen(h);
+    if(a0==='hdet')return detOk(h)?dtOpen(h):toast('Détection auto impossible dans ce jeu : les Pokémon sont visibles dans le décor, il n’y a pas d’entrée en combat à repérer.');if(a0==='dtoff')return dtOff(h.id);if(a0==='dtpip')return dtPip();if(a0==='gview')return gvOpen(h);
     if(a0==='hedit')return openHunt(h);
     if(a0==='hphall')return openPhases(h);
     if(a0==='htset'){/* temps tapé à la main (estimé) : heures + minutes ; Entrée ou clic à côté = valider, Échap = annuler */const t0=hTime(h),w=document.createElement('span');w.className='hte';w.innerHTML=`<input type="number" min="0" max="99999" inputmode="numeric" aria-label="Heures" value="${Math.floor(t0/36e5)}"> h <input type="number" min="0" max="59" inputmode="numeric" aria-label="Minutes" value="${Math.floor(t0/6e4)%60}"> min`;t.replaceWith(w);const [iH,iM]=w.querySelectorAll('input');iH.focus();iH.select();
