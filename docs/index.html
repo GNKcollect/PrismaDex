@@ -3277,12 +3277,16 @@ function dtCamAuto(h){if(dtMiss(h).length)Promise.resolve(navigator.permissions&
 /* Profils de détection : cadre de la fenêtre, chargement, enregistrement */
 function dtPfUI(h,on){const L=dprFor(h),cur=dtPfOf(h),c=cur&&DPR[cur],sel=cur||(L[0]||{}).id,f=dtHFam(h),ed=DET.pfe&&DET.pfe.h===h.id?DET.pfe:null;
   const T=x=>window.I18N?I18N.tr(x):x,opt=p=>{const ff=p.f?p.f.split(' / ').map(T).join(' / '):T('tous les jeux'),mm=T(p.m||'toutes les méthodes');return `<option value="${p.id}"${p.id===sel?' selected':''}>${p.ok?'★ ':''}${esc(p.n)}${p.n.includes(ff)&&p.n.includes(mm)?'':' ('+esc(ff)+' · '+esc(mm)+')'}</option>`};
-  const nm=ed?`<div class="dts"><label class="dtr dtl" style="margin:0">Nom du profil<input id="dtpfn" maxlength="60" value="${esc(ed.n)}" style="width:320px"></label><button class="btn pri" data-act="dtpfok">Enregistrer</button><button class="btn" data-act="dtpfx">Annuler</button></div>`:'';
   return `<div class="dtpf"><b>Profils de détection</b>
-  <p class="hint">Un profil garde tes consoles, tes zones et tes images de référence. Tu le reprends dans une autre shasse sans tout refaire. Choisis des zones sans le Pokémon (texte du message, menus) : elles marchent pour toutes les shasses.</p>
+  <p class="hint">Reprends les réglages d’une autre shasse (consoles, zones, images de référence). Tu enregistres un profil tout en bas, après les réglages. Choisis des zones sans le Pokémon (texte du message, menus) : elles marchent pour toutes les shasses.</p>
   ${c?`<p class="dtpfc">Profil chargé : <b>${esc(c.n)}</b></p>`:''}
   ${L.length?`<div class="dts"><select id="dtpfs" aria-label="Choisis un profil">${L.map(opt).join('')}</select><button class="btn" data-act="dtpfld"${on?' disabled title="Arrête d’abord la détection"':''}>Charger</button></div>${L.some(p=>p.ok)?'<p class="hint dtsub">★ = mêmes jeux et même méthode que cette shasse.</p>':''}`:'<p class="hint dtsub">Pas encore de profil.</p>'}
-  ${ed?nm:`<div class="dts">${c?`<button class="btn" data-act="dtpfup">Mettre à jour ce profil</button><button class="btn" data-act="dtpfren">Renommer</button><button class="btn del" data-act="dtpfdel">Supprimer</button>`:''}<button class="btn" data-act="dtpfnew">＋ Enregistrer comme nouveau profil</button></div>`}</div>`}
+  </div>`}
+/* en bas, après les réglages des consoles : enregistrer / mettre à jour le profil */
+function dtPfSv(h){const cur=dtPfOf(h),c=cur&&DPR[cur],ed=DET.pfe&&DET.pfe.h===h.id?DET.pfe:null;
+  const nm=ed?`<div class="dts"><label class="dtr dtl" style="margin:0">Nom du profil<input id="dtpfn" maxlength="60" value="${esc(ed.n)}" style="width:320px"></label><button class="btn pri" data-act="dtpfok">Enregistrer</button><button class="btn" data-act="dtpfx">Annuler</button></div>`:'';
+  return `<div class="dtpf"><b>Enregistrer ces réglages</b><p class="hint">Garde tes consoles, tes zones et tes images de référence dans un profil, pour les reprendre dans une autre shasse.</p>
+  ${ed?nm:`<div class="dts">${c?`<button class="btn" data-act="dtpfup">Mettre à jour « ${esc(c.n)} »</button><button class="btn" data-act="dtpfren">Renommer</button><button class="btn del" data-act="dtpfdel">Supprimer</button>`:''}<button class="btn" data-act="dtpfnew">＋ Enregistrer comme nouveau profil</button></div>`}</div>`}
 function dtPfDs(h){return dtOf(h.id).map(dtSer).map(dtCl1).filter(Boolean)}
 function dtPfLoad(h,id){const p=DPR[id];if(!p||p.x)return;if(dtOn(h.id))return toast('Arrête d’abord la détection pour changer de profil.');
   DS=DS.filter(d=>d.h!==h.id);p.ds.forEach(x=>dtNew(h.id,x));const L=dtOf(h.id);L.forEach(d=>{const s=dtMatch(d);if(s)dtBind(d,s)});dtGDef(h);DET.cur=L[0].id;DET.zm=1;DET.pfe=null;
@@ -3331,6 +3335,7 @@ function dtDlg(){if(!DET.ui)return;const dl=$('#dlg2'),h=HU.find(x=>x.id===DET.u
   ${d.src==='cam'?`<label class="dtr dtl dtk"><input type="checkbox" id="dtk"${d.k?' checked':''}> <span>Suivre l’élément s’il bouge <span class="hint">(console ou caméra déplacée : PrismaDex le cherche dans l’image et le cadre le suit)</span></span></label>`:''}
   ${etUI(d,h)}
   <p class="hint dtst"><span data-dts></span> · Détections de test : <b data-dtx>${d.test}</b></p></div>
+  ${dtPfSv(h)}
   <h3 class="dtn">3. Lance la détection</h3>
   <div class="dts"><button class="btn pri" data-act="dtgo"${ready?'':' disabled'}>${on?'Reprendre':'Lancer'} la détection${L.length>1?` (${ready} console${ready>1?'s':''} prête${ready>1?'s':''})`:''}</button>${on?'<button class="btn del" data-act="dtoff2">Arrêter la détection</button>':''}</div>
   <p class="hint">Prête = source choisie et référence prise. « Lancer » démarre aussi le chrono ; chrono en <b>pause</b> = détection en pause. Garde l’onglet PrismaDex ouvert ; sur ordinateur, la « Mini-fenêtre » reste par-dessus ton jeu.</p></div>`;
