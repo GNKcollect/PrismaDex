@@ -3087,9 +3087,9 @@ function dtGDef(h){const G=hG(h);dtOf(h.id).forEach((d,i)=>{if(G.length<2){d.g='
 const dtGL=(d,h)=>d.g&&hG(h).length>1&&hG(h).includes(d.g)?d.g:'';
 const DQMAX=4,DLOW=20;// DLOW : la zone doit disparaître 1 s (20 analyses) avant de recompter (pas un simple clignotement pendant le combat)
 
-/* Combats doubles contre des Pokémon sauvages : seulement dans ces jeux (Diamant / Perle / Platine et DEPS : avec un partenaire ; Noir / Blanc / N2 / B2 : herbes sombres ; X / Y : herbes sombres).
-   Jamais en 2e et 3e gén., HGSS, ROSA (Hordes à la place), Soleil / Lune (SOS à part) ; seulement pour les rencontres aléatoires (pas soft reset, pêche, œufs…) */
-const DBLG=new Set(['Diamant','Perle','Platine','Noir','Blanc','Noir 2','Blanc 2','X','Y','Diamant Étincelant','Perle Scintillante']),DBLM=new Set(['','Rencontres aléatoires','Shiny hasard','Autre']);
+/* Combats doubles contre des Pokémon sauvages : seulement dans ces jeux (Diamant / Perle / Platine et DEPS : avec un partenaire ; Noir / Blanc / N2 / B2 : herbes sombres).
+   Jamais en 2e et 3e gén., HGSS, X / Y et ROSA (Hordes à la place), Soleil / Lune (SOS à part) ; seulement pour les rencontres aléatoires (pas soft reset, pêche, œufs…) */
+const DBLG=new Set(['Diamant','Perle','Platine','Noir','Blanc','Noir 2','Blanc 2','Diamant Étincelant','Perle Scintillante']),DBLM=new Set(['','Rencontres aléatoires','Shiny hasard','Autre']);
 function dtDbl(d){const h=HU.find(x=>x.id===d.h);if(!h)return false;if(!DBLM.has(h.hm||''))return false;const g=dtGL(d,h),G=g?[g]:hG(h);return !G.length||G.some(x=>DBLG.has(x))}
 const dtM2=d=>DET.zm===2&&!!d.ref,dtM4=d=>DET.zm===4&&!!d.ref&&dtDbl(d);
 const dtNum=d=>'Console '+(dtOf(d.h).indexOf(d)+1),dtName=d=>d.nm||dtNum(d);
