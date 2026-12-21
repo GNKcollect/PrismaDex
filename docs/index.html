@@ -3318,7 +3318,7 @@ function dtDlg(){if(!DET.ui)return;const dl=$('#dlg2'),h=HU.find(x=>x.id===DET.u
   <li><b>Chrome ou Edge</b> de préférence : ils permettent de régler la <b>mise au point</b> de la webcam.${/firefox/i.test(navigator.userAgent)?' <span class="dtff">Tu es sur Firefox : la détection marche, mais sans ces réglages.</span>':''}</li>
   <li><b>Console et webcam immobiles</b> : c’est bien plus fiable.</li>
   <li><b>Bon éclairage</b>, sans reflet sur l’écran.</li>
-  <li><b>Pas trop vite</b> : laisse le message une seconde à l’écran avant de fuir.</li></ul></div>
+  <li><b>Pas trop vite</b> : laisse le message une seconde à l’écran avant de fuir.</li><li><b>Plusieurs consoles au même rythme</b> : filme-en une seule et règle « Rencontres par clic » sur leur nombre (bouton Modifier de la shasse). Chaque rencontre comptera pour toutes.${+h.step>1?` <b>Ici : ×${+h.step}.</b>`:''}</li></ul></div>
   ${dtPfUI(h,on)}
   <h3 class="dtn">1. Sources vidéo</h3>
   ${STR.length?`<div class="dts">${STR.map(s=>`<span class="dtsrc">${s.src==='cam'&&cams.length>1?`<select data-dtdev="${s.id}" aria-label="Caméra">${cams.map((x,i)=>{const k=cams.filter(y=>y.label===x.label),j=k.indexOf(x);return `<option value="${esc(x.deviceId)}"${x.deviceId===s.did?' selected':''}>${esc(x.label+(k.length>1?' ('+(j+1)+')':''))}</option>`}).join('')}</select>`:`<span>${esc(s.name)}</span>`}<button class="btn" data-act="dtsx" data-s="${s.id}" title="Fermer cette source" aria-label="Fermer cette source">✕</button></span>`).join('')}</div>`:''}

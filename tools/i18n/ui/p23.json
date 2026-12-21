@@ -266,5 +266,8 @@
  "＋ Webcam": "＋ Webcam",
  "Webcam": "Webcam",
  "＋ Fenêtre (émulateur, DS capture…) ou écran": "＋ Window (emulator, DS capture…) or screen",
- "Carte d’acquisition (DS capture…) : choisis sa fenêtre. Si elle apparaît comme une caméra, passe par « Webcam ». Plusieurs émulateurs : partage l’écran entier, puis une zone par console.": "Capture card (DS capture…): pick its window. If it shows up as a camera, use \"Webcam\". Several emulators: share the entire screen, then one zone per console."
+ "Carte d’acquisition (DS capture…) : choisis sa fenêtre. Si elle apparaît comme une caméra, passe par « Webcam ». Plusieurs émulateurs : partage l’écran entier, puis une zone par console.": "Capture card (DS capture…): pick its window. If it shows up as a camera, use \"Webcam\". Several emulators: share the entire screen, then one zone per console.",
+ "Plusieurs consoles au même rythme": "Several consoles at the same pace",
+ ": filme-en une seule et règle « Rencontres par clic » sur leur nombre (bouton Modifier de la shasse). Chaque rencontre comptera pour toutes.": ": film just one and set \"Encounters per click\" to how many there are (Edit button of the hunt). Each encounter will count for all of them.",
+ "Ici : ×{}.": "Here: ×{}."
 }
