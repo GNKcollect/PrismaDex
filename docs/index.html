@@ -3324,10 +3324,10 @@ function dtDlg(){if(!DET.ui)return;const dl=$('#dlg2'),h=HU.find(x=>x.id===DET.u
   ${STR.length?`<div class="dts">${STR.map(s=>`<span class="dtsrc">${s.src==='cam'&&cams.length>1?`<select data-dtdev="${s.id}" aria-label="Caméra">${cams.map((x,i)=>{const k=cams.filter(y=>y.label===x.label),j=k.indexOf(x);return `<option value="${esc(x.deviceId)}"${x.deviceId===s.did?' selected':''}>${esc(x.label+(k.length>1?' ('+(j+1)+')':''))}</option>`}).join('')}</select>`:`<span>${esc(s.name)}</span>`}<button class="btn" data-act="dtsx" data-s="${s.id}" title="Fermer cette source" aria-label="Fermer cette source">✕</button></span>`).join('')}</div>`:''}
   ${STR.filter(s=>s.src==='cam').map(camUI).join('')}
   ${(M=>M.length?`<div class="dts"><button class="btn pri" data-act="dtre">↻ Rouvrir mes caméras (${esc(M.map(x=>x.dev||'caméra').join(', '))})</button></div>`:'')(dtMiss(h))}
-  <div class="dts"><button class="btn" data-act="dtcam">＋ Carte d’acquisition ou webcam</button>${scr?`<button class="btn" data-act="dtscr">＋ Fenêtre de l’émulateur (ou écran)</button>`:''}</div>
+  <div class="dts"><button class="btn" data-act="dtcam">＋ Webcam</button>${scr?`<button class="btn" data-act="dtscr">＋ Fenêtre (émulateur, DS capture…) ou écran</button>`:''}</div>
   <label class="dtr dtl">Fluidité de l’image<select id="dtfps">${[[60,'60 images/s (très fluide)'],[30,'30 images/s'],[12,'12 images/s (le plus léger)']].map(([v,t])=>`<option value="${v}"${v===DFPS?' selected':''}>${t}</option>`).join('')}</select></label>
   <p class="hint">Ton jeu saccade pendant la capture ? Baisse ce réglage.</p>
-  <p class="hint dth">Carte d’acquisition : elle apparaît comme une caméra (prise par OBS ? choisis la « Caméra virtuelle »). Plusieurs émulateurs : partage l’écran entier, puis une zone par console.</p>
+  <p class="hint dth">Carte d’acquisition (DS capture…) : choisis sa fenêtre. Si elle apparaît comme une caméra, passe par « Webcam ». Plusieurs émulateurs : partage l’écran entier, puis une zone par console.</p>
   <h3 class="dtn">2. Consoles</h3>
   <div class="dts dtabs">${L.map(x=>`<button class="btn dtab${x===d?' pri':''}" data-act="dtsel" data-d="${x.id}"><i class="${dtRdy(x)?'ok':''}"></i><span data-dtnm="${x.id}">${esc(dtName(x))}</span></button>`).join('')}${L.length<DTMAX?'<button class="btn" data-act="dtnew">＋ Ajouter une console</button>':''}</div>
   <div class="dtp" data-dtd="${d.id}">

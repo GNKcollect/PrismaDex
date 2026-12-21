@@ -262,5 +262,9 @@
  "entoure seulement le mot « apparaît ! » de « Un … sauvage apparaît ! ». Il ne vient qu’une fois par rencontre : pas besoin d’écran de fin.": "outline only the word \"appeared!\" of \"A wild … appeared!\". It only comes once per encounter: no end screen needed.",
  "avec « apparaît ! », chaque allié qui arrive compte +1. Pas d’image du combat double ici.": "with \"appeared!\", each ally that arrives counts +1. No double battle picture here.",
  "Fin": "End",
- "Détection et chrono arrêtés.": "Detection and timer stopped."
+ "Détection et chrono arrêtés.": "Detection and timer stopped.",
+ "＋ Webcam": "＋ Webcam",
+ "Webcam": "Webcam",
+ "＋ Fenêtre (émulateur, DS capture…) ou écran": "＋ Window (emulator, DS capture…) or screen",
+ "Carte d’acquisition (DS capture…) : choisis sa fenêtre. Si elle apparaît comme une caméra, passe par « Webcam ». Plusieurs émulateurs : partage l’écran entier, puis une zone par console.": "Capture card (DS capture…): pick its window. If it shows up as a camera, use \"Webcam\". Several emulators: share the entire screen, then one zone per console."
 }
